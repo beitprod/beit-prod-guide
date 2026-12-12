@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beit Prod Guide</title>
+<meta name="claude:search" content="Beit Prod Guide, a home screen collection of free tools from Beit Prod for photographers, collectors and the curious. It opens to a dark page listing the guide's apps, starting with Heliotrope, a sun and light planner.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BP Guide">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#090909;--ink:#ede7d8;--mute:#a39c90;--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057;--line:#2b2724}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Area,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--burg);padding:calc(28px + env(safe-area-inset-top)) 0 44px}
+.hero small{display:block;font-size:14px;opacity:.8;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.02em}
+.hero p{max-width:34em;font-size:17px;margin:16px 0 0}
+</style>
+<header class="hero"><div class="wrap">
+  <small>Beit Prod</small>
+  <h1>The Beit Prod Guide</h1>
+  <p>Free tools for photographers, collectors and the curious. Made at Beit Prod HQ in Al Quoz, for anyone chasing good light and great finds.</p>
+</div></header>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding:28px 16px}
+.app{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:#131110;border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:border-color .2s}
+.app:hover,.app:focus-visible{border-color:var(--sun);outline:none}
+.app img{width:72px;height:72px;border-radius:18px}
+.app h2{font-size:24px}
+.app p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.soon{border-style:dashed;color:var(--mute)}
+.soon h2{color:var(--ink);font-size:20px}
+.soon span{width:72px;height:72px;border-radius:18px;border:1px dashed var(--line);display:block}
+</style>
+<main class="wrap apps">
+  <a class="app" href="heliotrope/">
+    <img src="assets/icon-192.png" alt="">
+    <div><h2>Heliotrope</h2><p>Sun path, golden hour, blue hour and moon, live on your compass and camera.</p></div>
+  </a>
+  <div class="app soon"><span></span><div><h2>More guides on the way</h2><p>Photography tips, sourcing tools and more.</p></div></div>
+</main>
+
+<style>
+.add{border-top:1px solid var(--line);padding:24px 16px 8px;color:var(--mute);font-size:15px}
+.add b{color:var(--ink);font-weight:600}
+footer{padding:16px 16px calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+</style>
+<p class="wrap add"><b>Keep it on your phone.</b> On iPhone, tap Share then Add to Home Screen. On Android, open the browser menu and tap Install app.</p>
+<footer class="wrap"><a href="https://beitprod.com">beitprod.com</a><a href="https://instagram.com/beitprod">@beitprod</a><span>Free to use</span></footer>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
