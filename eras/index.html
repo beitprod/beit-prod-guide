@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design Era Finder · Beit Prod Guide</title>
+<meta name="claude:search" content="Design Era Finder, a free collecting tool in the Beit Prod Guide. It explains twentieth-century design eras from Art Deco to Memphis, with key designers, pieces, makers and tips for spotting originals, plus a quick identifier that suggests an era from a piece's material, shape and colour.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eras">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--acc:#294892;--sun:#e59122;--burg:#82002f;--green:#417057}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:24px;margin-bottom:14px}
+button,input{font:inherit;color:inherit}
+button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+input{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:100%}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--acc);padding:calc(18px + env(safe-area-inset-top)) 0 0;overflow:hidden}
+.back{color:var(--ink);opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
+.hero h1{font-size:clamp(38px,8vw,64px);margin-top:10px}
+.hero p{margin:10px 0 0;max-width:34em}
+.line{display:flex;margin-top:26px;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0}
+.line button{flex:1 0 120px;scroll-snap-align:start;border:0;border-radius:0;text-align:left;padding:14px 14px 18px;background:rgba(9,9,9,.25);border-top:4px solid var(--c);min-height:0}
+.line button.on{background:var(--bg)}
+.line b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.1}
+.line span{font-size:13px;opacity:.8}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Design Era Finder</h1>
+  <p>Know what you're looking at. The great twentieth-century design movements, the names behind them, and how to tell an original from a later copy.</p>
+  <div class="line" id="line" role="tablist" aria-label="Eras"></div>
+</div></header>
+
+<style>
+.era{padding:28px 0}
+.eraTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:800px){.eraTop{grid-template-columns:minmax(0,1fr)}}
+.eraTop h2{font-size:clamp(32px,6vw,48px);margin-bottom:6px}
+.years{color:var(--c);font-weight:600}
+.mood{font-size:18px;margin:12px 0 0}
+.traits{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.traits dt{color:var(--mute);font-size:13px;margin-top:10px}.traits dt:first-child{margin-top:0}
+.traits dd{margin:2px 0 0}
+.sw{display:flex;gap:6px;margin-top:6px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:24px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;border-left:4px solid var(--c)}
+.p h3{font-size:19px}
+.p ul{margin:8px 0 0;padding:0;list-style:none}
+.p li{padding:3px 0;color:var(--mute);font-size:15px}
+.p li b{color:var(--ink);font-weight:500}
+.tips{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.tip{border:1px solid var(--line);border-radius:16px;padding:16px}
+.tip h3{font-size:18px;margin-bottom:6px}
+.tip ul{margin:0;padding-left:18px}.tip li{margin:4px 0}
+</style>
+<main class="wrap era" id="era" aria-live="polite"></main>
+
+<style>
+.band{background:#100e0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.qs{display:grid;gap:16px}
+.q p{margin:0 0 8px;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:8px 14px;min-height:40px;font-size:15px}
+.chips button.on{background:var(--acc);border-color:var(--acc)}
+.result{margin-top:20px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}
+@media(max-width:480px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--c)}
+.bar button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Quick identifier</h2>
+  <p class="mute" style="margin-top:-6px">Tap what you see. The more you choose, the sharper the match.</p>
+  <div class="qs" id="qs"></div>
+  <div class="result" id="result"></div>
+</div></section>
+
+<style>
+.search{padding:28px 0}
+#hits{margin-top:14px;display:grid;gap:8px}
+.hit{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;width:100%;border-radius:14px}
+.hit span{color:var(--mute);font-size:14px;white-space:nowrap}
+footer{color:var(--mute);font-size:13px;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+footer a{color:var(--ink)}
+</style>
+<section class="wrap search">
+  <h2>Search designers and pieces</h2>
+  <input id="q" type="search" placeholder="Try Panton, Brionvega or fibreglass" aria-label="Search designers and pieces">
+  <div id="hits"></div>
+</section>
+<footer class="wrap">Dates are for a design's introduction; many pieces were produced for decades and reissued later. For valuable pieces, check with the maker's archive or a specialist. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ERAS=[
+{id:'deco',n:'Art Deco',y:'c. 1920 – 1939',c:'#e59122',sw:['#090909','#e59122','#ede7d8','#417057'],
+ mood:'Glamour after the war: luxury materials, bold geometry and the romance of speed and travel.',
+ mat:'Lacquer, exotic veneers like macassar ebony, shagreen, chrome, mirrored and etched glass',
+ shape:'Stepped and fan forms, sunbursts, chevrons, streamlined curves',
+ who:[['Jacques-Émile Ruhlmann','French ébéniste',[['Luxury veneered cabinets and desks','1920s']]],['Eileen Gray','Irish designer and architect',[['E-1027 adjustable table','1927'],['Bibendum chair','1926']]],['Jean-Michel Frank','French interior designer',[['Minimal club chairs in parchment and straw marquetry','1930s']]]],
+ look:['Real veneer shows grain that continues naturally across a panel; printed or laminated imitations repeat','Bakelite and early plastics are heavy and warm to the touch','Original chrome wears through to brass or copper at the edges'],
+ tags:{mat:['wood','metal','glass'],shape:['geometric','stepped'],col:['black','gold','cream']}},
+{id:'bauhaus',n:'Bauhaus & Modernism',y:'c. 1919 – 1939',c:'#ede7d8',sw:['#ede7d8','#090909','#82002f','#294892'],
+ mood:'Form follows function. Industrial materials, honest construction and furniture made for mass production.',
+ mat:'Tubular steel, leather, canvas, plate glass, bentwood',
+ shape:'Cantilevers, clean planes, primary geometry, no ornament',
+ who:[['Marcel Breuer','Hungarian-German designer',[['Wassily (B3) chair','1925'],['Cesca chair','1928']]],['Ludwig Mies van der Rohe','German architect',[['Barcelona chair','1929'],['MR10 cantilever chair','1927']]],['Le Corbusier, Pierre Jeanneret & Charlotte Perriand','French studio',[['LC4 chaise longue','1928']]],['Wilhelm Wagenfeld','German designer',[['WA24 table lamp','1924']]]],
+ look:['These designs are still made under licence; licensed pieces carry the maker’s mark and often a production date','Early tubular steel was usually nickel-plated before chrome took over','Check welds and joints: period pieces are typically finished by hand'],
+ tags:{mat:['metal','leather','glass'],shape:['geometric','cantilever'],col:['black','white','primary']}},
+{id:'mcm',n:'Mid-Century Modern',y:'c. 1945 – 1969',c:'#417057',sw:['#417057','#e59122','#ede7d8','#5a3a22'],
+ mood:'Warm, optimistic modernism. New moulding techniques meet natural woods and organic, human forms.',
+ mat:'Teak, walnut, rosewood, moulded plywood, fibreglass, wire, wool upholstery',
+ shape:'Tapered legs, organic curves, low profiles, floating cases',
+ who:[['Charles & Ray Eames','American designers',[['LCW moulded plywood chair','1945'],['Lounge Chair and Ottoman','1956']]],['Arne Jacobsen','Danish architect',[['Series 7 chair','1955'],['Egg and Swan chairs','1958']]],['Hans J. Wegner','Danish furniture designer',[['Wishbone chair (CH24)','1949']]],['Eero Saarinen','Finnish-American architect',[['Tulip chair and table','1956']]],['Isamu Noguchi','American artist',[['Glass-top coffee table','1944'],['Akari light sculptures','from 1951']]],['Dieter Rams','German industrial designer, Braun',[['SK 4 radio-phonograph, with Hans Gugelot','1956'],['606 Universal Shelving System','1960']]],['Poul Henningsen','Danish designer',[['PH 5 pendant','1958']]]],
+ look:['Look under seats and inside drawers for maker stamps, labels or brands','Solid teak and rosewood age to a deep, even patina; stain sits on top of the grain','Dovetail joints and solid backs signal quality Scandinavian cabinetry'],
+ tags:{mat:['wood','plywood','fibreglass'],shape:['organic','tapered'],col:['wood','green','orange','cream']}},
+{id:'space',n:'Space Age',y:'c. 1957 – 1975',c:'#e59122',sw:['#ede7d8','#e59122','#82002f','#294892'],
+ mood:'The future, delivered to the living room. Sputnik to the Moon landing, told in moulded plastic, chrome and pod-like forms.',
+ mat:'Fibreglass, ABS and acrylic plastics, chrome, foam with stretch jersey, smoked perspex',
+ shape:'Spheres, pods, cubes, mushrooms, cut-outs and seamless monoblocks',
+ who:[['Joe Colombo','Italian designer',[['Elda armchair','1963'],['Tube chair','1969'],['Boby trolley','1970']]],['Eero Aarnio','Finnish designer',[['Ball chair','1963'],['Pastil chair','1967'],['Bubble chair','1968']]],['Verner Panton','Danish designer',[['Cone chair','1958'],['Panton chair (first produced)','1967'],['Flowerpot lamp','1968']]],['Pierre Paulin','French designer',[['Mushroom chair','1960'],['Ribbon chair','1966'],['Tongue chair','1967']]],['Olivier Mourgue','French designer',[['Djinn seating','1965']]],['Marco Zanuso & Richard Sapper','for Brionvega',[['Doney television','1962'],['TS 502 radio cube','1964'],['Algol television','1964']]],['Achille & Pier Giacomo Castiglioni','Italian designers',[['Arco floor lamp','1962'],['RR 126 stereo for Brionvega','1965']]],['Vico Magistretti','Italian designer',[['Eclisse lamp','1965']]]],
+ look:['Early plastics yellow, fade or craze in a consistent way; brand-new gloss on a "vintage" piece is a question mark','Check undersides for moulded maker logos and model numbers','Original electronics carry period plugs, cords and serial plates; Brionvega pieces were reissued, so check badges and dates'],
+ tags:{mat:['plastic','fibreglass','metal','foam'],shape:['round','pod','cube'],col:['white','orange','red','primary']}},
+{id:'radical',n:'Radical & Pop Design',y:'c. 1965 – 1976',c:'#82002f',sw:['#82002f','#e59122','#417057','#ede7d8'],
+ mood:'Italian designers turning furniture into provocation: inflatable, oversized, ironic and political.',
+ mat:'PVC, polyurethane foam, plastic laminate, painted fibreglass',
+ shape:'Inflatables, giant everyday objects, soft sculptural blocks',
+ who:[['Gaetano Pesce','Italian designer',[['Up series','1969']]],['De Pas, D’Urbino & Lomazzi','Italian studio',[['Blow inflatable chair','1967']]],['Ettore Sottsass','Italian designer',[['Valentine typewriter for Olivetti, with Perry King','1969']]],['Mario Bellini','Italian designer',[['Divisumma 18 calculator for Olivetti','1973']]]],
+ look:['Foam pieces were often reissued; original foam hardens and crumbles with age','Olivetti and Brionvega products carry serial plates and period instruction labels','Colour fading on the sun-facing side is a good sign of age'],
+ tags:{mat:['plastic','foam'],shape:['soft','oversized'],col:['red','primary','green']}},
+{id:'memphis',n:'Memphis & Postmodern',y:'c. 1981 – 1990',c:'#294892',sw:['#294892','#e59122','#82002f','#090909'],
+ mood:'Milan’s answer to good taste: clashing colour, plastic laminate patterns and furniture as a joke with depth.',
+ mat:'Patterned plastic laminate, lacquered wood, terrazzo-like prints, metal mesh',
+ shape:'Totems, zigzags, stacked primary blocks, squiggles',
+ who:[['Ettore Sottsass','founder of Memphis',[['Carlton room divider','1981']]],['Michele De Lucchi','Italian designer',[['First chair','1983']]],['Masanori Umeda','Japanese designer',[['Tawaraya boxing-ring bed','1981']]],['Peter Shire','American artist',[['Bel Air chair','1982']]],['Shiro Kuramata','Japanese designer',[['How High the Moon armchair','1986']]],['Michael Graves','American architect',[['9093 kettle for Alessi','1985']]],['Hartmut Esslinger / frog design','German designer',[['Snow White design language for Apple; Apple IIc','1984']]]],
+ look:['Early Memphis pieces were made in small numbers; look for a Memphis Milano label or plaque','Later reissues exist, so check labels and date marks','Laminate edges on originals show honest wear; perfect edges may mean restoration or reproduction'],
+ tags:{mat:['laminate','wood','metal'],shape:['geometric','stepped'],col:['primary','black','orange']}}
+];
+const Q=[['mat','Main material',[['wood','Wood'],['plywood','Moulded plywood'],['metal','Chrome or steel'],['plastic','Plastic'],['fibreglass','Fibreglass'],['foam','Foam or stretch fabric'],['glass','Glass'],['leather','Leather'],['laminate','Patterned laminate']]],['shape','Shape',[['geometric','Geometric'],['organic','Organic curves'],['round','Spheres and pods'],['cube','Cubes'],['tapered','Tapered legs'],['cantilever','Cantilevered'],['stepped','Stepped or zigzag'],['soft','Soft and sculptural'],['oversized','Oversized or playful']]],['col','Colour',[['wood','Natural wood'],['white','White'],['black','Black'],['orange','Orange'],['red','Red'],['green','Green'],['primary','Bright primaries'],['gold','Gold or brass'],['cream','Cream']]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=location.hash.slice(1);if(!ERAS.some(e=>e.id===cur))cur='space';
+function line(){$('#line').innerHTML=ERAS.map(e=>`<button role="tab" aria-selected="${e.id===cur}" class="${e.id===cur?'on':''}" style="--c:${e.c}" data-id="${e.id}"><b>${e.n}</b><span>${e.y}</span></button>`).join('')}
+function era(){const e=ERAS.find(x=>x.id===cur);$('#era').style.setProperty('--c',e.c);
+$('#era').innerHTML=`<div class="eraTop"><div><h2>${e.n}</h2><div class="years">${e.y}</div><p class="mood">${e.mood}</p></div>
+<dl class="traits"><dt>Materials</dt><dd>${e.mat}</dd><dt>Shapes</dt><dd>${e.shape}</dd><dt>Palette</dt><dd><div class="sw">${e.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></dd></dl></div>
+<div class="who">${e.who.map(([n,r,w])=>`<article class="p"><h3>${n}</h3><div class="mute" style="font-size:14px">${r}</div><ul>${w.map(([t,y])=>`<li><b>${t}</b> · ${y}</li>`).join('')}</ul></article>`).join('')}</div>
+<div class="tips"><div class="tip"><h3>Spotting an original</h3><ul>${e.look.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+<div class="tip"><h3>Always check</h3><ul><li>Maker’s marks: labels, stamps, moulded logos, badges or serial plates</li><li>Wear that matches decades of use: on arms, feet, edges and handles</li><li>Fixings and electrics that belong to the period</li><li>Provenance: receipts, auction records, the seller’s history</li></ul></div></div>`}
+$('#line').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.id;history.replaceState(null,'','#'+cur);line();era();b.scrollIntoView({block:'nearest',inline:'nearest'})});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ERAS.some(e=>e.id===h)){cur=h;line();era()}});
+
+const pick={mat:new Set(),shape:new Set(),col:new Set()};
+function qs(){$('#qs').innerHTML=Q.map(([k,label,opts])=>`<div class="q"><p>${label}</p><div class="chips">${opts.map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${pick[k].has(v)?'on':''}" aria-pressed="${pick[k].has(v)}">${t}</button>`).join('')}</div></div>`).join('');
+const n=pick.mat.size+pick.shape.size+pick.col.size;if(!n){$('#result').innerHTML='';return}
+const sc=ERAS.map(e=>{let s=0;for(const k of['mat','shape','col'])for(const v of pick[k])if(e.tags[k].includes(v))s+=k==='col'?1:2;return{e,s}}).sort((a,b)=>b.s-a.s);const max=Math.max(1,sc[0].s);
+$('#result').innerHTML=`<p style="margin:0 0 4px;font-weight:600">${sc[0].s?'Most likely: '+sc[0].e.n:'No strong match yet, keep choosing'}</p>`+sc.map(({e,s})=>`<div class="bar" style="--c:${e.c}"><button data-id="${e.id}">${e.n}</button><i style="width:${Math.max(2,s/max*100)}%"></i><span class="mute">${Math.round(s/max*100)}%</span></div>`).join('')}
+$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const s=pick[b.dataset.k];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);qs()});
+const go=id=>{cur=id;history.replaceState(null,'','#'+id);line();era();document.querySelector('.hero').scrollIntoView({behavior:'smooth'})};
+$('#result').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(b.dataset.id)});
+
+const IDX=ERAS.flatMap(e=>[...e.who.flatMap(([n,r,w])=>[{t:n,s:r,e},...w.map(([p,y])=>({t:p,s:n+' · '+y,e}))]),{t:e.mat,s:'Materials',e}]);
+$('#q').addEventListener('input',ev=>{const q=ev.target.value.trim().toLowerCase();if(q.length<2){$('#hits').innerHTML='';return}const h=IDX.filter(x=>(x.t+' '+x.s).toLowerCase().includes(q)).slice(0,12);$('#hits').innerHTML=h.length?h.map(x=>`<button class="hit" data-id="${x.e.id}"><div><b>${esc(x.t)}</b><div class="mute" style="font-size:14px">${esc(x.s)}</div></div><span>${x.e.n}</span></button>`).join(''):'<p class="mute">Nothing yet. Try a designer’s surname or a material.</p>'});
+$('#hits').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(b.dataset.id)});
+line();era();qs();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
