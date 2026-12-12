@@ -107,7 +107,7 @@ function calc(){
   const duty=cif>=n('thr')?cif*0.05:0,vat=(cif+duty)*0.05,clr=n('clr'),tot=cif+duty+vat+clr;
   $('#tot').textContent=aed(tot);
   $('#per').textContent=goods>0?`${Math.round((tot/goods-1)*100)}% on top of the item price`:'';
-  const L=[['Item',goods,'#ede7d8'],['Buyer\'s fee',fee,'#a39c90'],['Shipping',ship,'#294892'],['Insurance',ins,'#417057'],['Duty (5%)',duty,'#82002f'],['VAT (5%)',vat,'#e59122'],['Clearance fee',clr,'#5a524a']].filter(x=>x[1]>0||x[0]==='Duty (5%)');
+  const L=[['Item',goods,'#ede7d8'],['Buyer\'s fee',fee,'rgba(237,231,216,.62)'],['Shipping',ship,'#294892'],['Insurance',ins,'#417057'],['Duty (5%)',duty,'#82002f'],['VAT (5%)',vat,'#e59122'],['Clearance fee',clr,'rgba(237,231,216,.35)']].filter(x=>x[1]>0||x[0]==='Duty (5%)');
   $('#lines').innerHTML=L.map(([k,v])=>`<li><span>${k}</span><b>${k==='Duty (5%)'&&!v?'Duty free':aed(v)}</b></li>`).join('');
   $('#bar').innerHTML=L.filter(x=>x[1]>0).map(([k,v,c])=>`<i style="width:${v/tot*100}%;background:${c}" title="${k}"></i>`).join('');
   const sell=n('sell');
