@@ -37,7 +37,7 @@
 .hq p{margin:0}
 .hq a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#090909;text-decoration:none;font-weight:600;margin:10px 8px 0 0}
 </style>
-<div class="draft">Draft for review · places and notes to be confirmed by Beit Prod</div>
+<div class="draft">Draft for review · Prod's picks from his Exceptional ALIEN playbook; other places to be confirmed</div>
 <header class="hero"><div class="wrap">
   <a class="back" href="../">Beit Prod Guide</a>
   <h1>Dubai, by Beit Prod</h1>
@@ -55,6 +55,9 @@
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .pl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--c)}
 .pl .cat{font-size:13px;color:var(--mute)}
+.pl{position:relative}
+.pl.pick{background:rgba(229,145,34,.1);border-color:rgba(229,145,34,.5)}
+.badge{align-self:flex-start;background:#e59122;color:#090909;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
 .pl h3{font-size:22px}
 .pl p{margin:0;color:var(--mute)}
 .pl .when{color:var(--ink);font-size:15px}
@@ -68,10 +71,9 @@
 <script>
 {
 const $=s=>document.querySelector(s);
-const C={'Art and design':'#294892','Old Dubai':'#e59122','Golden hour':'#82002f','Finds':'#417057','Architecture':'#ede7d8'};
+const C={"Prod's picks":'#e59122','Art and design':'#294892','Old Dubai':'#e59122','Eat and drink':'#417057','Golden hour':'#82002f','Finds':'#417057','Architecture':'#ede7d8','Day trip':'#294892'};
 const P=[
 ['Alserkal Avenue','Art and design','Al Quoz 1','Warehouses turned galleries, studios and concept spaces, a few minutes from our door. The heart of the city’s art scene.','Late afternoon, then stay for an opening','Alserkal Avenue Dubai'],
-['Jameel Arts Centre','Art and design','Jaddaf Waterfront','Contemporary art on the creek, with gardens designed to be walked slowly.','Weekday mornings','Jameel Arts Centre Dubai'],
 ['Dubai Design District','Art and design','d3, Business Bay side','Showrooms, studios and the design community in one place; the base for Dubai Design Week.','Design Week in November','Dubai Design District d3'],
 ['Al Fahidi Historical Neighbourhood','Old Dubai','Bur Dubai','Wind towers, coral-stone walls and shaded lanes. The city before the skyline.','Early morning for soft light and quiet lanes','Al Fahidi Historical Neighbourhood'],
 ['Abra across the Creek','Old Dubai','Bur Dubai to Deira','The wooden water taxis that have crossed the Creek for generations. A one-dirham crossing.','Golden hour, facing west','Bur Dubai Abra Station'],
@@ -84,10 +86,19 @@ const P=[
 ['Jumeirah Mosque','Architecture','Jumeirah','Fatimid-style stone and one of the few mosques in the city that welcomes visitors on guided tours.','Morning tour','Jumeirah Mosque'],
 ['Weekend flea markets','Finds','Across the city','Where vintage lamps, records and the odd Brionvega still surface. Arrive early.','Cooler months, first thing','Dubai flea market'],
 ['Satwa','Finds','Al Satwa','Tailors, fabric shops and old-school neighbourhood life, ideal for upholstery cloth and trims.','Late afternoon','Al Satwa Dubai']];
+const PICKS=[
+['HAPI','Eat and drink','Al Khazzan Park, opposite City Walk','An ice cream shop and all-day diner tucked into a neighbourhood park. Easy, sunny and good at any hour.','A slow weekend breakfast, then ice cream in the park','HAPI Al Khazzan Park Dubai'],
+['amongst few','Eat and drink','Jumeirah 1','A café beside the amongst few store, for a quiet coffee among considered clothes and objects.','Mid-morning, before the day gets busy','amongst few cafe Jumeirah Dubai'],
+['Jameel Arts Centre','Art and design','Jaddaf Waterfront','Changing exhibitions of emerging and established artists, talks, and a landscaped garden on the creek.','Weekday mornings, when the galleries are quiet','Jameel Arts Centre Dubai'],
+['XVA Art Hotel','Old Dubai','Al Fahidi Historical Neighbourhood','A small art hotel inside a traditional wind-tower house, with a gallery and a shaded courtyard café.','Late afternoon, then wander the lanes at golden hour','XVA Art Hotel Dubai'],
+['Sharjah Art Foundation','Day trip','Sharjah Art and Heritage Areas','One of the region\'s most important art institutions, spread through Sharjah\'s historic quarter.','A day trip, ideally during the Sharjah Biennial','Sharjah Art Foundation']];
 let cat='All';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function draw(){$('#cats').innerHTML=['All',...Object.keys(C)].map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
-$('#places').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map(([n,c,a,d,w,q])=>`<article class="pl" style="--c:${C[c]}"><span class="cat">${c} · ${a}</span><h3>${n}</h3><p>${d}</p><p class="when">Best: ${w}</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Open in maps</a>${c==='Golden hour'?'<a href="../heliotrope/">Plan the light</a>':''}</div></article>`).join('')}
+function card([n,c,a,d,w,q],pick){return `<article class="pl${pick?' pick':''}" style="--c:${pick?'#e59122':C[c]}">${pick?'<span class="badge">Prod\'s pick</span>':''}<span class="cat">${c} · ${a}</span><h3>${n}</h3><p>${d}</p><p class="when">Best: ${w}</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Open in maps</a>${c==='Golden hour'?'<a href="../heliotrope/">Plan the light</a>':''}</div></article>`}
+function draw(){const cats=["All","Prod's picks",...Object.keys(C).filter(k=>k!=="Prod's picks"&&[...P,...PICKS].some(p=>p[1]===k))];$('#cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+const pk=PICKS.filter(p=>cat==='All'||cat==="Prod's picks"||p[1]===cat).map(p=>card(p,true));
+const rest=cat==="Prod's picks"?[]:P.filter(p=>cat==='All'||p[1]===cat).map(p=>card(p,false));
+$('#places').innerHTML=pk.join('')+rest.join('')}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.textContent;draw()}});
 draw();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
