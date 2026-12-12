@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--acc:#417057;--sun:#e59122;--burg:#82002f;--blue:#294892}
+:root{color-scheme:light;--bg:#ede7d8;--panel:rgba(9,9,9,.04);--line:rgba(9,9,9,.14);--ink:#090909;--mute:rgba(9,9,9,.62);--acc:#417057;--sun:#e59122;--burg:#82002f;--blue:#294892}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:24px;margin-bottom:14px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
-.pri{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
-input,select,textarea{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+button{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.pri{background:var(--acc);border-color:var(--acc);color:#ede7d8;font-weight:600}
+input,select,textarea{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
 label{display:block;font-size:13px;color:var(--mute)}
 label>input,label>select{margin-top:4px}
 :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
@@ -50,14 +50,14 @@ label>input,label>select{margin-top:4px}
 <body>
 
 <style>
-.hero{background:var(--acc);padding:calc(18px + env(safe-area-inset-top)) 0 26px}
-.back{color:var(--ink);opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
+.hero{background:var(--acc);color:#ede7d8;padding:calc(18px + env(safe-area-inset-top)) 0 26px}
+.back{color:inherit;opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
 .hero h1{font-size:clamp(38px,8vw,64px);margin-top:10px}
 .hero p{margin:10px 0 0;max-width:34em}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
 .tabs a{flex:none;text-decoration:none;color:var(--mute);padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px}
-.tabs a.on{color:var(--ink);background:var(--acc);border-color:var(--acc)}
+.tabs a.on{color:#ede7d8;background:var(--acc);border-color:var(--acc)}
 section{padding:26px 0;scroll-margin-top:70px}
 </style>
 <header class="hero"><div class="wrap">
@@ -75,9 +75,9 @@ section{padding:26px 0;scroll-margin-top:70px}
 .clock{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
 #tDisp{font-size:clamp(64px,16vw,120px);letter-spacing:-.02em}
 #tSub{color:var(--mute)}
-.bar{height:8px;border-radius:8px;background:rgba(237,231,216,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.bar{height:8px;border-radius:8px;background:rgba(9,9,9,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.res div{background:rgba(237,231,216,.06);border-radius:14px;padding:12px}
+.res div{background:rgba(9,9,9,.06);border-radius:14px;padding:12px}
 .res small{display:block;color:var(--mute);font-size:13px}
 .res b{font-family:"Clash Display",system-ui,sans-serif;font-size:28px;font-weight:600}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
@@ -110,7 +110,7 @@ section{padding:26px 0;scroll-margin-top:70px}
 .pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .steps button{padding:8px 12px;min-height:40px}
-.steps button.on{background:var(--acc);border-color:var(--acc)}
+.steps button.on{background:var(--acc);border-color:var(--acc);color:#ede7d8}
 #ppOut{font-size:34px;margin-top:14px}
 </style>
 <section id="push"><div class="wrap">
@@ -132,12 +132,12 @@ section{padding:26px 0;scroll-margin-top:70px}
 
 <style>
 .sunny{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.sun{text-align:left;border-radius:16px;padding:14px;background:rgba(237,231,216,.06);border:1px solid var(--line)}
-.sun.on{border-color:var(--sun);background:rgba(229,145,34,.12)}
+.sun{text-align:left;border-radius:16px;padding:14px;background:rgba(9,9,9,.06);border:1px solid var(--line)}
+.sun.on{border-color:var(--sun);background:#e59122}
 .sun b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:20px;font-weight:600}
 .sun span{color:var(--mute);font-size:14px}
 .eq{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.eq span{background:rgba(237,231,216,.06);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.eq span{background:rgba(9,9,9,.06);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
 </style>
 <section id="sunny"><div class="wrap">
   <h2>Sunny 16</h2>
@@ -181,7 +181,7 @@ section{padding:26px 0;scroll-margin-top:70px}
 <style>
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .filters button{padding:8px 14px;min-height:40px}
-.filters button.on{background:var(--acc);border-color:var(--acc)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#ede7d8}
 .stocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .stock{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:4px solid var(--c)}
 .stock h3{font-size:20px}
@@ -212,22 +212,22 @@ const STOCKS=[
  {id:'gold',n:'Kodak Gold 200',iso:200,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Golden, nostalgic consumer colour. Sunlight looks like summer.',r:{none:1,p:1.33,src:'No maker data beyond 1 second; Tc = Tm^1.33 is a common starting point.'}},
  {id:'ultramax',n:'Kodak UltraMax 400',iso:400,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Punchy everyday colour with visible grain.',r:{none:1,p:1.33,src:'No maker data beyond 1 second; Tc = Tm^1.33 is a common starting point.'}},
  {id:'cinestill',n:'CineStill 800T',iso:800,t:'Colour negative',pr:'C-41',c:'#294892',d:'Tungsten-balanced cinema film. Cool night tones and red halos around lights.',r:{none:1,p:1.33,src:'Treat as a starting point: Tc = Tm^1.33 beyond 1 second, and bracket.'}},
- {id:'trix',n:'Kodak Tri-X 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Gritty, contrasty and endlessly pushable. The reportage standard.',r:{t:[[1,2],[10,50],[100,1200]],src:'Kodak data: 1s → 2s, 10s → 50s, 100s → 20 min, with shorter development.'}},
- {id:'tmax100',n:'Kodak T-Max 100',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Ultra-fine grain and crisp detail. Rewards careful exposure.',r:{t:[[1,1],[10,15],[100,200]],src:'Kodak data: 10s → 15s, 100s → 200s.'}},
- {id:'tmax400',n:'Kodak T-Max 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Clean, sharp and fast, with better long-exposure behaviour than Tri-X.',r:{t:[[1,1.3],[10,15],[100,200]],src:'Kodak data: 1s → 1.3s, 10s → 15s, 100s → 200s.'}},
- {id:'hp5',n:'Ilford HP5 Plus',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Classic, flexible and soft-grained. Pushes well to 1600 and beyond.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
- {id:'fp4',n:'Ilford FP4 Plus',iso:125,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Medium speed with smooth tones. Lovely in medium format.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
- {id:'panf',n:'Ilford Pan F Plus',iso:50,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Slow, almost grainless, high contrast. For bright light and big prints.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
- {id:'d100',n:'Ilford Delta 100',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Modern tabular grain: sharp, smooth and fine.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
- {id:'d400',n:'Ilford Delta 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Fast with finer grain than classic 400 films.',r:{none:1,p:1.41,src:'Ilford data: Tc = Tm^1.41 beyond 1 second.'}},
- {id:'d3200',n:'Ilford Delta 3200',iso:3200,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'For the dark: nightlife, concerts, candlelight. Big, beautiful grain.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
- {id:'sfx',n:'Ilford SFX 200',iso:200,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Extended red sensitivity. With a deep red filter, skies go black and foliage glows.',r:{none:1,p:1.43,src:'Ilford data: Tc = Tm^1.43 beyond 1 second.'}},
- {id:'xp2',n:'Ilford XP2 Super',iso:400,t:'Black and white',pr:'C-41',c:'#ede7d8',d:'Black and white developed in colour chemistry, so any lab can process it.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
+ {id:'trix',n:'Kodak Tri-X 400',iso:400,t:'Black and white',pr:'B&W',c:'#090909',d:'Gritty, contrasty and endlessly pushable. The reportage standard.',r:{t:[[1,2],[10,50],[100,1200]],src:'Kodak data: 1s → 2s, 10s → 50s, 100s → 20 min, with shorter development.'}},
+ {id:'tmax100',n:'Kodak T-Max 100',iso:100,t:'Black and white',pr:'B&W',c:'#090909',d:'Ultra-fine grain and crisp detail. Rewards careful exposure.',r:{t:[[1,1],[10,15],[100,200]],src:'Kodak data: 10s → 15s, 100s → 200s.'}},
+ {id:'tmax400',n:'Kodak T-Max 400',iso:400,t:'Black and white',pr:'B&W',c:'#090909',d:'Clean, sharp and fast, with better long-exposure behaviour than Tri-X.',r:{t:[[1,1.3],[10,15],[100,200]],src:'Kodak data: 1s → 1.3s, 10s → 15s, 100s → 200s.'}},
+ {id:'hp5',n:'Ilford HP5 Plus',iso:400,t:'Black and white',pr:'B&W',c:'#090909',d:'Classic, flexible and soft-grained. Pushes well to 1600 and beyond.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
+ {id:'fp4',n:'Ilford FP4 Plus',iso:125,t:'Black and white',pr:'B&W',c:'#090909',d:'Medium speed with smooth tones. Lovely in medium format.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
+ {id:'panf',n:'Ilford Pan F Plus',iso:50,t:'Black and white',pr:'B&W',c:'#090909',d:'Slow, almost grainless, high contrast. For bright light and big prints.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
+ {id:'d100',n:'Ilford Delta 100',iso:100,t:'Black and white',pr:'B&W',c:'#090909',d:'Modern tabular grain: sharp, smooth and fine.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
+ {id:'d400',n:'Ilford Delta 400',iso:400,t:'Black and white',pr:'B&W',c:'#090909',d:'Fast with finer grain than classic 400 films.',r:{none:1,p:1.41,src:'Ilford data: Tc = Tm^1.41 beyond 1 second.'}},
+ {id:'d3200',n:'Ilford Delta 3200',iso:3200,t:'Black and white',pr:'B&W',c:'#090909',d:'For the dark: nightlife, concerts, candlelight. Big, beautiful grain.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
+ {id:'sfx',n:'Ilford SFX 200',iso:200,t:'Black and white',pr:'B&W',c:'#090909',d:'Extended red sensitivity. With a deep red filter, skies go black and foliage glows.',r:{none:1,p:1.43,src:'Ilford data: Tc = Tm^1.43 beyond 1 second.'}},
+ {id:'xp2',n:'Ilford XP2 Super',iso:400,t:'Black and white',pr:'C-41',c:'#090909',d:'Black and white developed in colour chemistry, so any lab can process it.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
  {id:'e100',n:'Kodak Ektachrome E100',iso:100,t:'Slide',pr:'E-6',c:'#294892',d:'Clean, neutral slide film with cool, true colour.',r:{none:10,p:1.33,src:'Kodak lists no correction up to 10 seconds; beyond that, bracket generously.'}},
  {id:'velvia50',n:'Fujifilm Velvia 50',iso:50,t:'Slide',pr:'E-6',c:'#417057',d:'Intensely saturated landscape film. Exposure must be exact.',r:{t:[[1,1],[4,5],[8,11.3],[16,25.4],[32,64]],src:'Fujifilm data: +1/3 stop at 4s, +1/2 at 8s, +2/3 at 16s, +1 at 32s; longer is not recommended.'}},
  {id:'velvia100',n:'Fujifilm Velvia 100',iso:100,t:'Slide',pr:'E-6',c:'#417057',d:'Velvia saturation with an extra stop of speed.',r:{none:60,t:[[60,60],[120,151]],src:'Fujifilm data: no correction up to 1 minute; about +1/3 stop from 2 minutes.'}},
  {id:'provia',n:'Fujifilm Provia 100F',iso:100,t:'Slide',pr:'E-6',c:'#417057',d:'Balanced, faithful slide film with excellent long-exposure behaviour.',r:{none:128,t:[[128,128],[240,302]],src:'Fujifilm data: no correction up to 128 seconds; +1/3 stop at 4 minutes.'}},
- {id:'acros',n:'Fujifilm Acros II',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Very fine grain and famously little reciprocity failure. A night-photography favourite.',r:{none:120,t:[[120,120],[1000,1414]],src:'Fujifilm data: no correction up to 120 seconds; +1/2 stop from 120 to 1000 seconds.'}}
+ {id:'acros',n:'Fujifilm Acros II',iso:100,t:'Black and white',pr:'B&W',c:'#090909',d:'Very fine grain and famously little reciprocity failure. A night-photography favourite.',r:{none:120,t:[[120,120],[1000,1414]],src:'Fujifilm data: no correction up to 120 seconds; +1/2 stop from 120 to 1000 seconds.'}}
 ];
 const byId=Object.fromEntries(STOCKS.map(s=>[s.id,s]));
 function correct(s,m){const r=s.r;if(m<=(r.none||0))return m;if(r.t){const t=r.t;if(m<t[0][0])return m;if(m===t[0][0])return t[0][1];for(let i=1;i<t.length;i++){const[a,A]=t[i-1],[b,B]=t[i];if(m<=b){const f=(Math.log(m)-Math.log(a))/(Math.log(b)-Math.log(a));return Math.exp(Math.log(A)+f*(Math.log(B)-Math.log(A)))}}const[a,A]=t[t.length-2],[b,B]=t[t.length-1];const k=(Math.log(B)-Math.log(A))/(Math.log(b)-Math.log(a));return B*Math.pow(m/b,k)}const base=r.none||1;return m<=1?m:Math.pow(m,r.p)*(base>1?Math.pow(base,1-r.p):1)}

@@ -28,14 +28,14 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--acc:#294892;--sun:#e59122;--burg:#82002f;--green:#417057}
+:root{color-scheme:light;--bg:#ede7d8;--panel:rgba(9,9,9,.04);--line:rgba(9,9,9,.14);--ink:#090909;--mute:rgba(9,9,9,.62);--acc:#294892;--sun:#e59122;--burg:#82002f;--green:#417057}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:24px;margin-bottom:14px}
 button,input{font:inherit;color:inherit}
-button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
-input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:100%}
+button{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+input{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:100%}
 :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .mute{color:var(--mute)}
@@ -45,13 +45,13 @@ input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radiu
 <body>
 
 <style>
-.hero{background:var(--acc);padding:calc(18px + env(safe-area-inset-top)) 0 0;overflow:hidden}
-.back{color:var(--ink);opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
+.hero{background:var(--acc);color:#ede7d8;padding:calc(18px + env(safe-area-inset-top)) 0 0;overflow:hidden}
+.back{color:inherit;opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
 .hero h1{font-size:clamp(38px,8vw,64px);margin-top:10px}
 .hero p{margin:10px 0 0;max-width:34em}
 .line{display:flex;margin-top:26px;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0}
-.line button{flex:1 0 120px;scroll-snap-align:start;border:0;border-radius:0;text-align:left;padding:14px 14px 18px;background:rgba(9,9,9,.25);border-top:4px solid var(--c);min-height:0}
-.line button.on{background:var(--bg)}
+.line button{color:#ede7d8;flex:1 0 120px;scroll-snap-align:start;border:0;border-radius:0;text-align:left;padding:14px 14px 18px;background:rgba(9,9,9,.25);border-top:4px solid var(--c);min-height:0}
+.line button.on{background:var(--bg);color:#090909}
 .line b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.1}
 .line span{font-size:13px;opacity:.8}
 </style>
@@ -63,7 +63,7 @@ input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radiu
 </div></header>
 
 <style>
-.era{padding:28px 0}
+.era{padding:28px 16px}
 .eraTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:800px){.eraTop{grid-template-columns:minmax(0,1fr)}}
 .eraTop h2{font-size:clamp(32px,6vw,48px);margin-bottom:6px}
@@ -87,12 +87,12 @@ input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radiu
 <main class="wrap era" id="era" aria-live="polite"></main>
 
 <style>
-.band{background:rgba(237,231,216,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.band{background:rgba(9,9,9,.04);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
 .qs{display:grid;gap:16px}
 .q p{margin:0 0 8px;font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{padding:8px 14px;min-height:40px;font-size:15px}
-.chips button.on{background:var(--acc);border-color:var(--acc)}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#ede7d8}
 .result{margin-top:20px;display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}
 @media(max-width:480px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
@@ -132,7 +132,7 @@ const ERAS=[
  who:[['Jacques-Émile Ruhlmann','French ébéniste',[['Luxury veneered cabinets and desks','1920s']]],['Eileen Gray','Irish designer and architect',[['E-1027 adjustable table','1927'],['Bibendum chair','1926']]],['Jean-Michel Frank','French interior designer',[['Minimal club chairs in parchment and straw marquetry','1930s']]]],
  look:['Real veneer shows grain that continues naturally across a panel; printed or laminated imitations repeat','Bakelite and early plastics are heavy and warm to the touch','Original chrome wears through to brass or copper at the edges'],
  tags:{mat:['wood','metal','glass'],shape:['geometric','stepped'],col:['black','gold','cream']}},
-{id:'bauhaus',n:'Bauhaus & Modernism',y:'c. 1919 – 1939',c:'#ede7d8',sw:['#ede7d8','#090909','#82002f','#294892'],
+{id:'bauhaus',n:'Bauhaus & Modernism',y:'c. 1919 – 1939',c:'#090909',sw:['#ede7d8','#090909','#82002f','#294892'],
  mood:'Form follows function. Industrial materials, honest construction and furniture made for mass production.',
  mat:'Tubular steel, leather, canvas, plate glass, bentwood',
  shape:'Cantilevers, clean planes, primary geometry, no ornament',

@@ -38,7 +38,7 @@
 <style>
 .m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:20px 0}
 @media(max-width:820px){.m{grid-template-columns:minmax(0,1fr)}}
-.view{position:relative;border-radius:18px;overflow:hidden;background:rgba(237,231,216,.05);aspect-ratio:3/4;max-height:70vh;width:100%}
+.view{position:relative;border-radius:18px;overflow:hidden;background:#090909;color:#ede7d8;aspect-ratio:3/4;max-height:70vh;width:100%}
 .view video{width:100%;height:100%;object-fit:cover;display:block}
 .view .spot{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--sun);border-radius:50%}
 .view .ev{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;background:rgba(9,9,9,.7);border-radius:14px;padding:10px 14px}
@@ -46,10 +46,10 @@
 .view .start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .scenes button{text-align:left;border-radius:14px;padding:10px 12px;min-height:56px}
-.scenes button[aria-pressed=true]{border-color:var(--sun);background:rgba(229,145,34,.12)}
+.scenes button[aria-pressed=true]{border-color:var(--sun);background:#e59122}
 .scenes small{display:block;color:var(--mute);font-size:13px}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
-.pairs div{background:rgba(237,231,216,.06);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.pairs div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .pairs div.hi{border-color:var(--sun)}
 .pairs b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:22px;font-weight:600}
 .pairs span{color:var(--mute);font-size:14px}

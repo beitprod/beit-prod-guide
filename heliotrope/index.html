@@ -28,13 +28,13 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
+:root{color-scheme:light;--bg:#ede7d8;--panel:rgba(9,9,9,.04);--line:rgba(9,9,9,.14);--ink:#090909;--mute:rgba(9,9,9,.62);--field:rgba(9,9,9,.05);--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:'Clash Display',system-ui,sans-serif;line-height:1.05;margin:0}
 h2{font-size:20px;font-weight:700;margin-bottom:12px}
 button,input,select{font:inherit;color:inherit}
-button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -43,7 +43,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <body>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 10px}
+.top,.hero,.band{--ink:#ede7d8;--mute:rgba(237,231,216,.62);--line:rgba(237,231,216,.14);--panel:rgba(237,231,216,.05);--field:rgba(237,231,216,.07);color:var(--ink);background:#090909;box-shadow:0 0 0 100vmax #090909;clip-path:inset(0 -100vmax)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 16px 10px}
 .top h1{font-size:28px;letter-spacing:-.02em;font-weight:600}
 .top h1 span{color:var(--sun)}
 .back{display:inline-block;color:var(--mute);font-size:13px;text-decoration:none;margin-bottom:4px}.back::before{content:"‹ "}
@@ -75,7 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #time{font-size:52px;font-weight:600;letter-spacing:-.02em}
 #light{color:var(--sun);font-weight:600}
 .dateRow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.dateRow input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;flex:1}
+.dateRow input{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;flex:1}
 .dateRow button{padding:10px 14px}
 input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -112,7 +113,7 @@ input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28
 </section>
 
 <style>
-.band{background:rgba(237,231,216,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 #elev{width:100%;height:210px;display:block;touch-action:none;cursor:crosshair}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -154,10 +155,10 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 40px}
 <style>
 .sheet{position:fixed;inset:0;background:rgba(9,9,9,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet[hidden]{display:none}
-.sheetIn{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:20px 18px 26px;position:relative}
+.sheetIn{background:#ede7d8;color:#090909;border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:20px 18px 26px;position:relative}
 @media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:22px}}
 .sheetIn label{display:block;font-size:13px;color:var(--mute);margin-top:12px}
-.sheetIn input,.sheetIn select{display:block;width:100%;margin-top:4px;background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.sheetIn input,.sheetIn select{display:block;width:100%;margin-top:4px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:180px;overflow:auto}
 .cities button{padding:8px 12px;min-height:40px;font-size:14px}
 .cities button.on{border-color:var(--sun);color:var(--sun)}
@@ -297,16 +298,16 @@ function drawChart(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 
-function moonSvg(frac,phase){const r=26,c=32,wax=phase<.5,k=frac,rx=r*Math.abs(2*k-1),s1=wax?1:0,s2=wax?(k<.5?0:1):(k<.5?1:0);return`<circle cx="${c}" cy="${c}" r="${r}" fill="rgba(237,231,216,.14)"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${s1} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z" fill="#ede7d8"/>`}
+function moonSvg(frac,phase){const r=26,c=32,wax=phase<.5,k=frac,rx=r*Math.abs(2*k-1),s1=wax?1:0,s2=wax?(k<.5?0:1):(k<.5?1:0);return`<circle cx="${c}" cy="${c}" r="${r}" fill="#090909"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${s1} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z" fill="#ede7d8"/>`}
 function phaseName(p){return p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.28?'First quarter':p<.47?'Waxing gibbous':p<.53?'Full moon':p<.72?'Waning gibbous':p<.78?'Last quarter':'Waning crescent'}
 
 function cards(){
   const ev=st.ev,{lat,lon}=st.loc,az=t=>t?`<small>${Math.round(sunPos(t,lat,lon).az)}° ${dir(sunPos(t,lat,lon).az)}</small>`:'';
   let dayLen=ev.sunrise&&ev.sunset?dur((ev.sunset-ev.sunrise)/6e4):(ev.minAlt>-0.833?'24h sun':'No sunrise');
-  const sun=[['#294892','First light',tm(ev.astroDawn)],['#294892','Dawn',tm(ev.civilDawn)],['#e59122','Sunrise',tm(ev.sunrise)+az(ev.sunrise)],['#ede7d8','Solar noon',tm(ev.noon.ms)+`<small>${ev.noon.alt.toFixed(1)}°</small>`],['#82002f','Sunset',tm(ev.sunset)+az(ev.sunset)],['#294892','Dusk',tm(ev.civilDusk)],['#294892','Last light',tm(ev.astroDusk)],['#417057','Day length',dayLen]];
+  const sun=[['#294892','First light',tm(ev.astroDawn)],['#294892','Dawn',tm(ev.civilDawn)],['#e59122','Sunrise',tm(ev.sunrise)+az(ev.sunrise)],['#090909','Solar noon',tm(ev.noon.ms)+`<small>${ev.noon.alt.toFixed(1)}°</small>`],['#82002f','Sunset',tm(ev.sunset)+az(ev.sunset)],['#294892','Dusk',tm(ev.civilDusk)],['#294892','Last light',tm(ev.astroDusk)],['#417057','Day length',dayLen]];
   $('#sunRows').innerHTML=sun.map(([c,k,v])=>`<li><span><i class="dot" style="background:${c}"></i>${k}</span><b>${v}</b></li>`).join('');
   const win=(a,b)=>a&&b?`${tm(a)}–${tm(b)}<small>${dur((b-a)/6e4)}</small>`:'—';
-  const ph=[['#294892','Morning blue hour',win(ev.civilDawn,ev.blueEndAM)],['#e59122','Morning golden hour',win(ev.blueEndAM,ev.goldEndAM)],['#e59122','Evening golden hour',win(ev.goldStartPM,ev.blueStartPM)],['#294892','Evening blue hour',win(ev.blueStartPM,ev.civilDusk)],['#ede7d8','Harsh light',win(ev.goldEndAM,ev.goldStartPM)]];
+  const ph=[['#294892','Morning blue hour',win(ev.civilDawn,ev.blueEndAM)],['#e59122','Morning golden hour',win(ev.blueEndAM,ev.goldEndAM)],['#e59122','Evening golden hour',win(ev.goldStartPM,ev.blueStartPM)],['#294892','Evening blue hour',win(ev.blueStartPM,ev.civilDusk)],['#090909','Harsh light',win(ev.goldEndAM,ev.goldStartPM)]];
   $('#photoRows').innerHTML=ph.map(([c,k,v])=>`<li><span><i class="dot" style="background:${c}"></i>${k}</span><b>${v}</b></li>`).join('');
   const il=moonIll(st.dd.s+12*36e5),mAz=t=>t?`<small>${Math.round(moonPos(t,lat,lon).az)}° ${dir(moonPos(t,lat,lon).az)}</small>`:'';
   $('#moonIcon').innerHTML=moonSvg(il.frac,il.phase);$('#moonPhase').textContent=phaseName(il.phase);$('#moonIll').textContent=Math.round(il.frac*100)+'% lit at midday';
