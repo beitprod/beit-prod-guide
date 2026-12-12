@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lens & Focus · Beit Prod Guide</title>
+<meta name="claude:search" content="Lens and Focus, a free photography calculator in the Beit Prod Guide. Choose a film or sensor format, focal length, aperture and distance to see depth of field, hyperfocal distance, field of view and the full-frame equivalent, medium and large format included. Dark interface with blue accents.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#294892}</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Lens & Focus</h1>
+  <p>How much will be sharp, where to focus for everything, and what a medium format lens equals on 35mm.</p>
+</div></header>
+
+<style>
+.dof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+@media(max-width:800px){.dof{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#scene{width:100%;height:150px;display:block;margin-top:14px}
+input[type=range]{accent-color:var(--blue);padding:0;min-height:30px;border:0;background:none}
+.val{float:right;color:var(--ink)}
+</style>
+<section><div class="wrap dof">
+  <div class="card">
+    <label>Format<select id="fmt"></select></label>
+    <label style="margin-top:14px">Focal length <span class="val" id="fv"></span><input type="range" id="f" min="10" max="500" step="1" value="80"></label>
+    <label style="margin-top:10px">Aperture <span class="val" id="nv"></span><input type="range" id="n" min="0" max="11" step="1" value="5"></label>
+    <label style="margin-top:10px">Focus distance <span class="val" id="sv"></span><input type="range" id="s" min="0" max="1000" step="1" value="500"></label>
+  </div>
+  <div>
+    <div class="stats">
+      <div class="stat"><small>In focus from</small><b id="near">—</b></div>
+      <div class="stat"><small>To</small><b id="far">—</b></div>
+      <div class="stat"><small>Depth of field</small><b id="tot">—</b></div>
+      <div class="stat"><small>Hyperfocal</small><b id="hyp">—</b></div>
+      <div class="stat"><small>Full-frame equivalent</small><b id="eq">—</b></div>
+      <div class="stat"><small>Horizontal view</small><b id="fov">—</b></div>
+    </div>
+    <svg id="scene" aria-label="Depth of field diagram"></svg>
+    <p class="note" id="tip"></p>
+  </div>
+</div></section>
+<footer class="wrap">Depth of field uses the common circle-of-confusion standard of the format's diagonal divided by 1500. Sharpness is also a matter of print size and viewing distance, so treat the edges as soft limits. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// name, width mm, height mm
+const FMT=[['35mm / full frame',36,24],['APS-C',23.6,15.7],['Micro Four Thirds',17.3,13],['6×4.5 medium format',56,41.5],['6×6 medium format',56,56],['6×7 medium format',69.5,56],['6×9 medium format',84,56],['4×5 large format',120,96]];
+const N=[1.4,2,2.8,4,5.6,8,11,16,22,32,45,64];
+let S={};try{S=JSON.parse(localStorage.getItem('bp-lens')||'{}')}catch(_){}
+$('#fmt').innerHTML=FMT.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+$('#fmt').value=S.fmt??4;$('#f').value=S.f??80;$('#n').value=S.n??5;$('#s').value=S.s??500;
+const dist=v=>0.3*Math.pow(100/0.3,v/1000); // 0.3 m to 100 m, log scale
+const m=x=>!isFinite(x)?'Infinity':x<1?Math.round(x*100)+' cm':x<10?x.toFixed(2)+' m':x.toFixed(1)+' m';
+function calc(){
+  const F=FMT[+$('#fmt').value],diag=Math.hypot(F[1],F[2]),c=diag/1500,f=+$('#f').value,Nn=N[+$('#n').value],s=dist(+$('#s').value)*1000;
+  $('#fv').textContent=f+' mm';$('#nv').textContent='f/'+Nn;$('#sv').textContent=m(s/1000);
+  const H=f*f/(Nn*c)+f,near=s*(H-f)/(H+s-2*f),far=s<H?s*(H-f)/(H-s):Infinity;
+  $('#near').textContent=m(near/1000);$('#far').textContent=m(far/1000);$('#tot').textContent=isFinite(far)?m((far-near)/1000):'To infinity';$('#hyp').textContent=m(H/1000);
+  const crop=43.27/diag;$('#eq').textContent=Math.round(f*crop)+' mm';$('#fov').textContent=(2*Math.atan(F[1]/(2*f))*180/Math.PI).toFixed(0)+'°';
+  $('#tip').textContent=s<H?`Focus at ${m(H/1000)} and everything from ${m(H/2000)} to infinity will be acceptably sharp at f/${Nn}.`:`You're focused beyond the hyperfocal distance, so everything from ${m(near/1000)} to infinity is sharp.`;
+  const svg=$('#scene'),W=svg.clientWidth||500,Hh=150,X=d=>12+(W-24)*Math.log(Math.max(d,0.3)/0.3)/Math.log(100/0.3);
+  const x1=X(near/1000),x2=isFinite(far)?X(Math.min(far/1000,100)):W-12,xs=X(s/1000);
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const ticks=[0.5,1,2,5,10,20,50].map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="108" y2="114" stroke="#a39c90"/><text x="${X(d)}" y="130" font-size="12" fill="#a39c90" text-anchor="middle">${d<1?d*100+'cm':d+'m'}</text>`).join('');
+  svg.innerHTML=`<rect x="12" y="40" width="${W-24}" height="60" rx="10" fill="#131110" stroke="#2b2724"/><rect x="${x1}" y="40" width="${Math.max(2,x2-x1)}" height="60" fill="#294892" opacity=".85" rx="6"/><line x1="${xs}" x2="${xs}" y1="30" y2="110" stroke="#e59122" stroke-width="3"/><text x="${xs}" y="22" font-size="12" fill="#e59122" text-anchor="middle">focus</text><text x="${Math.min(Math.max(x1,40),W-80)}" y="76" font-size="13" fill="#ede7d8">${isFinite(far)?'sharp zone':'sharp to infinity →'}</text>${ticks}<text x="${W-14}" y="130" font-size="12" fill="#a39c90" text-anchor="end">∞</text>`;
+  try{localStorage.setItem('bp-lens',JSON.stringify({fmt:$('#fmt').value,f:$('#f').value,n:$('#n').value,s:$('#s').value}))}catch(_){}
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+const ro=new ResizeObserver(calc);ro.observe($('#scene'));calc();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
