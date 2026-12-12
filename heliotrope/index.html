@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heliotrope · Beit Prod Guide</title>
+<meta name="claude:search" content="A sun and moon tracker for photographers and planners. It shows the sun's path on a compass dial, sunrise, sunset, golden hour and blue hour times, an elevation chart through the day, moon phase and moonrise, for any location and date. Part of the Beit Prod Guide, a set of free tools. Similar to sun-path and sun-tracker apps.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Heliotrope">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:'Clash Display',system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:20px;font-weight:700;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 10px}
+.top h1{font-size:28px;letter-spacing:-.02em;font-weight:600}
+.top h1 span{color:var(--sun)}
+.back{display:inline-block;color:var(--mute);font-size:13px;text-decoration:none;margin-bottom:4px}.back::before{content:"‹ "}
+.loc{display:flex;flex-direction:column;align-items:flex-end;text-align:right;border-radius:14px;padding:8px 14px;max-width:60%}
+.loc b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.loc small{color:var(--mute);font-size:13px}
+</style>
+<header class="wrap top">
+  <div><a class="back" href="../">Beit Prod Guide</a><h1>Helio<span>trope</span></h1></div>
+  <button id="locBtn" class="loc" aria-label="Change location"><b id="locName">Dubai</b><small id="locCoord"></small></button>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:6px 16px 26px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:16px}}
+.dialBox{position:relative}
+#dial{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
+.face{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 0}
+.face b{color:var(--ink);font-weight:600}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.note{background:#1b1512;border:1px solid var(--burg);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);margin:12px auto 0;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat .big{font-size:30px;font-weight:700;margin-top:4px}
+.stat em{font-style:normal;color:var(--mute);font-size:14px;margin-left:4px;font-family:Area,system-ui,sans-serif;font-weight:500}
+.clock{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.clockTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#time{font-size:52px;font-weight:600;letter-spacing:-.02em}
+#light{color:var(--sun);font-weight:600}
+.dateRow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.dateRow input{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;flex:1}
+.dateRow button{padding:10px 14px}
+input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pri{background:var(--sun);color:#090909;border-color:var(--sun);font-weight:600}
+#next{margin:12px 0 0;font-size:15px;color:var(--mute)}
+#next b{color:var(--ink)}
+</style>
+<section class="wrap hero">
+  <div class="dialBox">
+    <svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Sun path compass dial"></svg>
+    <p class="face">Top of dial faces <b id="facing">North</b> · drag to turn</p>
+    <div class="tools">
+      <button id="hereBtn">Locate me</button>
+      <button id="compassBtn">Live compass</button>
+      <button id="arBtn">Camera view</button>
+      <button id="northBtn">Reset to north</button>
+    </div>
+    <p id="note" class="note" hidden></p>
+  </div>
+  <div>
+    <div class="stats" id="stats"></div>
+    <div class="clock">
+      <div class="clockTop"><div id="time" class="big">--:--</div><div id="light"></div></div>
+      <div class="dateRow">
+        <button id="prevDay" aria-label="Previous day">‹</button>
+        <input type="date" id="date" aria-label="Date">
+        <button id="nextDay" aria-label="Next day">›</button>
+      </div>
+      <input type="range" id="slider" min="0" max="1440" step="1" aria-label="Time of day">
+      <div class="btns"><button id="nowBtn" class="pri">Now</button><button id="playBtn">Play the day</button></div>
+      <p id="next"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{background:#100e0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+#elev{width:100%;height:210px;display:block;touch-action:none;cursor:crosshair}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Light through the day</h2>
+    <svg id="elev" aria-label="Sun elevation through the day"></svg>
+    <div class="key"><span><i style="background:#e59122"></i>Golden hour</span><span><i style="background:#294892"></i>Blue hour</span><span><i style="background:rgba(41,72,146,.4)"></i>Twilight</span><span><i style="background:#ede7d8;opacity:.7"></i>Sun</span><span><i style="border:1px dashed #a39c90"></i>Moon</span></div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:26px 16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0}
+.rows span{color:var(--mute)}
+.rows b{font-weight:600;text-align:right}
+.rows b small{color:var(--mute);font-weight:400;margin-left:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.moonTop{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.moonTop .big{font-size:22px}
+.moonTop p{margin:2px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section class="wrap cards">
+  <div class="card"><h2>Sun</h2><ul class="rows" id="sunRows"></ul></div>
+  <div class="card"><h2>Photo windows</h2><ul class="rows" id="photoRows"></ul></div>
+  <div class="card"><h2>Moon</h2><div class="moonTop"><svg id="moonIcon" width="64" height="64" viewBox="0 0 64 64"></svg><div><div class="big" id="moonPhase"></div><p id="moonIll"></p></div></div><ul class="rows" id="moonRows"></ul></div>
+</section>
+
+<style>
+footer{color:var(--mute);font-size:13px;padding:0 16px 40px}
+</style>
+<footer class="wrap">Positions are calculated on the device with standard solar and lunar formulas, accurate to about a minute. Golden hour is taken as the sun between −4° and 6°, blue hour between −6° and −4°. Locate me, Live compass and Camera view use your phone’s GPS, compass and camera; add Heliotrope to your home screen to use it like an app.</footer>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet[hidden]{display:none}
+.sheetIn{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:20px 18px 26px;position:relative}
+@media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:22px}}
+.sheetIn label{display:block;font-size:13px;color:var(--mute);margin-top:12px}
+.sheetIn input,.sheetIn select{display:block;width:100%;margin-top:4px;background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:180px;overflow:auto}
+.cities button{padding:8px 12px;min-height:40px;font-size:14px}
+.cities button.on{border-color:var(--sun);color:var(--sun)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.x{position:absolute;top:14px;right:14px;padding:6px 12px;min-height:36px}
+.ar{position:fixed;inset:0;background:#000;z-index:30}
+.ar[hidden]{display:none}
+.ar video,.ar canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar .x{z-index:2;top:16px;right:16px}
+.ar p{position:absolute;left:16px;bottom:20px;margin:0;z-index:2;background:rgba(9,9,9,.7);padding:8px 12px;border-radius:10px;font-size:14px}
+</style>
+<div id="sheet" class="sheet" hidden>
+  <div class="sheetIn" role="dialog" aria-label="Location">
+    <h2>Location</h2>
+    <button id="closeSheet" class="x">Close</button>
+    <label>Find a city<input id="q" placeholder="Type to filter"></label>
+    <div class="cities" id="cities"></div>
+    <div class="two">
+      <label>Latitude<input id="lat" inputmode="decimal" placeholder="25.1372"></label>
+      <label>Longitude<input id="lon" inputmode="decimal" placeholder="55.2263"></label>
+    </div>
+    <label>Name<input id="lname" placeholder="Shoot location"></label>
+    <label>Time zone<select id="tzs"></select></label>
+    <div class="btns" style="margin-top:16px"><button id="gps">Use my location</button><button id="saveLoc" class="pri">Save location</button></div>
+    <p id="sheetNote" class="note" hidden></p>
+  </div>
+</div>
+
+<div id="ar" class="ar" hidden>
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="arc"></canvas>
+  <button id="closeAr" class="x">Close</button>
+  <p id="arInfo"></p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rad=Math.PI/180,DAY=864e5,J1970=2440588,J2000=2451545,OB=rad*23.4397;
+const days=ms=>ms/DAY-0.5+J1970-J2000;
+const sid=(d,lw)=>rad*(280.16+360.9856235*d)-lw;
+function sunC(d){const M=rad*(357.5291+0.98560028*d),C=rad*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M)),L=M+C+rad*102.9372+Math.PI;return{dec:Math.asin(Math.sin(OB)*Math.sin(L)),ra:Math.atan2(Math.sin(L)*Math.cos(OB),Math.cos(L))}}
+function moonC(d){const L=rad*(218.316+13.176396*d),M=rad*(134.963+13.064993*d),F=rad*(93.272+13.22935*d),l=L+rad*6.289*Math.sin(M),b=rad*5.128*Math.sin(F);return{ra:Math.atan2(Math.sin(l)*Math.cos(OB)-Math.tan(b)*Math.sin(OB),Math.cos(l)),dec:Math.asin(Math.sin(b)*Math.cos(OB)+Math.cos(b)*Math.sin(OB)*Math.sin(l)),dist:385001-20905*Math.cos(M)}}
+function horiz(c,d,lat,lon){const H=sid(d,rad*-lon)-c.ra,p=rad*lat;return{alt:Math.asin(Math.sin(p)*Math.sin(c.dec)+Math.cos(p)*Math.cos(c.dec)*Math.cos(H)),az:(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(p)-Math.tan(c.dec)*Math.cos(p))/rad+540)%360}}
+function sunPos(ms,lat,lon){const d=days(ms),h=horiz(sunC(d),d,lat,lon);return{alt:h.alt/rad,az:h.az}}
+function moonPos(ms,lat,lon){const d=days(ms),h=horiz(moonC(d),d,lat,lon);const a=Math.max(h.alt,0);return{alt:(h.alt+0.0002967/Math.tan(a+0.00312536/(a+0.08901179)))/rad,az:h.az}}
+function moonIll(ms){const d=days(ms),s=sunC(d),m=moonC(d),sd=149598000;const phi=Math.acos(Math.sin(s.dec)*Math.sin(m.dec)+Math.cos(s.dec)*Math.cos(m.dec)*Math.cos(s.ra-m.ra));const inc=Math.atan2(sd*Math.sin(phi),m.dist-sd*Math.cos(phi));const ang=Math.atan2(Math.cos(s.dec)*Math.sin(s.ra-m.ra),Math.sin(s.dec)*Math.cos(m.dec)-Math.cos(s.dec)*Math.sin(m.dec)*Math.cos(s.ra-m.ra));return{frac:(1+Math.cos(inc))/2,phase:0.5+0.5*inc*(ang<0?-1:1)/Math.PI}}
+
+const CITIES=[["Dubai, Al Quoz",25.1372,55.2263,"Asia/Dubai"],["Abu Dhabi",24.4539,54.3773,"Asia/Dubai"],["Sharjah",25.3463,55.4209,"Asia/Dubai"],["Doha",25.2854,51.531,"Asia/Qatar"],["Riyadh",24.7136,46.6753,"Asia/Riyadh"],["Beirut",33.8938,35.5018,"Asia/Beirut"],["Limassol",34.6786,33.0413,"Asia/Nicosia"],["Athens",37.9838,23.7275,"Europe/Athens"],["Mykonos",37.4467,25.3289,"Europe/Athens"],["Milan",45.4642,9.19,"Europe/Rome"],["Paris",48.8566,2.3522,"Europe/Paris"],["London",51.5072,-0.1276,"Europe/London"],["Marrakech",31.6295,-7.9811,"Africa/Casablanca"],["Reykjavík",64.1466,-21.9426,"Atlantic/Reykjavik"],["New York",40.7128,-74.006,"America/New_York"],["Los Angeles",34.0522,-118.2437,"America/Los_Angeles"],["Mexico City",19.4326,-99.1332,"America/Mexico_City"],["Tokyo",35.6762,139.6503,"Asia/Tokyo"],["Sydney",-33.8688,151.2093,"Australia/Sydney"]];
+const DIRS='N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
+const dir=a=>DIRS[Math.round(((a%360)+360)%360/22.5)%16];
+
+const st={loc:{name:CITIES[0][0],lat:CITIES[0][1],lon:CITIES[0][2],tz:CITIES[0][3]},heading:0,pitch:0,t:0,live:true};
+try{const s=JSON.parse(localStorage.getItem('heliotrope')||'null');if(s&&s.loc&&isFinite(s.loc.lat))st.loc=s.loc;if(s&&isFinite(s.heading))st.heading=s.heading}catch(_){}
+const save=()=>{try{localStorage.setItem('heliotrope',JSON.stringify({loc:st.loc,heading:st.heading}))}catch(_){}};
+
+const fmts={};
+function fmt(tz,o){const k=tz+JSON.stringify(o);return fmts[k]||(fmts[k]=new Intl.DateTimeFormat('en-GB',{timeZone:tz,...o}))}
+function parts(ms,tz){const o={};for(const p of fmt(tz,{hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(ms))o[p.type]=+p.value;return o}
+function offset(ms,tz){const p=parts(ms,tz);return Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second)-Math.floor(ms/1000)*1000}
+function zoned(y,m,d,min,tz){const g=Date.UTC(y,m-1,d,0,min);const o=offset(g,tz);let r=g-o;const o2=offset(r,tz);if(o2!==o)r=g-o2;return r}
+const tm=ms=>ms==null?'—':fmt(st.loc.tz,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ms);
+const dur=m=>m==null||m<0?'—':(m>=60?Math.floor(m/60)+'h ':'')+String(Math.round(m%60)).padStart(m>=60?2:1,'0')+'m';
+
+function today(){const p=parts(Date.now(),st.loc.tz);return{y:p.year,m:p.month,d:p.day}}
+st.date=today();
+
+function sample(y,m,d,step,withMoon){const {lat,lon,tz}=st.loc;const s=zoned(y,m,d,0,tz),e=zoned(y,m,d+1,0,tz),n=Math.round((e-s)/6e4);const sun=[],moon=[];for(let i=0;i<=n;i+=step){const ms=s+i*6e4;sun.push({i,ms,...sunPos(ms,lat,lon)});if(withMoon&&i%10===0)moon.push({i,ms,...moonPos(ms,lat,lon)})}return{s,e,n,sun,moon}}
+function cross(arr,h,rise){let out=null;for(let k=1;k<arr.length;k++){const a=arr[k-1].alt-h,b=arr[k].alt-h;if(rise?(a<0&&b>=0):(a>=0&&b<0)){const ms=arr[k-1].ms+(arr[k].ms-arr[k-1].ms)*a/(a-b);if(rise){return ms}out=ms}}return out}
+
+function compute(){
+  const {y,m,d}=st.date;
+  const dd=sample(y,m,d,1,true);st.dd=dd;
+  const S=dd.sun,r=h=>cross(S,h,true),f=h=>cross(S,h,false);
+  let noon=S[0];for(const s of S)if(s.alt>noon.alt)noon=s;
+  st.ev={astroDawn:r(-18),nautDawn:r(-12),civilDawn:r(-6),blueEndAM:r(-4),sunrise:r(-0.833),goldEndAM:r(6),noon,goldStartPM:f(6),sunset:f(-0.833),blueStartPM:f(-4),civilDusk:f(-6),nautDusk:f(-12),astroDusk:f(-18),moonrise:cross(dd.moon,0.133,true),moonset:cross(dd.moon,0.133,false),minAlt:Math.min(...S.map(s=>s.alt))};
+  st.sol=[[6,21,'Jun 21'],[12,21,'Dec 21']].map(([mm,day,label])=>({label,pts:sample(y,mm,day,6,false).sun}));
+  const sl=$('#slider');sl.max=dd.n;
+  $('#date').value=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const L=st.loc;$('#locName').textContent=L.name;$('#locCoord').textContent=`${Math.abs(L.lat).toFixed(3)}°${L.lat>=0?'N':'S'} ${Math.abs(L.lon).toFixed(3)}°${L.lon>=0?'E':'W'}`;
+  cards();
+}
+
+function lightName(a){return a<-18?'Night':a<-6?'Twilight':a<-4?'Blue hour':a<6?'Golden hour':'Daylight'}
+const at=()=>st.dd.s+st.t*6e4;
+
+function stats(){
+  const ms=at(),{lat,lon}=st.loc,s=sunPos(ms,lat,lon),mo=moonPos(ms,lat,lon);
+  const shadow=s.alt>0.5?(1/Math.tan(s.alt*rad)).toFixed(2):null;
+  const items=[['Sun azimuth',Math.round(s.az)+'°',dir(s.az)],['Sun elevation',s.alt.toFixed(1)+'°',s.alt<0?'below':''],['Shadow length',shadow?shadow+'×':'—',shadow?'height':''],['Moon',mo.alt>0?Math.round(mo.az)+'°':'Down',mo.alt>0?dir(mo.az)+' · '+mo.alt.toFixed(0)+'°':'']];
+  $('#stats').innerHTML=items.map(([k,v,u])=>`<div class="stat"><small>${k}</small><div class="big">${v}<em>${u}</em></div></div>`).join('');
+  $('#time').textContent=tm(ms);$('#light').textContent=lightName(s.alt);
+  $('#slider').value=st.t;
+  const ev=st.ev,now=Date.now(),list=[['Morning golden hour',ev.blueEndAM],['Sunrise',ev.sunrise],['Evening golden hour',ev.goldStartPM],['Sunset',ev.sunset],['Blue hour',ev.blueStartPM],['Last light',ev.civilDusk]];
+  const nx=st.live&&list.find(([,t])=>t&&t>now);
+  $('#next').innerHTML=nx?`<b>${nx[0]}</b> in ${dur((nx[1]-now)/6e4)} · ${tm(nx[1])}`:(st.live?'':'Showing a chosen time. Tap Now to follow the clock.');
+}
+
+const C=200,R=168;
+function pol(az,alt){const r=R*(90-Math.max(alt,0))/90,a=(az-st.heading)*rad;return[C+r*Math.sin(a),C-r*Math.cos(a)]}
+function pathD(arr){let d='',on=false;for(const s of arr){if(s.alt>=0){const[x,y]=pol(s.az,s.alt);d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}return d}
+function drawDial(){
+  const ev=st.ev,S=st.dd.sun,ms=at(),{lat,lon}=st.loc,sun=sunPos(ms,lat,lon),mo=moonPos(ms,lat,lon),il=moonIll(ms);
+  let g=`<defs><radialGradient id="sky"><stop offset="0" stop-color="#294892" stop-opacity=".55"/><stop offset="1" stop-color="#294892" stop-opacity=".1"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#e59122" stop-opacity=".85"/><stop offset="1" stop-color="#e59122" stop-opacity="0"/></radialGradient></defs>`;
+  g+=`<circle cx="${C}" cy="${C}" r="${R}" fill="url(#sky)" stroke="#ede7d8" stroke-opacity=".4"/>`;
+  for(const a of[30,60]){const r=R*(90-a)/90;g+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#ede7d8" stroke-opacity=".18" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-r-4}" font-size="10" fill="#a39c90">${a}°</text>`}
+  for(let a=0;a<360;a+=10){const q=(a-st.heading)*rad,l=a%90?6:12;g+=`<line x1="${C+(R-l)*Math.sin(q)}" y1="${C-(R-l)*Math.cos(q)}" x2="${C+R*Math.sin(q)}" y2="${C-R*Math.cos(q)}" stroke="#ede7d8" stroke-opacity="${a%90?.35:.8}"/>`}
+  ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const q=(i*45-st.heading)*rad,rr=R+17;g+=`<text x="${C+rr*Math.sin(q)}" y="${C-rr*Math.cos(q)+4}" text-anchor="middle" font-family="Clash Display, system-ui, sans-serif" font-weight="700" font-size="${i%2?10:14}" fill="${t==='N'?'#e59122':'#ede7d8'}" fill-opacity="${i%2?.6:1}">${t}</text>`});
+  for(const so of st.sol){g+=`<path d="${pathD(so.pts)}" fill="none" stroke="#ede7d8" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 4"/>`;let top=so.pts[0];for(const p of so.pts)if(p.alt>top.alt)top=p;if(top.alt>0){const[x,y]=pol(top.az,top.alt);g+=`<text x="${x+10}" y="${y-8}" font-size="9" fill="#a39c90">${so.label}</text>`}}
+  const ray=(t,col,label)=>{if(!t)return'';const p=sunPos(t,lat,lon),q=(p.az-st.heading)*rad,x=C+R*Math.sin(q),y=C-R*Math.cos(q);return`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/><circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#ede7d8" stroke-width="1"/><text x="${C+(R-22)*Math.sin(q)}" y="${C-(R-22)*Math.cos(q)+3}" text-anchor="middle" font-size="9.5" fill="#ede7d8">${label} ${tm(t)}</text>`};
+  g+=ray(ev.sunrise,'#e59122','Rise')+ray(ev.sunset,'#82002f','Set');
+  g+=`<path d="${pathD(S.filter((s,i)=>i%3===0))}" fill="none" stroke="#e59122" stroke-width="3" stroke-linecap="round"/>`;
+  for(const s of S){if(s.i%60||s.alt<1)continue;const[x,y]=pol(s.az,s.alt),dx=x-C,dy=y-C,l=Math.hypot(dx,dy)||1;g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#ede7d8"/><text x="${x+dx/l*11}" y="${y+dy/l*11+3}" text-anchor="middle" font-size="9" fill="#ede7d8" fill-opacity=".75">${s.i/60}</text>`}
+  if(sun.alt>0.5){const sh=Math.min(R*.9,26/Math.tan(sun.alt*rad)),q=(sun.az+180-st.heading)*rad;g+=`<line x1="${C}" y1="${C}" x2="${C+sh*Math.sin(q)}" y2="${C-sh*Math.cos(q)}" stroke="#090909" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>`}
+  if(mo.alt>0){const[x,y]=pol(mo.az,mo.alt);g+=`<circle cx="${x}" cy="${y}" r="7" fill="#ede7d8" fill-opacity="${.35+.65*il.frac}" stroke="#ede7d8"/>`}
+  if(sun.alt>0){const[x,y]=pol(sun.az,sun.alt);g+=`<circle cx="${x}" cy="${y}" r="28" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="11" fill="#e59122" stroke="#ede7d8" stroke-width="1.5"/>`}
+  else{const q=(sun.az-st.heading)*rad;g+=`<circle cx="${C+R*Math.sin(q)}" cy="${C-R*Math.cos(q)}" r="9" fill="#090909" stroke="#e59122" stroke-width="2"/>`}
+  g+=`<circle cx="${C}" cy="${C}" r="4" fill="#ede7d8"/>`;
+  $('#dial').innerHTML=g;
+  $('#facing').textContent=`${Math.round((st.heading%360+360)%360)}° ${dir(st.heading)}`;
+}
+
+function bandCol(a){return a<-18?'rgba(41,72,146,.08)':a<-6?'rgba(41,72,146,.38)':a<-4?'#294892':a<6?'rgba(229,145,34,.7)':'rgba(237,231,216,.07)'}
+function drawChart(){
+  const svg=$('#elev'),W=svg.clientWidth||600,H=210,T=10,B=24,S=st.dd.sun,n=st.dd.n,ev=st.ev;
+  const yMax=Math.min(90,Math.max(30,Math.ceil((ev.noon.alt+8)/10)*10)),yMin=-24;
+  const X=i=>i/n*W,Y=a=>T+(yMax-Math.max(yMin,Math.min(yMax,a)))/(yMax-yMin)*(H-T-B);
+  let g='';
+  for(let i=0;i<S.length;i+=5){g+=`<rect x="${X(i).toFixed(1)}" y="${T}" width="${(X(5)+.6).toFixed(1)}" height="${H-T-B}" fill="${bandCol(S[i].alt)}"/>`}
+  g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ede7d8" stroke-opacity=".4"/><text x="6" y="${Y(0)-5}" font-size="11" fill="#a39c90">Horizon</text>`;
+  g+=`<polyline fill="none" stroke="#a39c90" stroke-width="1.5" stroke-dasharray="4 4" points="${st.dd.moon.map(m=>X(m.i).toFixed(1)+','+Y(m.alt).toFixed(1)).join(' ')}"/>`;
+  g+=`<polyline fill="none" stroke="#ede7d8" stroke-width="2.5" points="${S.filter((s,i)=>i%5===0).map(s=>X(s.i).toFixed(1)+','+Y(s.alt).toFixed(1)).join(' ')}"/>`;
+  const step=W<480?6:3;for(let h=0;h<=24;h+=step){const x=Math.min(W-12,Math.max(10,X(h*60)));g+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a39c90">${String(h%24).padStart(2,'0')}</text>`}
+  const s=S[Math.min(S.length-1,st.t)];
+  g+=`<line x1="${X(st.t)}" x2="${X(st.t)}" y1="${T}" y2="${H-B}" stroke="#e59122" stroke-width="2"/><circle cx="${X(st.t)}" cy="${Y(s.alt)}" r="6" fill="#e59122" stroke="#ede7d8" stroke-width="1.5"/>`;
+  g+=`<text x="${Math.min(W-40,X(ev.noon.i))}" y="${Y(ev.noon.alt)-8}" text-anchor="middle" font-size="11" fill="#ede7d8">${ev.noon.alt.toFixed(0)}° at noon</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+
+function moonSvg(frac,phase){const r=26,c=32,wax=phase<.5,k=frac,rx=r*Math.abs(2*k-1),s1=wax?1:0,s2=wax?(k<.5?0:1):(k<.5?1:0);return`<circle cx="${c}" cy="${c}" r="${r}" fill="#2b2724"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${s1} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z" fill="#ede7d8"/>`}
+function phaseName(p){return p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.28?'First quarter':p<.47?'Waxing gibbous':p<.53?'Full moon':p<.72?'Waning gibbous':p<.78?'Last quarter':'Waning crescent'}
+
+function cards(){
+  const ev=st.ev,{lat,lon}=st.loc,az=t=>t?`<small>${Math.round(sunPos(t,lat,lon).az)}° ${dir(sunPos(t,lat,lon).az)}</small>`:'';
+  let dayLen=ev.sunrise&&ev.sunset?dur((ev.sunset-ev.sunrise)/6e4):(ev.minAlt>-0.833?'24h sun':'No sunrise');
+  const sun=[['#294892','First light',tm(ev.astroDawn)],['#294892','Dawn',tm(ev.civilDawn)],['#e59122','Sunrise',tm(ev.sunrise)+az(ev.sunrise)],['#ede7d8','Solar noon',tm(ev.noon.ms)+`<small>${ev.noon.alt.toFixed(1)}°</small>`],['#82002f','Sunset',tm(ev.sunset)+az(ev.sunset)],['#294892','Dusk',tm(ev.civilDusk)],['#294892','Last light',tm(ev.astroDusk)],['#417057','Day length',dayLen]];
+  $('#sunRows').innerHTML=sun.map(([c,k,v])=>`<li><span><i class="dot" style="background:${c}"></i>${k}</span><b>${v}</b></li>`).join('');
+  const win=(a,b)=>a&&b?`${tm(a)}–${tm(b)}<small>${dur((b-a)/6e4)}</small>`:'—';
+  const ph=[['#294892','Morning blue hour',win(ev.civilDawn,ev.blueEndAM)],['#e59122','Morning golden hour',win(ev.blueEndAM,ev.goldEndAM)],['#e59122','Evening golden hour',win(ev.goldStartPM,ev.blueStartPM)],['#294892','Evening blue hour',win(ev.blueStartPM,ev.civilDusk)],['#ede7d8','Harsh light',win(ev.goldEndAM,ev.goldStartPM)]];
+  $('#photoRows').innerHTML=ph.map(([c,k,v])=>`<li><span><i class="dot" style="background:${c}"></i>${k}</span><b>${v}</b></li>`).join('');
+  const il=moonIll(st.dd.s+12*36e5),mAz=t=>t?`<small>${Math.round(moonPos(t,lat,lon).az)}° ${dir(moonPos(t,lat,lon).az)}</small>`:'';
+  $('#moonIcon').innerHTML=moonSvg(il.frac,il.phase);$('#moonPhase').textContent=phaseName(il.phase);$('#moonIll').textContent=Math.round(il.frac*100)+'% lit at midday';
+  $('#moonRows').innerHTML=[['Moonrise',tm(ev.moonrise)+mAz(ev.moonrise)],['Moonset',tm(ev.moonset)+mAz(ev.moonset)]].map(([k,v])=>`<li><span>${k}</span><b>${v}</b></li>`).join('');
+}
+
+let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;stats();drawDial();drawChart()})}
+function goNow(){st.live=true;const t=today();if(t.y!==st.date.y||t.m!==st.date.m||t.d!==st.date.d){st.date=t;compute()}st.t=Math.max(0,Math.min(st.dd.n,Math.round((Date.now()-st.dd.s)/6e4)));render()}
+function setDate(y,m,d){const u=new Date(Date.UTC(y,m-1,d));st.date={y:u.getUTCFullYear(),m:u.getUTCMonth()+1,d:u.getUTCDate()};st.live=false;compute();st.t=Math.min(st.t,st.dd.n);render()}
+
+$('#slider').addEventListener('input',e=>{st.live=false;st.t=+e.target.value;render()});
+$('#nowBtn').addEventListener('click',goNow);
+$('#prevDay').addEventListener('click',()=>setDate(st.date.y,st.date.m,st.date.d-1));
+$('#nextDay').addEventListener('click',()=>setDate(st.date.y,st.date.m,st.date.d+1));
+$('#date').addEventListener('change',e=>{const[y,m,d]=e.target.value.split('-').map(Number);if(y)setDate(y,m,d)});
+let play=null;
+$('#playBtn').addEventListener('click',()=>{if(play){clearInterval(play);play=null;$('#playBtn').textContent='Play the day';return}st.live=false;$('#playBtn').textContent='Pause';play=setInterval(()=>{st.t=(st.t+6)%(st.dd.n+1);render()},40)});
+setInterval(()=>{if(st.live)goNow()},30000);
+
+const dial=$('#dial');let drag=null;
+const ang=e=>{const b=dial.getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))/rad};
+dial.addEventListener('pointerdown',e=>{drag={a:ang(e),h:st.heading};dial.setPointerCapture(e.pointerId)});
+dial.addEventListener('pointermove',e=>{if(!drag)return;st.heading=(drag.h-(ang(e)-drag.a)+720)%360;render()});
+dial.addEventListener('pointerup',()=>{drag=null;save()});
+$('#northBtn').addEventListener('click',()=>{st.heading=0;save();render()});
+
+const elev=$('#elev');let cd=false;
+const chartT=e=>{const b=elev.getBoundingClientRect();st.live=false;st.t=Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*st.dd.n);render()};
+elev.addEventListener('pointerdown',e=>{cd=true;elev.setPointerCapture(e.pointerId);chartT(e)});
+elev.addEventListener('pointermove',e=>{if(cd)chartT(e)});
+elev.addEventListener('pointerup',()=>{cd=false});
+const ro=new ResizeObserver(()=>render());ro.observe(elev);
+
+const MSG='Sensors are blocked in this view. Open Heliotrope from its own link (not inside Claude) to use the live compass, camera and location.';
+const note=(el,t)=>{el.textContent=t;el.hidden=false};
+let sensing=false,gotSensor=false,smooth=null;
+function camDir(a,b,g){a*=rad;b*=rad;g*=rad;const sA=Math.sin(a),cA=Math.cos(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(g),cG=Math.cos(g);const x=cA*sG+sA*sB*cG,y=sA*sG-cA*sB*cG,z=cB*cG;return{hd:(Math.atan2(-x,-y)/rad+360)%360,pitch:Math.asin(Math.max(-1,Math.min(1,-z)))/rad}}
+function onOri(e){
+  if(e.alpha==null&&e.webkitCompassHeading==null)return;
+  const abs=e.type==='deviceorientationabsolute'||e.absolute,c=camDir(e.alpha||0,e.beta||0,e.gamma||0),arOpen=!$('#ar').hidden;let hd;
+  if(e.webkitCompassHeading!=null)hd=e.webkitCompassHeading;
+  else if(abs)hd=(arOpen||c.pitch>-45)?c.hd:(360-e.alpha)%360;
+  else return;
+  gotSensor=true;smooth=smooth==null?hd:smooth+(((hd-smooth+540)%360)-180)*0.25;
+  st.heading=(smooth+360)%360;st.pitch=c.pitch;if(!arOpen)render();
+}
+function askMotion(){return typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'?DeviceOrientationEvent.requestPermission():Promise.resolve('granted')}
+function listen(){if(!sensing){sensing=true;addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)}setTimeout(()=>{if(!gotSensor)note($('#note'),MSG)},3000);$('#compassBtn').textContent='Compass on';$('#compassBtn').classList.add('pri')}
+$('#compassBtn').addEventListener('click',()=>{if(!isSecureContext)return note($('#note'),MSG);askMotion().then(r=>{if(r==='denied')throw 0;listen()}).catch(()=>note($('#note'),MSG))});
+
+let stream=null,arLoop=0;
+$('#arBtn').addEventListener('click',()=>{
+  if(!isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return note($('#note'),MSG);
+  const perm=askMotion(),cam=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  Promise.all([perm,cam]).then(([r,s])=>{
+    stream=s;if(r!=='denied')listen();$('#cam').srcObject=s;$('#ar').hidden=false;
+    const cv=$('#arc'),x=cv.getContext('2d');
+    const loop=()=>{arLoop=requestAnimationFrame(loop);const dpr=devicePixelRatio||1,w=cv.clientWidth*dpr,h=cv.clientHeight*dpr;if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;x.clearRect(0,0,w,h);
+      const fov=w<h?52:68,ppd=w/fov,hd=st.heading,p=st.pitch||0;
+      const P=(az,alt)=>[w/2+(((az-hd+540)%360)-180)*ppd,h/2-(alt-p)*ppd];
+      x.lineWidth=2*dpr;x.strokeStyle='rgba(237,231,216,.6)';x.beginPath();const hy=P(0,0)[1];x.moveTo(0,hy);x.lineTo(w,hy);x.stroke();
+      x.font=`${12*dpr}px Area,system-ui,sans-serif`;x.fillStyle='rgba(237,231,216,.8)';x.textAlign='center';
+      for(let a=0;a<360;a+=45){const q=P(a,0);if(q[0]>-20&&q[0]<w+20)x.fillText(DIRS[a/22.5],q[0],hy+18*dpr)}
+      const line=(arr,col,wd,dash)=>{x.strokeStyle=col;x.lineWidth=wd*dpr;x.setLineDash(dash.map(v=>v*dpr));x.beginPath();let last=null;for(const s of arr){if(s.alt<-3){last=null;continue}const q=P(s.az,s.alt);if(last&&Math.abs(q[0]-last[0])<w/2)x.lineTo(q[0],q[1]);else x.moveTo(q[0],q[1]);last=q}x.stroke();x.setLineDash([])};
+      for(const so of st.sol)line(so.pts,'rgba(237,231,216,.45)',1.5,[5,5]);
+      line(st.dd.sun.filter((s,i)=>i%3===0),'#e59122',4,[]);
+      x.fillStyle='#ede7d8';x.font=`600 ${13*dpr}px Area,system-ui,sans-serif`;
+      for(const s of st.dd.sun){if(s.i%60||s.alt<-3)continue;const q=P(s.az,s.alt);x.beginPath();x.arc(q[0],q[1],4*dpr,0,7);x.fill();x.fillText(String(s.i/60),q[0],q[1]-10*dpr)}
+      const mp=moonPos(at(),st.loc.lat,st.loc.lon);if(mp.alt>-3){const q=P(mp.az,mp.alt);x.fillStyle='rgba(237,231,216,.85)';x.beginPath();x.arc(q[0],q[1],9*dpr,0,7);x.fill()}
+      const sp=sunPos(at(),st.loc.lat,st.loc.lon),q=P(sp.az,sp.alt);x.fillStyle='#e59122';x.strokeStyle='#ede7d8';x.lineWidth=2*dpr;x.beginPath();x.arc(q[0],q[1],14*dpr,0,7);x.fill();x.stroke();
+      $('#arInfo').textContent=`Facing ${Math.round(hd)}° ${dir(hd)} · tilt ${Math.round(p)}° · sun ${Math.round(sp.az)}° / ${sp.alt.toFixed(0)}° at ${tm(at())}`};
+    loop();
+  }).catch(()=>{if(stream)stream.getTracks().forEach(t=>t.stop());note($('#note'),'Camera or motion access was refused. Allow both in your browser settings, then try again.')});
+});
+$('#closeAr').addEventListener('click',()=>{cancelAnimationFrame(arLoop);if(stream)stream.getTracks().forEach(t=>t.stop());$('#ar').hidden=true;render()});
+
+function setHere(p){let tz=st.loc.tz;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(_){}st.loc={name:'My location',lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),tz};save();st.date=today();compute();goNow()}
+function locate(quiet){if(!isSecureContext||!navigator.geolocation){if(!quiet)note($('#note'),MSG);return}navigator.geolocation.getCurrentPosition(setHere,()=>{if(!quiet)note($('#note'),'Location was refused. Allow it in your browser settings, or pick a city from the location button.')},{enableHighAccuracy:true,timeout:10000})}
+$('#hereBtn').addEventListener('click',()=>locate(false));
+try{navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')locate(true)}).catch(()=>{})}catch(_){}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+
+let tzList=[];try{tzList=Intl.supportedValuesOf('timeZone')}catch(_){tzList=[...new Set(CITIES.map(c=>c[3]))]}
+function fillSheet(){
+  const L=st.loc;$('#lat').value=L.lat;$('#lon').value=L.lon;$('#lname').value=L.name;
+  const list=tzList.includes(L.tz)?tzList:[L.tz,...tzList];$('#tzs').innerHTML=list.map(t=>`<option${t===L.tz?' selected':''}>${t}</option>`).join('');
+  cityList('');$('#q').value='';$('#sheetNote').hidden=true;
+}
+function cityList(q){q=q.toLowerCase();$('#cities').innerHTML=CITIES.map((c,i)=>[c,i]).filter(([c])=>c[0].toLowerCase().includes(q)).map(([c,i])=>`<button data-i="${i}" class="${c[0]===st.loc.name?'on':''}">${c[0]}</button>`).join('')}
+$('#locBtn').addEventListener('click',()=>{fillSheet();$('#sheet').hidden=false;$('#q').focus()});
+$('#closeSheet').addEventListener('click',()=>{$('#sheet').hidden=true});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+$('#q').addEventListener('input',e=>cityList(e.target.value));
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=CITIES[+b.dataset.i];$('#lat').value=c[1];$('#lon').value=c[2];$('#lname').value=c[0];$('#tzs').value=c[3];for(const o of $('#cities').children)o.classList.toggle('on',o===b)});
+$('#lat').addEventListener('input',e=>{const v=e.target.value;if(v.includes(',')){const[a,b]=v.split(',').map(s=>s.trim());e.target.value=a;$('#lon').value=b}});
+$('#gps').addEventListener('click',()=>{$('#sheet').hidden=true;locate(false);return;
+  if(!navigator.geolocation)return note($('#sheetNote'),MSG.replace('Live compass and camera need','Your location needs').replace(' Drag the dial to face your direction instead.',' Pick a city or paste coordinates instead.'));
+  navigator.geolocation.getCurrentPosition(p=>{$('#lat').value=p.coords.latitude.toFixed(4);$('#lon').value=p.coords.longitude.toFixed(4);$('#lname').value='My location';try{$('#tzs').value=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}},()=>note($('#sheetNote'),'Location is blocked here. Pick a city, or paste coordinates from Google Maps (for example 25.1372, 55.2263).'),{timeout:8000});
+});
+$('#saveLoc').addEventListener('click',()=>{
+  const lat=parseFloat($('#lat').value),lon=parseFloat($('#lon').value);
+  if(!(Math.abs(lat)<=90&&Math.abs(lon)<=180))return note($('#sheetNote'),'Enter a latitude between −90 and 90 and a longitude between −180 and 180.');
+  st.loc={name:$('#lname').value.trim()||`${lat.toFixed(2)}, ${lon.toFixed(2)}`,lat,lon,tz:$('#tzs').value||st.loc.tz};save();$('#sheet').hidden=true;
+  const wasLive=st.live;if(wasLive){st.date=today()}compute();if(wasLive)goNow();else render();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true}});
+
+compute();goNow();
+}
+</script>
+</body>
+</html>
