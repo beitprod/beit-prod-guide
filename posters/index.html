@@ -65,19 +65,74 @@
   </div>
 </div></section>
 
+
+<style>
+.hsWrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:800px){.hsWrap{grid-template-columns:minmax(0,1fr)}}
+.posterbox{background:#294892;border-radius:20px;padding:18px;display:flex;justify-content:center}
+.posterbox svg{width:100%;max-width:360px;height:auto;display:block}
+.hs{cursor:pointer}.hs circle{fill:#e59122;stroke:#ede7d8;stroke-width:3}
+.hs text{fill:#090909;font:600 22px "Clash Display",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:#ede7d8;stroke:#e59122}.hs:focus{outline:none}.hs:focus-visible circle{stroke:#090909;stroke-width:4}
+.hsInfo{border-radius:18px;background:#e59122;padding:18px;min-height:150px}
+.hsInfo b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:22px;display:block;line-height:1.1}
+.hsInfo p{margin:8px 0 0}.hsInfo small{display:block;margin-top:10px;font-size:13px;opacity:.75}
+.rate{background:#417057;color:#ede7d8}
+.rate .mute{color:rgba(237,231,216,.72)}
+.rate .chips button{background:rgba(237,231,216,.1);border-color:rgba(237,231,216,.3);color:#ede7d8;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;letter-spacing:.02em}
+.rate .chips button[aria-pressed=true]{background:#ede7d8;border-color:#ede7d8;color:#090909}
+.rtl{margin-top:18px;background:rgba(9,9,9,.18);border-radius:18px;padding:16px}
+.rtl svg{width:100%;height:auto;display:block}
+.rOut b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(26px,6vw,38px);display:block;line-height:1.05;margin-top:6px}
+.rOut p{margin:6px 0 0}
+.loupes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.loupes button{all:unset;box-sizing:border-box;width:calc(33.3% - 7px);cursor:pointer;display:grid;gap:8px;justify-items:center;text-align:center;font-size:15px;font-weight:600;padding:10px;border-radius:18px}
+@media(min-width:701px){.loupes button{width:calc(20% - 8px)}}
+.loupes button[aria-pressed=true]{background:rgba(130,0,47,.12)}
+.loupes button:focus-visible{outline:2px solid #e59122}
+.loupes svg{width:100%;max-width:150px;aspect-ratio:1;border-radius:50%;border:6px solid #090909;box-shadow:0 0 0 3px #ede7d8,0 0 0 6px #090909}
+.lOut{margin-top:14px;border-radius:18px;padding:18px;background:#82002f;color:#ede7d8}
+.lOut b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:22px;display:block}
+.lOut p{margin:6px 0 0}
+.gl details{border-top:1px solid var(--line);padding:12px 0}.gl details:last-child{border-bottom:1px solid var(--line)}
+.gl summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.gl summary::after{content:"+";font-family:"Clash Display",system-ui,sans-serif;color:var(--burg);font-size:22px;line-height:1}
+.gl details[open] summary::after{content:"–"}
+.gl details p{margin:6px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section><div class="wrap">
+  <h2>Anatomy of a one-sheet</h2>
+  <p class="mute" style="margin-top:-6px">Tap a dot. Each spot is a clue to when and where it was printed.</p>
+  <div class="hsWrap"><div class="posterbox" id="pstage"></div><div class="hsInfo" id="pInfo" aria-live="polite"></div></div>
+</div></section>
+
+<section class="rate"><div class="wrap">
+  <h2>Date it by the rating</h2>
+  <p class="mute" style="margin-top:-6px">US posters. Tap what the rating box shows.</p>
+  <div class="chips" id="rChips"></div>
+  <div class="rtl"><svg id="rtl" viewBox="0 0 1000 120" role="img" aria-label="Ratings timeline"></svg><div class="rOut" id="rOut" aria-live="polite"></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Under the loupe</h2>
+  <p class="mute" style="margin-top:-6px">Look at a flat colour area through a 10× magnifier. Which looks like yours?</p>
+  <div class="loupes" id="loupes"></div>
+  <div class="lOut" id="lOut" aria-live="polite"></div>
+</div></section>
 <style>
 .check{display:grid;gap:8px}
 .check button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;text-align:left;border-radius:14px;padding:12px 14px;align-items:start}
 .check button::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);margin-top:1px}
 .check button[aria-pressed=true]{border-color:var(--burg);background:rgba(130,0,47,.25)}
 .check button[aria-pressed=true]::before{background:var(--burg);border-color:var(--burg)}
-.check small{display:block;color:var(--mute);font-size:14px}
+.check small{display:none;color:var(--mute);font-size:14px}.check button[aria-pressed=true] small{display:block}
+.check button{min-height:0;padding:10px 14px}
 .verdict{margin-top:16px;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .verdict b{font-family:"Clash Display",system-ui,sans-serif;font-size:24px;font-weight:600;display:block}
 </style>
 <section class="band"><div class="wrap">
   <h2>Original or reprint?</h2>
-  <p class="mute" style="margin-top:-6px">Tick everything that's true of the poster in front of you.</p>
+  <p class="mute" style="margin-top:-6px">Tick everything that's true of the poster in front of you. Each tick explains why it matters.</p>
   <div class="two">
     <div><p style="font-weight:600;margin:0 0 8px">Signs of an original</p><div class="check" id="good"></div></div>
     <div><p style="font-weight:600;margin:0 0 8px">Warning signs</p><div class="check" id="bad"></div></div>
@@ -86,10 +141,7 @@
 </div></section>
 
 <style>
-.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.gl div{border-left:3px solid var(--burg);padding:4px 0 4px 12px}
-.gl b{display:block}
-.gl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.gl{max-width:760px}
 </style>
 <section><div class="wrap">
   <h2>Collector's glossary</h2>
@@ -141,7 +193,60 @@ $('#verdict').innerHTML=`<b>${t}</b><span class="mute">${s}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.check button');if(!b)return;const S=pick[b.dataset.k],i=+b.dataset.i;S.has(i)?S.delete(i):S.add(i);draw()});draw();
 
 const GL=[['Advance or teaser','Released before the main campaign, often with minimal artwork.'],['Style A, B, C','Different artwork designs for the same film and format.'],['Re-release','A poster printed for a later return to cinemas; usually worth less than the first release.'],['Linen-backed','Mounted on acid-free paper and canvas to conserve it. Standard and accepted for older posters.'],['Paper-backed','Mounted on paper instead of linen, common for heavier card formats.'],['Fold lines','Creases from the original folding. Expected on older posters, not a flaw.'],['Double-sided','Printed with a reversed image on the back for lightboxes, common from around the 1990s.'],['Country of origin','The same film had different art in each market. Italian, Polish and Japanese posters are collected for their artwork.']];
-$('#gl').innerHTML=GL.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+$('#gl').innerHTML=GL.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
+
+// anatomy
+const C={bg:'#ede7d8',or:'#e59122',bu:'#82002f',bk:'#090909',bl:'#294892',gr:'#417057'};
+const ART=`<rect x="0" y="0" width="400" height="607" fill="${C.bg}"/>
+<rect x="24" y="24" width="352" height="380" fill="${C.or}"/><circle cx="200" cy="200" r="110" fill="${C.bu}"/><rect x="24" y="300" width="352" height="104" fill="${C.bk}"/>
+<rect x="40" y="420" width="320" height="34" fill="${C.bk}"/>
+<rect x="60" y="470" width="280" height="6" fill="${C.bk}" opacity=".6"/><rect x="80" y="484" width="240" height="6" fill="${C.bk}" opacity=".6"/><rect x="70" y="498" width="260" height="6" fill="${C.bk}" opacity=".6"/>
+<rect x="40" y="525" width="44" height="44" fill="none" stroke="${C.bk}" stroke-width="4"/><rect x="304" y="530" width="56" height="34" rx="4" fill="${C.bl}"/>
+<rect x="24" y="580" width="352" height="12" fill="${C.bk}" opacity=".12"/><rect x="290" y="583" width="80" height="6" fill="${C.bk}"/><rect x="30" y="583" width="70" height="6" fill="${C.bk}" opacity=".6"/>
+<path d="M200 0v607M0 152h400M0 304h400M0 456h400" stroke="${C.bk}" stroke-width="1.5" stroke-dasharray="6 6" opacity=".45"/>`;
+const PP=[[300,200,'Artwork','Originals show crisp, rich colour with no blur in fine lines. A scan copied from an original loses detail in hair, text and shadows.','Compare with auction photos'],
+[200,437,'Title and tagline','Some films had several styles (A, B, teaser). Different art does not mean fake, but check it matches a known style.','Search the title plus "style B"'],
+[90,487,'Billing block','The credit block in condensed type. Reprints often blur it or leave it out because it is hard to copy cleanly.','Should be sharp under a loupe'],
+[62,547,'Rating box','From November 1968 US posters carry a rating. Its letters date the poster (see below).','No box before late 1968'],
+[332,547,'Studio logo','Studio marks changed design over the decades; the version on the poster should match the year.','Check against the release year'],
+[330,586,'NSS number','Bottom border, right side, on US posters c. 1940 to 1984: year/number, with R for re-release.','Decode it above'],
+[65,586,'Printer credit','Look for "Litho in U.S.A." or the printer’s name. Its absence on a pre-1985 US poster is a warning.','Often tiny'],
+[200,152,'Fold lines','Pre-1985 one-sheets were usually folded into panels for shipping. Even, crisp folds are a good sign; random creases are not.','Folds are not damage']];
+let pi=0;
+function anat(){$('#pstage').innerHTML=`<svg viewBox="0 0 400 607" aria-label="Poster diagram">${ART}${PP.map((p,i)=>`<g class="hs ${i===pi?'on':''}" tabindex="0" role="button" aria-label="${p[2]}" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="20"/><text x="${p[0]}" y="${p[1]}">${i+1}</text></g>`).join('')}</svg>`;
+const p=PP[pi];$('#pInfo').innerHTML=`<b>${pi+1}. ${p[2]}</b><p>${p[3]}</p><small>${p[4]}</small>`}
+const ag=e=>{const g=e.target.closest('.hs');if(!g)return;pi=+g.dataset.i;anat();const n=$('#pstage .hs[data-i="'+pi+'"]');n&&n.focus()};
+$('#pstage').addEventListener('click',ag);$('#pstage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ag(e)}});anat();
+// ratings
+const YN=new Date().getFullYear();
+const RT=[['None',1900,1968,'No rating box: released before November 1968, or a poster for a later reprint that dropped it.'],['SMA',1966,1968,'"Suggested for Mature Audiences" was used from 1966 until the ratings arrived in 1968.'],['G',1968,YN,'G has existed since November 1968.'],['M',1968,1970,'M was used only from November 1968 to early 1970.'],['GP',1970,1972,'GP replaced M in 1970 and became PG in 1972.'],['PG',1972,YN,'PG from 1972 on.'],['R',1968,YN,'R since November 1968.'],['X',1968,1990,'X was used from 1968 until 1990.'],['PG-13',1984,YN,'PG-13 arrived in July 1984.'],['NC-17',1990,YN,'NC-17 replaced X in September 1990.']];
+let rs=-1;
+const RX=y=>(Math.min(YN,Math.max(1955,y))-1955)/(YN-1955)*1000;
+function rate(){$('#rChips').innerHTML=RT.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===rs}">${r[0]==='None'?'No rating':r[0]}</button>`).join('');
+let g=`<rect x="0" y="40" width="1000" height="12" rx="6" fill="rgba(237,231,216,.18)"/>`;
+for(let y=1960;y<=YN;y+=10)g+=`<text x="${RX(y)}" y="100" fill="rgba(237,231,216,.8)" font-size="26" text-anchor="middle" font-family="Area,system-ui">${y}</text>`;
+if(rs>=0){const r=RT[rs];g+=`<rect x="${RX(r[1])}" y="22" width="${Math.max(10,RX(r[2])-RX(r[1]))}" height="48" rx="12" fill="#e59122"/>`}
+$('#rtl').innerHTML=g;
+$('#rOut').innerHTML=rs<0?`<p class="mute">Pair this with the NSS number for a tighter date.</p>`:(()=>{const r=RT[rs];return `<b>${r[2]>=YN?r[1]+' or later':r[0]==='None'?'Before late 1968':r[1]+' to '+r[2]}</b><p>${r[3]}</p>`})()}
+$('#rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rs=+b.dataset.i===rs?-1:+b.dataset.i;rate()});rate();
+// loupe
+function dots(kind){let o='';const R=(a)=>{let x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x)};
+if(kind==='offset'){const sets=[['#294892',15],['#82002f',75],['#e59122',0]];for(const[c,ang] of sets){const a=ang*Math.PI/180;for(let i=-8;i<9;i++)for(let j=-8;j<9;j++){const x=50+(i*Math.cos(a)-j*Math.sin(a))*9,y=50+(i*Math.sin(a)+j*Math.cos(a))*9;if(x>-5&&x<105&&y>-5&&y<105)o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${c}" opacity=".85"/>`}}}
+if(kind==='inkjet'){const cs=['#294892','#82002f','#e59122','#090909'];for(let i=0;i<700;i++)o+=`<circle cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+999)*100).toFixed(1)}" r="${(0.8+R(i+77)*0.9).toFixed(2)}" fill="${cs[i%4]}"/>`}
+if(kind==='litho'){o+=`<rect width="100" height="100" fill="#e59122" opacity=".55"/>`;for(let i=0;i<260;i++)o+=`<ellipse cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+500)*100).toFixed(1)}" rx="${(1+R(i+3)*3.5).toFixed(1)}" ry="${(0.8+R(i+9)*2.5).toFixed(1)}" fill="#82002f" opacity="${(0.35+R(i+5)*0.5).toFixed(2)}"/>`}
+if(kind==='screen'){o+=`<rect width="100" height="100" fill="#e59122"/><path d="M-5 70 L55 10 L105 60 L105 105 L-5 105Z" fill="#82002f"/><path d="M30 105 L75 40 L105 75 V105Z" fill="#294892"/>`}
+if(kind==='pixel'){const cs=['#e59122','#c97a1a','#82002f','#294892'];for(let i=0;i<10;i++)for(let j=0;j<10;j++)o+=`<rect x="${i*10}" y="${j*10}" width="10.4" height="10.4" fill="${cs[Math.floor(R(i*10+j)*4)]}"/>`}
+return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ede7d8"/>${o}</svg>`}
+const LP=[['offset','Neat dot rosettes','Offset printing, the usual method for posters from the mid-century on. Expected on originals, but modern reproductions use it too, so judge it with the paper and folds.'],
+['litho','Soft, grainy ink','Older lithography, typical of earlier posters before about the 1950s. Hard to fake convincingly.'],
+['screen','Flat, solid colour','Screen printing: thick ink with sharp edges and no dots. Used for some art and festival posters, and for modern limited editions.'],
+['inkjet','Random fine speckle','Digital inkjet. Modern: a reprint or giclée, not a theatrical original.'],
+['pixel','Squares or a blurry grid','A low-resolution scan. A reproduction, however old it looks.']];
+let ls=-1;
+function loupe(){$('#loupes').innerHTML=LP.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===ls}">${dots(l[0])}<span>${l[1]}</span></button>`).join('');
+const v=ls<0?['Tap the closest match','A cheap 10× loupe is the most useful tool a poster collector can carry.']:[LP[ls][1],LP[ls][2]];$('#lOut').innerHTML=`<b>${v[0]}</b><p>${v[1]}</p>`;$('#lOut').style.background=ls<0?'#82002f':ls>=3?'#090909':ls===0?'#294892':'#417057'}
+$('#loupes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls=+b.dataset.i===ls?-1:+b.dataset.i;loupe()});loupe();
+
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 }
 </script>

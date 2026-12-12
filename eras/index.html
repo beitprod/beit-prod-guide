@@ -18,7 +18,7 @@
 <meta name="description" content="Art Deco to Memphis: the designers, the pieces and how to spot an original.">
 <link rel="icon" type="image/png" sizes="32x32" href="https://beitprod.github.io/beit-prod-guide/assets/icon-32.png">
 <!-- /share -->
-<meta name="claude:search" content="Design Era Finder, a free collecting tool in the Beit Prod Guide. It explains twentieth-century design eras from Art Deco to Memphis, with key designers, pieces, makers and tips for spotting originals, plus a quick identifier that suggests an era from a piece's material, shape and colour.">
+<meta name="claude:search" content="Design Era Finder, a free collecting tool in the Beit Prod Guide. It explains twentieth-century design eras from Art Deco to Memphis, with key designers and pieces, a visual identifier for material, shape and colour, a tap-the-diagram guide to where maker's marks and repairs hide, and a dating timeline that narrows when a piece could have been made from its screws, materials, electrics and labels.">
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -73,16 +73,19 @@ input{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:12px
 .traits dt{color:var(--mute);font-size:13px;margin-top:10px}.traits dt:first-child{margin-top:0}
 .traits dd{margin:2px 0 0}
 .sw{display:flex;gap:6px;margin-top:6px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
-.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:24px}
-.p{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;border-left:4px solid var(--c)}
-.p h3{font-size:19px}
-.p ul{margin:8px 0 0;padding:0;list-style:none}
-.p li{padding:3px 0;color:var(--mute);font-size:15px}
-.p li b{color:var(--ink);font-weight:500}
-.tips{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.tip{border:1px solid var(--line);border-radius:16px;padding:16px}
-.tip h3{font-size:18px;margin-bottom:6px}
-.tip ul{margin:0;padding-left:18px}.tip li{margin:4px 0}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:24px}
+@media(max-width:700px){.who{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px}.who .p{flex:0 0 78%;scroll-snap-align:start}}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--c)}
+.p h3{font-size:18px}
+.p ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.p li{font-size:13px;line-height:1.25;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--bg)}
+.p li b{font-weight:500}
+.tips{margin-top:24px}
+.tip h3{font-size:18px;margin-bottom:10px}
+.tip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;counter-reset:t}
+.tip li{counter-increment:t;background:var(--c);color:var(--tc);border-radius:16px;padding:14px 16px 16px;font-size:15px;line-height:1.4}
+.tip li::before{content:counter(t);display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:30px;line-height:1;margin-bottom:8px}
+
 </style>
 <main class="wrap era" id="era" aria-live="polite"></main>
 
@@ -93,6 +96,9 @@ input{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:12px
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{padding:8px 14px;min-height:40px;font-size:15px}
 .chips button.on{background:var(--acc);border-color:var(--acc);color:#ede7d8}
+.chips button{display:inline-flex;align-items:center;gap:7px}
+.chips svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.chips .dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);flex:none}
 .result{margin-top:20px;display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}
 @media(max-width:480px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
@@ -106,8 +112,49 @@ input{background:rgba(9,9,9,.07);border:1px solid var(--line);border-radius:12px
   <div class="result" id="result"></div>
 </div></section>
 
+
 <style>
-.search{padding:28px 0}
+.look{padding:30px 0}
+.lookTabs{margin:-4px 0 14px}
+.lookGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:800px){.lookGrid{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:var(--blue,#294892);border-radius:20px;aspect-ratio:4/3;position:relative;overflow:hidden}
+.stagebox svg{position:absolute;inset:0;width:100%;height:100%}
+.hs{cursor:pointer}
+.hs circle{fill:#e59122;stroke:#ede7d8;stroke-width:3}
+.hs text{fill:#090909;font:600 30px "Clash Display",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:#ede7d8;stroke:#e59122}
+.hs:focus{outline:none}.hs:focus-visible circle{stroke:#090909;stroke-width:4}
+.hsInfo{border-radius:18px;background:#e59122;padding:18px;min-height:150px}
+.hsInfo b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:22px;display:block;line-height:1.1}
+.hsInfo p{margin:8px 0 0}
+.hsInfo small{display:block;margin-top:10px;font-size:13px;opacity:.75}
+.date{padding:30px 0;background:#82002f;color:#ede7d8}
+.date .mute{color:rgba(237,231,216,.65)}
+.date .chips button{background:rgba(237,231,216,.1);border-color:rgba(237,231,216,.3);color:#ede7d8}
+.date .chips button.on{background:#e59122;border-color:#e59122;color:#090909}
+.dgroup{margin-top:14px}.dgroup p{margin:0 0 8px;font-weight:600}
+.tl{margin-top:22px;background:rgba(9,9,9,.22);border-radius:18px;padding:16px}
+.tl svg{width:100%;height:auto;display:block}
+.tlOut b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);display:block;line-height:1.05}
+.tlOut p{margin:6px 0 0}
+</style>
+<section class="look"><div class="wrap">
+  <h2>Where to look</h2>
+  <p class="mute" style="margin-top:-6px">Tap a dot. These are the places that give a piece away.</p>
+  <div class="chips lookTabs" id="lookTabs"></div>
+  <div class="lookGrid"><div class="stagebox" id="stage"></div><div class="hsInfo" id="hsInfo" aria-live="polite"></div></div>
+</div></section>
+
+<section class="date"><div class="wrap">
+  <h2>When could it have been made?</h2>
+  <p class="mute" style="margin-top:-6px">Tap every detail you can see. Each one rules years in or out, and the timeline narrows to what fits.</p>
+  <div id="clues"></div>
+  <div class="tl"><svg id="tl" viewBox="0 0 1000 175" role="img" aria-label="Timeline of possible dates"></svg><div class="tlOut" id="tlOut" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.search{padding-block:28px}
 #hits{margin-top:14px;display:grid;gap:8px}
 .hit{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;width:100%;border-radius:14px}
 .hit span{color:var(--mute);font-size:14px;white-space:nowrap}
@@ -168,21 +215,23 @@ const ERAS=[
  look:['Early Memphis pieces were made in small numbers; look for a Memphis Milano label or plaque','Later reissues exist, so check labels and date marks','Laminate edges on originals show honest wear; perfect edges may mean restoration or reproduction'],
  tags:{mat:['laminate','wood','metal'],shape:['geometric','stepped'],col:['primary','black','orange']}}
 ];
+const COLD={wood:'linear-gradient(135deg,#9a5a2b,#6b3a1c)',white:'#fff',black:'#090909',orange:'#e59122',red:'#82002f',green:'#417057',primary:'conic-gradient(#294892 0 33%,#e59122 0 66%,#82002f 0)',gold:'linear-gradient(135deg,#d8b45a,#8a6a24)',cream:'#ede7d8'};
+const IC={"geometric": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"10\"/><circle cx=\"17\" cy=\"17\" r=\"4\"/>", "organic": "<path d=\"M3 15c2-9 7-11 10-6s6 4 8-2\"/>", "round": "<circle cx=\"12\" cy=\"11\" r=\"7\"/><path d=\"M8 18l-2 4M16 18l2 4\"/>", "cube": "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4M12 12v9\"/>", "tapered": "<path d=\"M3 9h18M6 9l-2 12M18 9l2 12M9 9l-.5 8M15 9l.5 8\"/>", "cantilever": "<path d=\"M6 3v10h12M6 13c0 6 0 8 4 8h10\"/>", "stepped": "<path d=\"M3 21V15h6V9h6V3h6\"/>", "soft": "<path d=\"M4 18c0-8 3-12 8-12s8 4 8 12z\"/>", "oversized": "<path d=\"M7 21c-3 0-4-3-3-6l4-11 4 3 4-3 4 11c1 3 0 6-3 6z\"/>"};
 const Q=[['mat','Main material',[['wood','Wood'],['plywood','Moulded plywood'],['metal','Chrome or steel'],['plastic','Plastic'],['fibreglass','Fibreglass'],['foam','Foam or stretch fabric'],['glass','Glass'],['leather','Leather'],['laminate','Patterned laminate']]],['shape','Shape',[['geometric','Geometric'],['organic','Organic curves'],['round','Spheres and pods'],['cube','Cubes'],['tapered','Tapered legs'],['cantilever','Cantilevered'],['stepped','Stepped or zigzag'],['soft','Soft and sculptural'],['oversized','Oversized or playful']]],['col','Colour',[['wood','Natural wood'],['white','White'],['black','Black'],['orange','Orange'],['red','Red'],['green','Green'],['primary','Bright primaries'],['gold','Gold or brass'],['cream','Cream']]]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur=location.hash.slice(1);if(!ERAS.some(e=>e.id===cur))cur='space';
 function line(){$('#line').innerHTML=ERAS.map(e=>`<button role="tab" aria-selected="${e.id===cur}" class="${e.id===cur?'on':''}" style="--c:${e.c}" data-id="${e.id}"><b>${e.n}</b><span>${e.y}</span></button>`).join('')}
-function era(){const e=ERAS.find(x=>x.id===cur);$('#era').style.setProperty('--c',e.c);
+function era(){const e=ERAS.find(x=>x.id===cur);$('#era').style.setProperty('--c',e.c);$('#era').style.setProperty('--tc',e.c==='#e59122'?'#090909':'#ede7d8');
 $('#era').innerHTML=`<div class="eraTop"><div><h2>${e.n}</h2><div class="years">${e.y}</div><p class="mood">${e.mood}</p></div>
 <dl class="traits"><dt>Materials</dt><dd>${e.mat}</dd><dt>Shapes</dt><dd>${e.shape}</dd><dt>Palette</dt><dd><div class="sw">${e.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></dd></dl></div>
 <div class="who">${e.who.map(([n,r,w])=>`<article class="p"><h3>${n}</h3><div class="mute" style="font-size:14px">${r}</div><ul>${w.map(([t,y])=>`<li><b>${t}</b> · ${y}</li>`).join('')}</ul></article>`).join('')}</div>
-<div class="tips"><div class="tip"><h3>Spotting an original</h3><ul>${e.look.map(l=>`<li>${l}</li>`).join('')}</ul></div>
-<div class="tip"><h3>Always check</h3><ul><li>Maker’s marks: labels, stamps, moulded logos, badges or serial plates</li><li>Wear that matches decades of use: on arms, feet, edges and handles</li><li>Fixings and electrics that belong to the period</li><li>Provenance: receipts, auction records, the seller’s history</li></ul></div></div>`}
+<div class="tips"><div class="tip"><h3>Spotting an original</h3><ol>${e.look.map(l=>`<li>${l}</li>`).join('')}</ol></div>
+</div>`}
 $('#line').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.id;history.replaceState(null,'','#'+cur);line();era();b.scrollIntoView({block:'nearest',inline:'nearest'})});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ERAS.some(e=>e.id===h)){cur=h;line();era()}});
 
 const pick={mat:new Set(),shape:new Set(),col:new Set()};
-function qs(){$('#qs').innerHTML=Q.map(([k,label,opts])=>`<div class="q"><p>${label}</p><div class="chips">${opts.map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${pick[k].has(v)?'on':''}" aria-pressed="${pick[k].has(v)}">${t}</button>`).join('')}</div></div>`).join('');
+function qs(){$('#qs').innerHTML=Q.map(([k,label,opts])=>`<div class="q"><p>${label}</p><div class="chips">${opts.map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${pick[k].has(v)?'on':''}" aria-pressed="${pick[k].has(v)}">${k==='shape'&&IC[v]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[v]}</svg>`:k==='col'?`<i class="dot" style="background:${COLD[v]}"></i>`:''}${t}</button>`).join('')}</div></div>`).join('');
 const n=pick.mat.size+pick.shape.size+pick.col.size;if(!n){$('#result').innerHTML='';return}
 const sc=ERAS.map(e=>{let s=0;for(const k of['mat','shape','col'])for(const v of pick[k])if(e.tags[k].includes(v))s+=k==='col'?1:2;return{e,s}}).sort((a,b)=>b.s-a.s);const max=Math.max(1,sc[0].s);
 $('#result').innerHTML=`<p style="margin:0 0 4px;font-weight:600">${sc[0].s?'Most likely: '+sc[0].e.n:'No strong match yet, keep choosing'}</p>`+sc.map(({e,s})=>`<div class="bar" style="--c:${e.c}"><button data-id="${e.id}">${e.n}</button><i style="width:${Math.max(2,s/max*100)}%"></i><span class="mute">${Math.round(s/max*100)}%</span></div>`).join('')}
@@ -193,6 +242,64 @@ $('#result').addEventListener('click',ev=>{const b=ev.target.closest('button');i
 const IDX=ERAS.flatMap(e=>[...e.who.flatMap(([n,r,w])=>[{t:n,s:r,e},...w.map(([p,y])=>({t:p,s:n+' · '+y,e}))]),{t:e.mat,s:'Materials',e}]);
 $('#q').addEventListener('input',ev=>{const q=ev.target.value.trim().toLowerCase();if(q.length<2){$('#hits').innerHTML='';return}const h=IDX.filter(x=>(x.t+' '+x.s).toLowerCase().includes(q)).slice(0,12);$('#hits').innerHTML=h.length?h.map(x=>`<button class="hit" data-id="${x.e.id}"><div><b>${esc(x.t)}</b><div class="mute" style="font-size:14px">${esc(x.s)}</div></div><span>${x.e.n}</span></button>`).join(''):'<p class="mute">Nothing yet. Try a designer’s surname or a material.</p>'});
 $('#hits').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(b.dataset.id)});
+
+// ---- where to look
+const BG='#294892',CR='#ede7d8',OR='#e59122',BU='#82002f',BK='#090909',GR='#417057';
+const LOOK={
+chair:{n:'Chair',art:`<rect x="0" y="372" width="800" height="228" fill="${BU}"/><path d="M250 140 q150 -40 300 0 l-10 200 h-280z" fill="${OR}"/><rect x="215" y="320" width="370" height="70" rx="30" fill="${CR}"/><path d="M260 390 l-40 170 M540 390 l40 170 M330 390 l-15 150 M470 390 l15 150" stroke="${BK}" stroke-width="16" stroke-linecap="round"/>`,
+ pts:[[400,355,'Under the seat','Paper labels, ink stamps, moulded logos and model numbers usually live here. A faded label in the right place is a good sign; one that looks newer than the wood is not.','Most makers'],
+ [255,560,'Feet and glides','Original glides wear to the floor’s shape. Bright new glides or freshly cut legs mean the piece has been adjusted.','All eras'],
+ [400,170,'Upholstery','Old upholstery is held with tacks; staples became common after the 1950s. Lift a corner of the dust cover and look.','Tacks before c. 1955'],
+ [540,330,'Joints and frame','Hand-finished welds, dowels and dovetails suggest period work. Fresh glue lines or modern screw heads mean repair.','Check every joint']]},
+cabinet:{n:'Cabinet',art:`<rect x="0" y="440" width="800" height="160" fill="${GR}"/><rect x="170" y="190" width="460" height="230" rx="8" fill="${OR}"/><rect x="190" y="210" width="200" height="190" fill="${CR}"/><rect x="410" y="210" width="200" height="90" fill="${CR}"/><rect x="410" y="310" width="200" height="90" fill="${CR}"/><path d="M210 420 l-20 110 M590 420 l20 110" stroke="${BK}" stroke-width="16" stroke-linecap="round"/><rect x="480" y="250" width="60" height="10" rx="5" fill="${BK}"/><rect x="480" y="350" width="60" height="10" rx="5" fill="${BK}"/>`,
+ pts:[[510,255,'Inside the drawers','Maker stamps, retailer labels and pencilled numbers hide in drawers. Dovetail joints at the corners signal quality.','Look at all four corners'],
+ [290,305,'Veneer and grain','Real veneer grain flows across a panel and ages evenly. Printed foil repeats its pattern and peels at edges.','Use a torch at a low angle'],
+ [400,420,'The back panel','Original backs are solid wood or ply with period screws. A shiny new hardboard back means it has been replaced.','Fixings date a piece'],
+ [580,305,'Handles','Handles get swapped. Check for old screw holes or a darker outline where a different handle used to sit.','Ghost marks tell all']]},
+lamp:{n:'Lamp',art:`<rect x="0" y="470" width="800" height="130" fill="${GR}"/><path d="M290 110 h220 l60 170 h-340z" fill="${OR}"/><rect x="390" y="280" width="20" height="200" fill="${BK}"/><ellipse cx="400" cy="490" rx="120" ry="30" fill="${CR}"/><path d="M520 490 q120 0 140 60 t120 40" stroke="${BK}" stroke-width="8" fill="none"/>`,
+ pts:[[400,230,'Bulb holder','Period holders are porcelain or bakelite with maker marks. Modern plastic holders and halogen or LED fittings are later.','Check inside the shade'],
+ [400,490,'Under the base','Look for maker stickers, foil labels and country of origin. Felt that looks brand new may hide a replaced base.','Labels and weights'],
+ [620,535,'Cord and plug','Cloth-covered flex is typical before the 1960s. A rewired lamp is safer, but should be disclosed.','Rewiring is normal'],
+ [330,140,'Shade','Shades are the first thing replaced. Check its fixing matches the frame and the colour has aged with the rest.','Original shades add value']]},
+tech:{n:'Electronics',art:`<rect x="0" y="440" width="800" height="160" fill="${BU}"/><rect x="200" y="150" width="400" height="290" rx="40" fill="${CR}"/><rect x="240" y="190" width="240" height="190" rx="22" fill="${BK}"/><circle cx="545" cy="225" r="26" fill="${OR}"/><circle cx="545" cy="300" r="18" fill="${BK}"/><rect x="520" y="345" width="50" height="14" rx="7" fill="${BK}"/>`,
+ pts:[[400,420,'Serial plate','On the back or base: model, serial number, voltage, maker and country. Approvals marks help date it (see the timeline below).','Photograph it'],
+ [545,225,'Dials and badges','Original knobs, logos and badges match the model’s catalogue photos. Reissues often change the badge or typeface.','Compare with archives'],
+ [360,285,'Screen or speaker','Screen burn and cloth fade are normal age; a perfect, bright screen on an old set may be a replacement.','Ask for a working video'],
+ [210,180,'Case','Plastics yellow and fade evenly with age. Uneven colour can mean one part was swapped.','Check under a daylight lamp']]}};
+let lk='chair',hi=0;
+function look(){const L=LOOK[lk];$('#lookTabs').innerHTML=Object.entries(LOOK).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===lk}">${v.n}</button>`).join('');
+$('#stage').innerHTML=`<svg viewBox="0 0 800 600" aria-label="${L.n} diagram">${L.art}${L.pts.map((p,i)=>`<g class="hs ${i===hi?'on':''}" tabindex="0" role="button" aria-label="${p[2]}" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="36"/><text x="${p[0]}" y="${p[1]}">${i+1}</text></g>`).join('')}</svg>`;
+const p=L.pts[hi];$('#hsInfo').innerHTML=`<b>${hi+1}. ${p[2]}</b><p>${p[3]}</p><small>${p[4]}</small>`}
+$('#lookTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lk=b.dataset.k;hi=0;look()});
+const hsGo=e=>{const g=e.target.closest('.hs');if(!g)return;hi=+g.dataset.i;look();const n=$('#stage .hs[data-i="'+hi+'"]');n&&n.focus()};
+$('#stage').addEventListener('click',hsGo);$('#stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hsGo(e)}});
+look();
+
+// ---- dating clues [label, from, to, note]
+const NOW=new Date().getFullYear();
+const CL=[['Construction',[['Phillips-head screws',1936,NOW,'Patented 1936'],['Pozidriv screws',1962,NOW,'From 1962'],['Torx screws',1967,NOW,'From 1967'],['Staples in the upholstery',1950,NOW,'Tacks before the 1950s'],['Hex bolts or cam locks (flat-pack)',1960,NOW,'Knock-down fittings, 1960s on'],['Only slotted screws',1850,1965,'Typical of older pieces, though slotted screws never fully disappeared']]],
+['Materials',[['Tubular steel frame',1925,NOW,'First used for furniture c. 1925'],['Moulded plywood',1932,NOW,'From the 1930s'],['Fibreglass shell',1948,NOW,'Moulded fibreglass seating from c. 1948'],['Polyurethane foam',1954,NOW,'Common in furniture from the mid-1950s'],['Injection-moulded polypropylene',1963,NOW,'First stacking chairs in 1963'],['Chipboard or particleboard',1945,NOW,'Post-war'],['MDF',1966,NOW,'Made from the late 1960s; common from the 1980s'],['Velcro',1958,NOW,'Commercial from the late 1950s']]],
+['Electrics',[['Cloth-covered flex (original)',1890,1965,'Replaced by plastic flex in the 1960s; modern reproduction cloth flex exists'],['Transistor circuitry',1954,NOW,'First transistor radio 1954'],['Marked stereo',1958,NOW,'Stereo records from 1958'],['Cassette slot',1963,NOW,'Compact cassette 1963'],['Infrared remote control',1978,NOW,'Infrared remotes from the late 1970s'],['Halogen bulb',1960,NOW,'Halogen lamps from c. 1960'],['LED lights',1995,NOW,'White LEDs from the mid-1990s']]],
+['Labels and marks',[['Made in West Germany',1949,1990,'Only between 1949 and 1990'],['Made in Occupied Japan',1945,1952,'Only between 1945 and 1952'],['Barcode on a label',1974,NOW,'Retail barcodes from 1974'],['CE mark',1993,NOW,'From 1993 onwards'],['US ZIP code in an address',1963,NOW,'From 1963'],['UK postcode in an address',1959,NOW,'Rolled out 1959 to 1974'],['A website address',1994,NOW,'From the mid-1990s']]]];
+const csel=new Set();
+const X=y=>(Math.max(1900,Math.min(NOW+4,y))-1900)/(NOW+4-1900)*1000;
+function clues(){$('#clues').innerHTML=CL.map(([g,items],gi)=>`<div class="dgroup"><p>${g}</p><div class="chips">${items.map((c,i)=>`<button data-c="${gi}-${i}" aria-pressed="${csel.has(gi+'-'+i)}" class="${csel.has(gi+'-'+i)?'on':''}">${c[0]}</button>`).join('')}</div></div>`).join('');tl()}
+function tl(){const pick=[...csel].map(k=>{const[a,b]=k.split('-').map(Number);return CL[a][1][b]});
+let lo=1900,hi2=NOW;for(const c of pick){lo=Math.max(lo,c[1]);hi2=Math.min(hi2,c[2])}
+const bands=ERAS.map(e=>{const m=e.y.match(/(\d{4})\D+(\d{4})/);return{e,a:+m[1],b:+m[2]}});
+let g=`<rect x="0" y="60" width="1000" height="10" rx="5" fill="rgba(237,231,216,.15)"/>`;
+bands.forEach((b,i)=>{g+=`<rect x="${X(b.a)}" y="${86+(i%2)*20}" width="${X(b.b)-X(b.a)}" height="14" rx="7" fill="${b.e.c==='#090909'||b.e.c==='#82002f'?'#ede7d8':b.e.c}"/>`});
+for(let y=1925;y<=NOW;y+=25)g+=`<text x="${X(y)}" y="160" fill="rgba(237,231,216,.75)" font-size="26" text-anchor="middle" font-family="Area,system-ui">${y}</text><rect x="${X(y)-.5}" y="56" width="1" height="18" fill="rgba(237,231,216,.3)"/>`;
+const ok=lo<=hi2;
+if(pick.length&&ok)g+=`<rect x="${X(lo)}" y="18" width="${Math.max(6,X(hi2)-X(lo))}" height="52" rx="10" fill="#e59122"/><text x="${Math.min(990,Math.max(10,X(lo)))}" y="12" fill="#e59122" font-size="0" font-family="Area,system-ui" text-anchor="${X(lo)>900?'end':'start'}">from ${lo}</text>`;
+$('#tl').innerHTML=g;
+let out;if(!pick.length)out=`<b>Any time</b><p class="mute">Tap details above. Coloured bars under the line are the design eras.</p>`;
+else if(!ok){const late=pick.reduce((a,c)=>c[1]>a[1]?c:a),early=pick.reduce((a,c)=>c[2]<a[2]?c:a);out=`<b>These clues clash</b><p>${late[0]} (${late[3].toLowerCase()}) doesn’t fit with ${early[0]} (${early[3].toLowerCase()}). Something has been replaced, repaired or reissued.</p>`}
+else{const eras=bands.filter(b=>b.b>=lo&&b.a<=hi2).map(b=>b.e.n);out=`<b>${hi2>=NOW?'Made in '+lo+' or later':lo===hi2?'Made in '+lo:'Made between '+lo+' and '+hi2}</b><p>${eras.length?'Fits '+eras.join(', ')+'.':'Later than the eras covered here, so possibly a reissue.'} A clue sets the earliest date, so a period design with later details is likely a reissue or repaired.</p>`}
+$('#tlOut').innerHTML=out}
+$('#clues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;csel.has(k)?csel.delete(k):csel.add(k);clues()});
+clues();
+
 line();era();qs();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 }
