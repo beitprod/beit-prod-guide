@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--ink:#ede7d8;--mute:#a39c90;--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057;--line:#2b2724}
+:root{color-scheme:dark;--bg:#090909;--ink:#ede7d8;--mute:rgba(237,231,216,.62);--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057;--line:rgba(237,231,216,.14)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
@@ -39,51 +39,60 @@ a{color:inherit}
 </head>
 <body>
 <style>
-.hero{background:var(--burg);padding:calc(28px + env(safe-area-inset-top)) 0 44px}
-.hero small{display:block;font-size:14px;opacity:.8;margin-bottom:18px}
-.hero h1{font-size:clamp(40px,9vw,76px);letter-spacing:-.02em}
-.hero p{max-width:34em;font-size:17px;margin:16px 0 0}
-</style>
-<header class="hero"><div class="wrap">
-  <small>Beit Prod</small>
-  <h1>The Beit Prod Guide</h1>
-  <p>Free tools for photographers, collectors and the curious. Made at Beit Prod HQ in Al Quoz, for anyone chasing good light and great finds.</p>
-</div></header>
-
-<style>
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;padding:28px 16px}
-.app{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:#131110;border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:border-color .2s}
-.app:hover,.app:focus-visible{border-color:var(--sun);outline:none}
-.app img{width:72px;height:72px;border-radius:18px}
-.app h2{font-size:24px}
-.app p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.soon{border-style:dashed;color:var(--mute)}
-.soon h2{color:var(--ink);font-size:20px}
-.ic{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:34px;color:#ede7d8}
-.soon span{width:72px;height:72px;border-radius:18px;border:1px dashed var(--line);display:block}
-</style>
-<main class="wrap apps">
-  <a class="app" href="heliotrope/">
-    <img src="assets/icon-192.png" alt="">
-    <div><h2>Heliotrope</h2><p>Sun path, golden hour, blue hour and moon, live on your compass and camera.</p></div>
-  </a>
-  <a class="app" href="film/">
-    <span class="ic" style="background:#417057">F</span>
-    <div><h2>Film Companion</h2><p>Long-exposure timer, push and pull, sunny 16, roll log and a film stock library.</p></div>
-  </a>
-  <a class="app" href="eras/">
-    <span class="ic" style="background:#294892">E</span>
-    <div><h2>Design Era Finder</h2><p>Art Deco to Memphis: the designers, the pieces, and how to spot an original.</p></div>
-  </a>
-  <div class="app soon"><span></span><div><h2>More guides on the way</h2><p>Sourcing tools, a Beit Prod guide to Dubai, and more.</p></div></div>
-</main>
-
-<style>
-.add{border-top:1px solid var(--line);padding:24px 16px 8px;color:var(--mute);font-size:15px}
+.hero{background:var(--burg);color:var(--ink);padding:calc(26px + env(safe-area-inset-top)) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:end}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero small{display:block;font-size:14px;opacity:.85;margin-bottom:16px}
+.hero h1{font-size:clamp(46px,10vw,92px);letter-spacing:-.02em}
+.hero p{max-width:30em;font-size:18px;margin:16px 0 34px}
+.comp{width:100%;max-width:460px;justify-self:end;display:block;margin-bottom:-4px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.tile{position:relative;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;padding:26px;overflow:hidden;transition:filter .2s}
+.tile:hover,.tile:focus-visible{filter:brightness(1.08);outline:none}
+.tile h2{font-size:clamp(30px,4vw,44px);margin:0;position:relative;z-index:1}
+.tile p{margin:8px 0 0;max-width:22em;position:relative;z-index:1;font-size:16px}
+.tile svg{position:absolute;right:-30px;bottom:-30px;width:62%;max-width:300px;height:auto}
+.tile .go{position:relative;z-index:1;font-size:14px;font-weight:600;margin-top:18px}
+.t1{grid-column:span 4;background:var(--bg);color:var(--ink)}
+.t2{grid-column:span 2;background:var(--green);color:var(--ink)}
+.t3{grid-column:span 6;background:var(--blue);color:var(--ink);min-height:300px}
+@media(max-width:760px){.t1,.t2,.t3{grid-column:span 6;min-height:300px}}
+.soon{background:var(--sun);color:var(--bg);padding:30px 0}
+.soon h2{margin:0 0 14px}
+.soon ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.soon li{border:2px solid var(--bg);border-radius:999px;padding:8px 16px;font-weight:600}
+.add{padding:26px 16px 8px;color:var(--mute);font-size:15px}
 .add b{color:var(--ink);font-weight:600}
 footer{padding:16px 16px calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--ink)}
 </style>
+<header class="hero"><div class="wrap">
+  <div>
+    <small>Beit Prod</small>
+    <h1>The Beit Prod Guide</h1>
+    <p>Free tools for photographers, collectors and the curious. Made at Beit Prod HQ in Al Quoz, for anyone chasing good light and great finds.</p>
+  </div>
+  <svg class="comp" viewBox="0 0 460 380" aria-hidden="true">
+    <rect x="0" y="150" width="230" height="230" fill="#e59122"/>
+    <path d="M230 380 V230 A115 115 0 0 1 460 230 V380Z" fill="#417057"/>
+    <circle cx="345" cy="110" r="70" fill="#ede7d8"/>
+    <rect x="60" y="40" width="110" height="110" fill="#294892"/>
+    <circle cx="115" cy="265" r="58" fill="#82002f"/>
+    <rect x="300" y="300" width="90" height="80" fill="#090909"/>
+  </svg>
+</div></header>
+
+<main class="tiles">
+  <a class="tile t1" href="heliotrope/"><div><h2>Heliotrope</h2><p>Sun path, golden hour, blue hour and moon, live on your compass and camera.</p></div><span class="go">Open →</span><svg aria-hidden="true" viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="230" r="150" fill="none" stroke="#ede7d8" stroke-width="4" opacity=".5"/><path d="M60 250 Q200 40 340 250" fill="none" stroke="#e59122" stroke-width="14" stroke-linecap="round"/><circle cx="200" cy="120" r="52" fill="#e59122"/><rect x="0" y="300" width="400" height="100" fill="#82002f"/></svg></a>
+  <a class="tile t2" href="film/"><div><h2>Film Companion</h2><p>Long exposures, push and pull, sunny 16 and a roll log.</p></div><span class="go">Open →</span><svg aria-hidden="true" viewBox="0 0 400 400" width="400" height="400"><rect x="40" y="90" width="320" height="220" rx="24" fill="#090909"/><rect x='60' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='60' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='108' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='108' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='156' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='156' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='204' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='204' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='252' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='252' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='300' y='104' width='26' height='18' rx='4' fill='#ede7d8'/><rect x='300' y='278' width='26' height='18' rx='4' fill='#ede7d8'/><rect x="70" y="140" width="120" height="120" fill="#e59122"/><rect x="210" y="140" width="120" height="120" fill="#ede7d8"/></svg></a>
+  <a class="tile t3" href="eras/"><div><h2>Design Era Finder</h2><p>Art Deco to Memphis: the designers, the pieces and how to spot an original.</p></div><span class="go">Open →</span><svg aria-hidden="true" viewBox="0 0 400 400" width="400" height="400"><circle cx="150" cy="170" r="110" fill="#e59122"/><rect x="190" y="150" width="170" height="170" fill="#ede7d8"/><path d="M60 340 L140 240 L220 340Z" fill="#82002f"/></svg></a>
+</main>
+
+<section class="soon"><div class="wrap">
+  <h2>On the way</h2>
+  <ul><li>Light Meter</li><li>Shoot Brief</li><li>Colour Rooms</li><li>Landed Cost</li><li>Poster Dating</li><li>Condition Grader</li><li>Lens &amp; Focus</li><li>Dubai, by Beit Prod</li></ul>
+</div></section>
+
 <p class="wrap add"><b>Keep it on your phone.</b> On iPhone, tap Share then Add to Home Screen. On Android, open the browser menu and tap Install app.</p>
 <footer class="wrap"><a href="https://beitprod.com">beitprod.com</a><a href="https://instagram.com/beitprod">@beitprod</a><span>Free to use</span></footer>
 <script>
