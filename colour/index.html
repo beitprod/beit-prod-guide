@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colour Rooms · Beit Prod Guide</title>
+<meta name="claude:search" content="Colour Rooms, a free interiors tool in the Beit Prod Guide. Browse 348 classic colour combinations from Sanzo Wada's 1930s colour dictionary, see each one applied to an illustrated living room using the 60-30-10 rule, and get the materials, objects and design eras to look for. Dark interface with a cream header.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#ede7d8}.hero{color:#090909}.hero .back{color:#090909}.pri{color:#090909}</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Colour Rooms</h1>
+  <p>How to colour a room like a collector. Pick a classic combination, see it on the walls, the sofa and the lamp, then learn what to hunt for to bring it home.</p>
+</div></header>
+
+<style>
+.room{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.room{grid-template-columns:minmax(0,1fr)}}
+#scene{width:100%;aspect-ratio:4/3;display:block;border-radius:18px;overflow:hidden;background:#131110}
+.split{display:flex;height:56px;border-radius:14px;overflow:hidden;margin-top:12px}
+.split div{display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;font-weight:600}
+.roles{list-style:none;padding:0;margin:14px 0 0}
+.roles li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.roles i{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+.roles small{display:block;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hunt{margin-top:16px}
+.hunt li{margin:6px 0}
+</style>
+<section><div class="wrap room">
+  <div>
+    <svg id="scene" viewBox="0 0 800 600" role="img" aria-label="Living room in the chosen colours"></svg>
+    <div class="split" id="split"></div>
+  </div>
+  <div class="card">
+    <p class="mute" style="margin:0" id="pid"></p>
+    <h2 id="pname" style="margin-top:4px">—</h2>
+    <ul class="roles" id="roles"></ul>
+    <div class="tools"><button id="swap" class="pri">Swap roles</button><button id="rand">Surprise me</button><button id="fav" aria-pressed="false">Save</button></div>
+    <div class="hunt"><h3>What to look for</h3><ul id="hunt" style="padding-left:18px;margin:8px 0 0"></ul><p class="note" id="era"></p></div>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters input{max-width:280px}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pal{padding:0;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#131110;text-align:left;min-height:0}
+.pal[aria-current=true]{border-color:var(--ink)}
+.pal .sw{display:flex;height:70px}
+.pal .sw i{flex:1}
+.pal span{display:block;padding:6px 10px;font-size:13px;color:var(--mute)}
+#more{margin-top:14px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>348 combinations</h2>
+  <div class="filters">
+    <div class="chips" id="moods"></div>
+    <input id="q" type="search" placeholder="Search a colour, e.g. ochre" aria-label="Search colours">
+  </div>
+  <div class="pals" id="pals"></div>
+  <button id="more">Show more</button>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rules div{border-top:3px solid var(--sun);padding-top:10px}
+.rules p{margin:6px 0 0;color:var(--mute)}
+</style>
+<section><div class="wrap">
+  <h2>How to furnish with colour</h2>
+  <div class="rules" id="rules"></div>
+</div></section>
+<footer class="wrap">Combinations from Sanzo Wada's <i>A Dictionary of Color Combinations</i> (1933–34), using the open colour dataset by Dain M. Blodorn Kim and Matt DesLauriers (MIT licence). Screen colours are approximate, so test paint samples in your own light. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<script>
+const W=[["Hermosa Pink","f9c1ce",[176,227,273]],["Corinthian Pink","f8b6ba",[27,43,87,97,128,169,174,206,246,254,264,342]],["Cameo Pink","e0b3b6",[101,105,116,120,165,231]],["Fawn","d1b0a7",[18,125,308]],["Light Brown Drab","b59392",[35,68,185,191,223,239,244,268,285,321]],["Coral Red","f58e84",[92,123,320,332]],["Fresh Color","f6917e",[240]],["Grenadine Pink","f48067",[6,21,112,166,193,201,230,300,315,341]],["Eosine Pink","f37f94",[34,59,90,108,134,153,197,242,248,276,287,314,327,336]],["Spinel Red","f27291",[14,147,165,184,195,224,277]],["Old Rose","d46d7a",[55,162,260,265]],["Eugenia Red | A","e2625e",[284]],["Eugenia Red | B","da525d",[17,77,252,262,270,280,282,325]],["Raw Sienna","bb7125",[3,13,33,70,86,130,131,182,243,247,252,255,268,269,279,293,298,319,327]],["Vinaceous Tawny","c56127",[40,85,244]],["Jasper Red","eb5324",[155,194,216,219]],["Spectrum Red","e31f26",[257,266,301,322]],["Red Orange","dd4027",[31,164,179,241,264]],["Etruscan Red","c55347",[25,47,97,137,152,185,275]],["Burnt Sienna","ae5224",[198,242,263,285,286,297,312,333,343]],["Ochre Red","ab544d",[199,283]],["Scarlet","cb2f43",[136,308,332]],["Carmine","cc1236",[39,117,122,154,225,232,307,313]],["Indian Lake","c53c69",[299,331]],["Rosolanc Purple","b73f74",[48,144,170,204,277,346]],["Pomegranite Purple","b71f57",[220,271]],["Hydrangea Red","a94151",[142]],["Brick Red","a84222",[37,108,246,322,328]],["Carmine Red","a62c37",[35,51,104,130,181,200,221,228,233,237,245,338]],["Pompeian Red","ab2439",[30,71,120,212,311,324]],["Red","a72144",[251,261]],["Brown","7c4226",[110,121,145,161]],["Hay's Russet","793327",[58,82,95,152,186,231,249,304,314,336,345]],["Vandyke Red","82241f",[16,133,147,316,335]],["Pansy Purple","7d133a",[157,273]],["Pale Burnt Lake","802626",[124,171,177,205,217,258,269,283]],["Violet Red","642d5e",[9]],["Vistoris Lake","6d4145",[63,91,165,226,290,337]],["Sulpher Yellow","f5ecc2",[52,72,80,104,132,135,151,208,246,254,270,294,296,310,315,320,321,326]],["Pale Lemon Yellow","ffefae",[3,31,60,76,99,109,111,169,185,195,203,228,241,261,272,281,290,292,336]],["Naples Yellow","fbe6a0",[14,115,166,193,303,325]],["Ivory Buff","ebd3a2",[11,50,94,102,126,178,184,190,209,214,235,243,262,266,301,343]],["Seashell Pink","fdd4bd",[45,84,88,113,150,176,194,276,334]],["Light Pinkish Cinnamon","fcc79b",[317]],["Pinkish Cinnamon","eeb480",[78,161,175,232,258,263,292,305,310]],["Cinnamon Buff","fdc57e",[23,127,137,180,210,234,246,323,344]],["Cream Yellow","fdbf68",[122,192,215,226,267,278,294,295,300,302,304,311,329,342]],["Golden Yellow","f3a257",[26,81,132,138,140,179,206,229,309,315]],["Vinaceous Cinnamon","eea78c",[203,205,213,256,260,279,299]],["Ochraceous Salmon","d8a37b",[32,71,121,186,217,220,223,238,296,339]],["Isabella Color","c5a56e",[4,12,241,292]],["Maple","c59f6b",[282]],["Olive Buff","c1c494",[83,175,200,330,348]],["Ecru","c2ae93",[167,249,275,279,292,302,317,327]],["Yellow","fff200",[22,62,68,154,240,251,295,313]],["Lemon Yellow","f8ed43",[45,123,138,158,168,173,189,210,253,259,289,298,306,317,333]],["Apricot Yellow","ffdd00",[107,129,163,198,213,247,265,284,305,319]],["Pyrite Yellow","cab356",[239,250,255,287]],["Olive Ocher","d6b43e",[66,148,149,156,157,249,278]],["Yellow Ocher","e2b540",[42,96,118,124,126,191,222,325]],["Orange Yellow","fcb315",[114,148,153,164,170,257,286,338]],["Yellow Orange","f99d1b",[2,53,89,151,171,209,222,235,267,288,297,312,319,335]],["Apricot Orange","f68c50",[211,253,309,328]],["Orange","f37420",[7,46,141,144,149,256,272]],["Peach Red","f15a30",[115,250,274,285,298,303,326,340]],["English Red","d96629",[1,131,190,308,339]],["Cinnamon Rufous","c27544",[8,10,103,158,172,204,206]],["Orange Rufous","c16b27",[91,102,222]],["Sulphine Yellow","c19f2c",[36,65,142,160,252]],["Khaki","bc892b",[129,146,159,236,248]],["Citron Yellow","b2b73e",[40,87,145,150,153,196,305,323]],["Citrine","b09f36",[59,93,132,133,262]],["Buffy Citrine","96874d",[100,177,233]],["Dark Citrine","8b835b",[10,41,274,304]],["Light Grayish Olive","848061",[107,184]],["Krongbergs Green","84875e",[29]],["Olive","837e31",[96,201,254,258,277,310,334]],["Orange Citrine","986f2d",[212,342]],["Sudan Brown","a36752",[207,214,273]],["Olive Green","6b7140",[66,243,270,297]],["Light Brownish Olive","806e4b",[199,318]],["Deep Grayish Olive","635a3a",[146,343]],["Pale Raw Umber","71502f",[26,73,160,234,296]],["Sepia","644b1e",[24,288]],["Madder Brown","762c19",[28,79,98,173,237,275,323]],["Mars Brown Tobacco","653514",[19]],["Vandyke Brown","4b3317",[110,113,118,182,192,328]],["Turquoise Green","b5decc",[36,74,147,163,173,202,223,230,263,272,285,293,300,305,317,346]],["Glaucous Green","b4cdc2",[7,150,171,207,239,260]],["Dark Greenish Glaucous","b7c2a9",[264,311]],["Yellow Green","afd472",[111,141,276,326,334]],["Light Green Yellow","c7d14f",[61,289,291,311,346]],["Night Green","87c540",[19,32,158,326]],["Olive Yellow","a6a159",[124,211,265,347]],["Artemesia Green","709390",[293,312]],["Andover Green","6d7e77",[244,346]],["Rainette Green","8fa071",[73,162,188,266,301]],["Chromium Green","719470",[105,200,219,283]],["Pistachio Green","648f7b",[127,137]],["Sea Green","00b49b",[17,21,58,86,133,250,260,284,291,340,347]],["Benzol Green","00978d",[15,54,92,122,155,247,266,267,281,304,306]],["Light Porcelain Green","00908a",[44,193,328]],["Green","489b6e",[198,216,293]],["Dull Viridian Green","009465",[136,256,306,316]],["Oil Green","819238",[245,299,320]],["Diamine Green","1a7444",[38,146,217,242,251,313]],["Cossack Green","437742",[5,135,262,270,278,294,319,341,348]],["Lincoln Green","555832",[70,121,203,210,280,290]],["Blackish Olive","42533e",[109,318,336]],["Deep Slate Olive","253122",[189,229,268,303,310,321,332,341,342,348]],["Nile Blue","bce4e5",[25,250,268,302,306,330,345]],["Pale King's Blue","a7d4e4",[16,49,72,75,167,196,213,234,287]],["Light Glaucous Blue","a5c8d1",[54,93,119,152,178,204,227,320,339,341]],["Salvia Blue","97acc8",[29,129,135,139,142,188,209,212,237,272,294,321,330]],["Cobalt Green","96d1aa",[156,188,201,202,230,271,281,282,290,291,308,333]],["Calamine BLue","78cdd0",[20,41,65,159,176,255,261,287,291,300]],["Venice Green","62c6bf",[78,128,138,189,283,345]],["Cerulian Blue","0093a5",[1,63,99,125,148,227,240,264]],["Peacock Blue","00939b",[131,286]],["Green Blue","099197",[12,74,79,178,208,252,259,271,330]],["Olympic Blue","5a82b3",[44,67,157,194,231,274,324]],["Blue","006eb8",[49,51,88,143,154,186,191,215,257,267,295,333]],["Antwarp Blue","007190",[85,106,114,140,163,172,208,244,258,281,299,302,334]],["Helvetia Blue","005b8d",[39,48,161,187,218,259,312,347]],["Dark Medici Blue","547076",[160,224,241,249]],["Dusky Green","004f46",[94,219,225,278,284,318,332,338]],["Deep Lyons Blue","1c4286",[22,38,101,126,179,199,236,247,314,344]],["Violet Blue","40456a",[75,83,89,98,125,233,286,289,297,309,339]],["Vandar Poel's Blue","064f6e",[5,77,151,167,168,309,343]],["Dark Tyrian Blue","12354e",[2,60,67,119,141,245,279]],["Dull Violet Black","1e0e3f",[95,106,145,265,277,289,295,331]],["Deep Indigo","051230",[6,28,139,155,182,211,232]],["Deep Slate Green","112f2c",[84,149,166,271,318,325]],["Grayish Lavender - A","b5b1d8",[8,15,159,177,218,248,307]],["Grayish Lavender - B","c0a9b3",[47,56,174,187,235,327,329,338]],["Laelia Pink","ca92a8",[20,254,280,337]],["Lilac","b984af",[143,162,282,347]],["Eupatorium Purple","bf5892",[215,315,322]],["Light Mauve","9a72aa",[23,80,128,134,180,274,331]],["Aconite Violet","a36aa5",[43,64,90,187,220,257,269,301,307,324,344]],["Dull Blue Violet","80719e",[9,100]],["Dark Soft Violet","66629c",[64,127,197]],["Blue Violet","6450a1",[116,175,196,322,345]],["Purple Drab","84565b",[236]],["Deep Violet / Plumbeous","70727c",[183,192,218]],["Veronia Purple","8c4c62",[13,24,168,183]],["Dark Slate Purple","704357",[225,248]],["Taupe Brown","7a4456",[57,123,174,224,275,280,288]],["Violet Carmine","713b4c",[337]],["Violet","4f4086",[42,56,130,156,164,181,205,214,226,316,331,335]],["Red Violet","59256a",[4,37,134,136,170,172,183,316]],["Cotinga Purple","501345",[61,181,238,253,307,329,348]],["Dusky Madder Violet","4e1d4c",[18,50,53,82,103,314]],["White","ffffff",[55]],["Neutral Gray","b6bfc1",[34,139,180,195,197,221,228,229,273,303,324,340]],["Mineral Gray","a2b0ad",[11,30]],["Warm Gray","a1a39a",[69,76,81,143,169,238,259,261]],["Slate Color","34454c",[27,33,57,140,202,243,245,251,253,263,296,329,335]],["Black","111314",[46,52,62,69,112,117,144,190,207,216,221,242,255,256,269,276,288,298,313,323,337,340,344]]];
+{
+const $=s=>document.querySelector(s);
+const C=W.map(([n,h,k])=>({n,h:'#'+h,k}));
+const P={};C.forEach(c=>c.k.forEach(id=>(P[id]=P[id]||[]).push(c)));
+const IDS=Object.keys(P).map(Number).sort((a,b)=>a-b);
+function hsl(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return{h,s,l}}
+C.forEach(c=>c.x=hsl(c.h));
+const ink=hex=>hsl(hex).l>0.55?'#090909':'#ede7d8';
+function fam({h,s,l}){if(l>0.9&&s<0.35||s<0.12&&l>0.7)return'white';if(l<0.16)return'black';if(s<0.14)return'grey';if(h<15||h>=345)return l>0.7?'pink':'red';if(h<40)return l<0.4?'brown':'orange';if(h<65)return l<0.38?'brown':'yellow';if(h<170)return'green';if(h<255)return'blue';if(h<300)return'purple';return l>0.6?'pink':'red'}
+const LOOK={white:'Travertine, plaster walls, bouclé and white lacquer',black:'Chrome with smoked glass, ebonised wood, black leather',grey:'Brushed steel, concrete, raw linen and slate',red:'Red lacquer, Memphis laminate, a statement chair',orange:'Teak, cognac leather and orange ABS lamps from the Space Age',brown:'Walnut, rosewood, cork and worn leather',yellow:'Brass, rattan, cane and mustard velvet',green:'Velvet, plants, green marble and Murano glass',blue:'Glazed ceramics, indigo textiles and blue enamel',purple:'Velvet upholstery, coloured glass and dusk-toned prints',pink:'Terrazzo, blush plaster, Murano and pink travertine'};
+const MOODS=[['All',()=>true],['Soft',p=>p.every(c=>c.x.l>0.55&&c.x.s<0.75)],['Bold',p=>p.some(c=>c.x.s>0.7&&c.x.l>0.3&&c.x.l<0.7)],['Earthy',p=>p.filter(c=>['brown','orange','yellow','grey'].includes(fam(c.x))).length>=Math.ceil(p.length/2)],['Moody',p=>p.filter(c=>c.x.l<0.35).length>=Math.ceil(p.length/2)],['Two colours',p=>p.length===2],['Four colours',p=>p.length===4]];
+let mood='All',shown=48,cur=+(location.hash.slice(1))||0,rot=0;
+let favs=[];try{favs=JSON.parse(localStorage.getItem('bp-colour')||'[]')}catch(_){}
+if(!P[cur])cur=IDS[Math.floor(Math.random()*IDS.length)];
+function roles(p){const s=[...p].sort((a,b)=>(b.x.l-b.x.s*0.4)-(a.x.l-a.x.s*0.4));const r=s.map((_,i)=>s[(i+rot)%s.length]);
+ const pick=i=>r[Math.min(i,r.length-1)];
+ return{wall:pick(0),floor:pick(1),sofa:pick(r.length>2?2:1),accent:pick(r.length-1),rug:pick(r.length>3?3:0)}}
+function scene(p){const R=roles(p),w=R.wall.h,f=R.floor.h,so=R.sofa.h,a=R.accent.h,ru=R.rug.h;
+$('#scene').innerHTML=`<defs><linearGradient id="lt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="420" fill="${w}"/><rect width="800" height="420" fill="url(#lt)"/>
+<rect y="420" width="800" height="180" fill="${f}"/><rect y="420" width="800" height="180" fill="#000" opacity=".12"/>
+<rect x="470" y="70" width="230" height="170" fill="${a}" stroke="#090909" stroke-width="10"/><circle cx="585" cy="155" r="48" fill="${w}" opacity=".9"/><rect x="540" y="150" width="90" height="60" fill="${so}" opacity=".85"/>
+<ellipse cx="400" cy="520" rx="330" ry="58" fill="${ru}"/><ellipse cx="400" cy="520" rx="330" ry="58" fill="#000" opacity=".1"/>
+<rect x="190" y="330" width="420" height="110" rx="46" fill="${so}"/><rect x="170" y="300" width="460" height="70" rx="35" fill="${so}"/><rect x="170" y="300" width="460" height="70" rx="35" fill="#fff" opacity=".1"/>
+<rect x="210" y="440" width="14" height="22" fill="#090909"/><rect x="576" y="440" width="14" height="22" fill="#090909"/>
+<rect x="230" y="318" width="80" height="60" rx="18" fill="${a}"/><rect x="490" y="318" width="80" height="60" rx="18" fill="${w}" stroke="#090909" stroke-opacity=".15"/>
+<rect x="320" y="470" width="160" height="16" rx="8" fill="#090909"/><rect x="392" y="486" width="16" height="40" fill="#090909"/><circle cx="440" cy="460" r="14" fill="${a}"/>
+<circle cx="100" cy="230" r="120" fill="url(#glow)"/><path d="M60 180 Q100 120 140 180 Z" fill="${a}"/><rect x="96" y="180" width="8" height="250" fill="#090909"/><ellipse cx="100" cy="432" rx="40" ry="10" fill="#090909"/>
+<rect x="680" y="300" width="70" height="160" rx="8" fill="${f}" stroke="#090909" stroke-opacity=".3"/><circle cx="715" cy="290" r="34" fill="#417057"/>`;
+const share=p.length===2?[70,30]:p.length===3?[60,30,10]:[55,25,12,8];const ord=[R.wall,R.sofa,R.floor,R.accent].filter((c,i,a)=>a.indexOf(c)===i);
+$('#split').innerHTML=ord.slice(0,p.length).map((c,i)=>`<div style="flex:${share[i]||8};background:${c.h};color:${ink(c.h)}">${share[i]||8}%</div>`).join('');
+const label=c=>[['Walls',R.wall],['Sofa and textiles',R.sofa],['Floor and wood',R.floor],['Accent: lamp, art, cushions',R.accent]].filter(x=>x[1]===c).map(x=>x[0]).join(' · ');
+$('#roles').innerHTML=p.map(c=>`<li><i style="background:${c.h}"></i><div>${c.n}<small>${label(c)||'Rug and details'} · ${c.h.toUpperCase()}</small></div></li>`).join('');
+const fams=[...new Set(p.map(c=>fam(c.x)))];$('#hunt').innerHTML=fams.map(f=>`<li>${LOOK[f]}</li>`).join('');
+const sat=p.reduce((a,c)=>a+c.x.s,0)/p.length,earth=fams.some(f=>['brown','orange'].includes(f));
+const era=sat>0.65&&fams.some(f=>['red','orange','yellow','blue'].includes(f))?['space','Space Age and Pop pieces carry colours like these']:earth?['mcm','Mid-Century Modern teak and leather sit naturally in this palette']:sat<0.3?['bauhaus','Bauhaus and modernist steel and glass suit restrained palettes like this']:['memphis','Postmodern and Memphis pieces love an unexpected mix like this'];
+$('#era').innerHTML=`${era[1]}. <a href="../eras/#${era[0]}">Explore the era</a>`}
+function show(){const p=P[cur];$('#pid').textContent=`Combination ${cur} of 348 · ${p.length} colours`;$('#pname').textContent=p.map(c=>c.n).join(', ');scene(p);
+$('#fav').setAttribute('aria-pressed',favs.includes(cur));$('#fav').textContent=favs.includes(cur)?'Saved':'Save';history.replaceState(null,'','#'+cur);
+document.querySelectorAll('.pal').forEach(b=>b.setAttribute('aria-current',+b.dataset.id===cur))}
+function list(){const q=$('#q').value.trim().toLowerCase();const fn=MOODS.find(m=>m[0]===mood)[1];
+let ids=mood==='Saved'?favs.slice():IDS.filter(id=>fn(P[id]));if(q)ids=ids.filter(id=>P[id].some(c=>c.n.toLowerCase().includes(q)));
+$('#moods').innerHTML=[...MOODS.map(m=>m[0]),'Saved'].map(m=>`<button aria-pressed="${m===mood}">${m}${m==='Saved'?' ('+favs.length+')':''}</button>`).join('');
+$('#pals').innerHTML=ids.slice(0,shown).map(id=>`<button class="pal" data-id="${id}" aria-current="${id===cur}" aria-label="Combination ${id}"><div class="sw">${P[id].map(c=>`<i style="background:${c.h}"></i>`).join('')}</div><span>No. ${id}</span></button>`).join('')||'<p class="mute">No combinations match yet.</p>';
+$('#more').hidden=ids.length<=shown}
+$('#moods').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mood=b.textContent.replace(/ \(\d+\)$/,'');shown=48;list()}});
+$('#q').addEventListener('input',()=>{shown=48;list()});
+$('#more').addEventListener('click',()=>{shown+=48;list()});
+$('#pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b){cur=+b.dataset.id;rot=0;show();$('#scene').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#swap').addEventListener('click',()=>{rot++;show()});
+$('#rand').addEventListener('click',()=>{cur=IDS[Math.floor(Math.random()*IDS.length)];rot=0;show()});
+$('#fav').addEventListener('click',()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];try{localStorage.setItem('bp-colour',JSON.stringify(favs))}catch(_){}show();list()});
+const RULES=[['60 · 30 · 10','Let one colour take most of the room (walls), a second carry the big furniture and floor, and keep the third for small, bright moments.'],['Say it three times','Repeat every colour at least three times around the room, in a cushion, a book spine, a vase, so it feels intended.'],['Mix the finish','The same colour in gloss lacquer, matte plaster and soft velvet reads as depth, not repetition.'],['Light changes everything','Warm bulbs (around 2700K) flatter reds, oranges and wood; check paint samples morning and night before committing.'],['One hero piece','Give the room a single statement: a Space Age lamp, a sculptural chair, an original poster. Build the palette around it.'],['Let objects bring colour','In a rental, keep walls neutral and let rugs, art, glass and lighting carry the combination.']];
+$('#rules').innerHTML=RULES.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+list();show();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body></html>
