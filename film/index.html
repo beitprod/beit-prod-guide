@@ -28,15 +28,15 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--acc:#417057;--sun:#e59122;--burg:#82002f;--blue:#294892}
+:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--acc:#417057;--sun:#e59122;--burg:#82002f;--blue:#294892}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:24px;margin-bottom:14px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .pri{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
-input,select,textarea{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+input,select,textarea{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
 label{display:block;font-size:13px;color:var(--mute)}
 label>input,label>select{margin-top:4px}
 :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
@@ -75,9 +75,9 @@ section{padding:26px 0;scroll-margin-top:70px}
 .clock{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
 #tDisp{font-size:clamp(64px,16vw,120px);letter-spacing:-.02em}
 #tSub{color:var(--mute)}
-.bar{height:8px;border-radius:8px;background:#26221f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.bar{height:8px;border-radius:8px;background:rgba(237,231,216,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.res div{background:#1b1816;border-radius:14px;padding:12px}
+.res div{background:rgba(237,231,216,.06);border-radius:14px;padding:12px}
 .res small{display:block;color:var(--mute);font-size:13px}
 .res b{font-family:"Clash Display",system-ui,sans-serif;font-size:28px;font-weight:600}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
@@ -132,12 +132,12 @@ section{padding:26px 0;scroll-margin-top:70px}
 
 <style>
 .sunny{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.sun{text-align:left;border-radius:16px;padding:14px;background:#1b1816;border:1px solid var(--line)}
-.sun.on{border-color:var(--sun);background:#221a10}
+.sun{text-align:left;border-radius:16px;padding:14px;background:rgba(237,231,216,.06);border:1px solid var(--line)}
+.sun.on{border-color:var(--sun);background:rgba(229,145,34,.12)}
 .sun b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:20px;font-weight:600}
 .sun span{color:var(--mute);font-size:14px}
 .eq{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.eq span{background:#1b1816;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.eq span{background:rgba(237,231,216,.06);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
 </style>
 <section id="sunny"><div class="wrap">
   <h2>Sunny 16</h2>
