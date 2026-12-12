@@ -4,6 +4,8 @@ Free tools from Beit Prod. Each app lives in its own folder:
 
 - `/` the Guide home page
 - `/heliotrope/` sun path, golden hour, blue hour, moon, live compass and camera view
+- `/film/` Film Companion: reciprocity timer, push/pull, sunny 16, roll log, stock library
+- `/eras/` Design Era Finder: eras, designers, pieces, identifier
 
 Plain HTML, CSS and JavaScript, with no build step. Host the folder on any HTTPS static host (GitHub Pages, Netlify, Cloudflare Pages).
 HTTPS is required for GPS, compass and camera.

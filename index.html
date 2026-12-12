@@ -46,6 +46,7 @@ a{color:inherit}
 .app p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .soon{border-style:dashed;color:var(--mute)}
 .soon h2{color:var(--ink);font-size:20px}
+.ic{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:34px;color:#ede7d8}
 .soon span{width:72px;height:72px;border-radius:18px;border:1px dashed var(--line);display:block}
 </style>
 <main class="wrap apps">
@@ -53,7 +54,15 @@ a{color:inherit}
     <img src="assets/icon-192.png" alt="">
     <div><h2>Heliotrope</h2><p>Sun path, golden hour, blue hour and moon, live on your compass and camera.</p></div>
   </a>
-  <div class="app soon"><span></span><div><h2>More guides on the way</h2><p>Photography tips, sourcing tools and more.</p></div></div>
+  <a class="app" href="film/">
+    <span class="ic" style="background:#417057">F</span>
+    <div><h2>Film Companion</h2><p>Long-exposure timer, push and pull, sunny 16, roll log and a film stock library.</p></div>
+  </a>
+  <a class="app" href="eras/">
+    <span class="ic" style="background:#294892">E</span>
+    <div><h2>Design Era Finder</h2><p>Art Deco to Memphis: the designers, the pieces, and how to spot an original.</p></div>
+  </a>
+  <div class="app soon"><span></span><div><h2>More guides on the way</h2><p>Sourcing tools, a Beit Prod guide to Dubai, and more.</p></div></div>
 </main>
 
 <style>

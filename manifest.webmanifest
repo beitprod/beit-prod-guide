@@ -11,5 +11,5 @@
     {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ],
-  "shortcuts": [{"name": "Heliotrope", "url": "heliotrope/", "icons": [{"src": "assets/icon-192.png", "sizes": "192x192"}]}]
+  "shortcuts": [{"name": "Heliotrope", "url": "heliotrope/"}, {"name": "Film Companion", "url": "film/"}, {"name": "Design Era Finder", "url": "eras/"}]
 }

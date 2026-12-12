@@ -1,5 +1,5 @@
-const CACHE='bp-guide-v1';
-const CORE=['./','index.html','manifest.webmanifest','assets/fonts.css','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png','heliotrope/','heliotrope/index.html'];
+const CACHE='bp-guide-v2';
+const CORE=['./','index.html','manifest.webmanifest','assets/fonts.css','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png','heliotrope/','heliotrope/index.html','film/','film/index.html','eras/','eras/index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
