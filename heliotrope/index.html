@@ -28,13 +28,13 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
+:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:'Clash Display',system-ui,sans-serif;line-height:1.05;margin:0}
 h2{font-size:20px;font-weight:700;margin-bottom:12px}
 button,input,select{font:inherit;color:inherit}
-button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .face{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 0}
 .face b{color:var(--ink);font-weight:600}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.note{background:#1b1512;border:1px solid var(--burg);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);margin:12px auto 0;max-width:520px}
+.note{background:rgba(130,0,47,.15);border:1px solid var(--burg);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);margin:12px auto 0;max-width:520px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stat small{display:block;color:var(--mute);font-size:13px}
@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #time{font-size:52px;font-weight:600;letter-spacing:-.02em}
 #light{color:var(--sun);font-weight:600}
 .dateRow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.dateRow input{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;flex:1}
+.dateRow input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;flex:1}
 .dateRow button{padding:10px 14px}
 input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -112,7 +112,7 @@ input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28
 </section>
 
 <style>
-.band{background:#100e0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.band{background:rgba(237,231,216,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 #elev{width:100%;height:210px;display:block;touch-action:none;cursor:crosshair}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -121,7 +121,7 @@ input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--sun);height:28
   <div class="wrap">
     <h2>Light through the day</h2>
     <svg id="elev" aria-label="Sun elevation through the day"></svg>
-    <div class="key"><span><i style="background:#e59122"></i>Golden hour</span><span><i style="background:#294892"></i>Blue hour</span><span><i style="background:rgba(41,72,146,.4)"></i>Twilight</span><span><i style="background:#ede7d8;opacity:.7"></i>Sun</span><span><i style="border:1px dashed #a39c90"></i>Moon</span></div>
+    <div class="key"><span><i style="background:#e59122"></i>Golden hour</span><span><i style="background:#294892"></i>Blue hour</span><span><i style="background:rgba(41,72,146,.4)"></i>Twilight</span><span><i style="background:#ede7d8;opacity:.7"></i>Sun</span><span><i style="border:1px dashed rgba(237,231,216,.62)"></i>Moon</span></div>
   </div>
 </section>
 
@@ -152,18 +152,18 @@ footer{color:var(--mute);font-size:13px;padding:0 16px 40px}
 <footer class="wrap">Positions are calculated on the device with standard solar and lunar formulas, accurate to about a minute. Golden hour is taken as the sun between −4° and 6°, blue hour between −6° and −4°. Locate me, Live compass and Camera view use your phone’s GPS, compass and camera; add Heliotrope to your home screen to use it like an app.</footer>
 
 <style>
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{position:fixed;inset:0;background:rgba(9,9,9,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet[hidden]{display:none}
 .sheetIn{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:20px 18px 26px;position:relative}
 @media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:22px}}
 .sheetIn label{display:block;font-size:13px;color:var(--mute);margin-top:12px}
-.sheetIn input,.sheetIn select{display:block;width:100%;margin-top:4px;background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.sheetIn input,.sheetIn select{display:block;width:100%;margin-top:4px;background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:180px;overflow:auto}
 .cities button{padding:8px 12px;min-height:40px;font-size:14px}
 .cities button.on{border-color:var(--sun);color:var(--sun)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .x{position:absolute;top:14px;right:14px;padding:6px 12px;min-height:36px}
-.ar{position:fixed;inset:0;background:#000;z-index:30}
+.ar{position:fixed;inset:0;background:#090909;z-index:30}
 .ar[hidden]{display:none}
 .ar video,.ar canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ar .x{z-index:2;top:16px;right:16px}
@@ -263,10 +263,10 @@ function drawDial(){
   const ev=st.ev,S=st.dd.sun,ms=at(),{lat,lon}=st.loc,sun=sunPos(ms,lat,lon),mo=moonPos(ms,lat,lon),il=moonIll(ms);
   let g=`<defs><radialGradient id="sky"><stop offset="0" stop-color="#294892" stop-opacity=".55"/><stop offset="1" stop-color="#294892" stop-opacity=".1"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#e59122" stop-opacity=".85"/><stop offset="1" stop-color="#e59122" stop-opacity="0"/></radialGradient></defs>`;
   g+=`<circle cx="${C}" cy="${C}" r="${R}" fill="url(#sky)" stroke="#ede7d8" stroke-opacity=".4"/>`;
-  for(const a of[30,60]){const r=R*(90-a)/90;g+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#ede7d8" stroke-opacity=".18" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-r-4}" font-size="10" fill="#a39c90">${a}°</text>`}
+  for(const a of[30,60]){const r=R*(90-a)/90;g+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#ede7d8" stroke-opacity=".18" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-r-4}" font-size="10" fill="rgba(237,231,216,.62)">${a}°</text>`}
   for(let a=0;a<360;a+=10){const q=(a-st.heading)*rad,l=a%90?6:12;g+=`<line x1="${C+(R-l)*Math.sin(q)}" y1="${C-(R-l)*Math.cos(q)}" x2="${C+R*Math.sin(q)}" y2="${C-R*Math.cos(q)}" stroke="#ede7d8" stroke-opacity="${a%90?.35:.8}"/>`}
   ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const q=(i*45-st.heading)*rad,rr=R+17;g+=`<text x="${C+rr*Math.sin(q)}" y="${C-rr*Math.cos(q)+4}" text-anchor="middle" font-family="Clash Display, system-ui, sans-serif" font-weight="700" font-size="${i%2?10:14}" fill="${t==='N'?'#e59122':'#ede7d8'}" fill-opacity="${i%2?.6:1}">${t}</text>`});
-  for(const so of st.sol){g+=`<path d="${pathD(so.pts)}" fill="none" stroke="#ede7d8" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 4"/>`;let top=so.pts[0];for(const p of so.pts)if(p.alt>top.alt)top=p;if(top.alt>0){const[x,y]=pol(top.az,top.alt);g+=`<text x="${x+10}" y="${y-8}" font-size="9" fill="#a39c90">${so.label}</text>`}}
+  for(const so of st.sol){g+=`<path d="${pathD(so.pts)}" fill="none" stroke="#ede7d8" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 4"/>`;let top=so.pts[0];for(const p of so.pts)if(p.alt>top.alt)top=p;if(top.alt>0){const[x,y]=pol(top.az,top.alt);g+=`<text x="${x+10}" y="${y-8}" font-size="9" fill="rgba(237,231,216,.62)">${so.label}</text>`}}
   const ray=(t,col,label)=>{if(!t)return'';const p=sunPos(t,lat,lon),q=(p.az-st.heading)*rad,x=C+R*Math.sin(q),y=C-R*Math.cos(q);return`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/><circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#ede7d8" stroke-width="1"/><text x="${C+(R-22)*Math.sin(q)}" y="${C-(R-22)*Math.cos(q)+3}" text-anchor="middle" font-size="9.5" fill="#ede7d8">${label} ${tm(t)}</text>`};
   g+=ray(ev.sunrise,'#e59122','Rise')+ray(ev.sunset,'#82002f','Set');
   g+=`<path d="${pathD(S.filter((s,i)=>i%3===0))}" fill="none" stroke="#e59122" stroke-width="3" stroke-linecap="round"/>`;
@@ -287,17 +287,17 @@ function drawChart(){
   const X=i=>i/n*W,Y=a=>T+(yMax-Math.max(yMin,Math.min(yMax,a)))/(yMax-yMin)*(H-T-B);
   let g='';
   for(let i=0;i<S.length;i+=5){g+=`<rect x="${X(i).toFixed(1)}" y="${T}" width="${(X(5)+.6).toFixed(1)}" height="${H-T-B}" fill="${bandCol(S[i].alt)}"/>`}
-  g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ede7d8" stroke-opacity=".4"/><text x="6" y="${Y(0)-5}" font-size="11" fill="#a39c90">Horizon</text>`;
-  g+=`<polyline fill="none" stroke="#a39c90" stroke-width="1.5" stroke-dasharray="4 4" points="${st.dd.moon.map(m=>X(m.i).toFixed(1)+','+Y(m.alt).toFixed(1)).join(' ')}"/>`;
+  g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ede7d8" stroke-opacity=".4"/><text x="6" y="${Y(0)-5}" font-size="11" fill="rgba(237,231,216,.62)">Horizon</text>`;
+  g+=`<polyline fill="none" stroke="rgba(237,231,216,.62)" stroke-width="1.5" stroke-dasharray="4 4" points="${st.dd.moon.map(m=>X(m.i).toFixed(1)+','+Y(m.alt).toFixed(1)).join(' ')}"/>`;
   g+=`<polyline fill="none" stroke="#ede7d8" stroke-width="2.5" points="${S.filter((s,i)=>i%5===0).map(s=>X(s.i).toFixed(1)+','+Y(s.alt).toFixed(1)).join(' ')}"/>`;
-  const step=W<480?6:3;for(let h=0;h<=24;h+=step){const x=Math.min(W-12,Math.max(10,X(h*60)));g+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a39c90">${String(h%24).padStart(2,'0')}</text>`}
+  const step=W<480?6:3;for(let h=0;h<=24;h+=step){const x=Math.min(W-12,Math.max(10,X(h*60)));g+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" fill="rgba(237,231,216,.62)">${String(h%24).padStart(2,'0')}</text>`}
   const s=S[Math.min(S.length-1,st.t)];
   g+=`<line x1="${X(st.t)}" x2="${X(st.t)}" y1="${T}" y2="${H-B}" stroke="#e59122" stroke-width="2"/><circle cx="${X(st.t)}" cy="${Y(s.alt)}" r="6" fill="#e59122" stroke="#ede7d8" stroke-width="1.5"/>`;
   g+=`<text x="${Math.min(W-40,X(ev.noon.i))}" y="${Y(ev.noon.alt)-8}" text-anchor="middle" font-size="11" fill="#ede7d8">${ev.noon.alt.toFixed(0)}° at noon</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 
-function moonSvg(frac,phase){const r=26,c=32,wax=phase<.5,k=frac,rx=r*Math.abs(2*k-1),s1=wax?1:0,s2=wax?(k<.5?0:1):(k<.5?1:0);return`<circle cx="${c}" cy="${c}" r="${r}" fill="#2b2724"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${s1} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z" fill="#ede7d8"/>`}
+function moonSvg(frac,phase){const r=26,c=32,wax=phase<.5,k=frac,rx=r*Math.abs(2*k-1),s1=wax?1:0,s2=wax?(k<.5?0:1):(k<.5?1:0);return`<circle cx="${c}" cy="${c}" r="${r}" fill="rgba(237,231,216,.14)"/><path d="M${c} ${c-r}A${r} ${r} 0 0 ${s1} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z" fill="#ede7d8"/>`}
 function phaseName(p){return p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.28?'First quarter':p<.47?'Waxing gibbous':p<.53?'Full moon':p<.72?'Waning gibbous':p<.78?'Last quarter':'Waning crescent'}
 
 function cards(){
