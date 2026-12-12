@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Condition Grader · Beit Prod Guide</title>
+<meta name="claude:search" content="Condition Grader, a free tool in the Beit Prod Guide for vintage furniture, lighting, electronics and objects. Answer a few questions about surface, structure, function, completeness and restoration to get a clear condition grade and a ready-to-paste condition note for a listing. Dark interface with green accents.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Condition Grader</h1>
+  <p>Grade a vintage piece honestly and consistently, then copy a clear condition note for your listing or your records.</p>
+</div></header>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q p{margin:0 0 8px;font-weight:600}
+.q small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+.side{position:sticky;top:16px}
+.grade{background:var(--green);border-radius:18px;padding:18px}
+.grade small{display:block;font-size:14px;opacity:.9}
+.grade b{font-family:"Clash Display",system-ui,sans-serif;font-size:clamp(40px,9vw,56px);font-weight:600;line-height:1}
+.grade p{margin:8px 0 0}
+.meter{display:flex;gap:4px;margin-top:14px}.meter i{flex:1;height:8px;border-radius:4px;background:rgba(237,231,216,.25)}.meter i.on{background:#ede7d8}
+textarea{min-height:150px;margin-top:6px;line-height:1.5}
+</style>
+<section><div class="wrap layout">
+  <div class="card">
+    <div class="row"><label>Type of piece<select id="kind"><option value="furniture">Furniture</option><option value="lighting">Lighting</option><option value="electronics">Electronics</option><option value="object">Object or decor</option><option value="textile">Rug or textile</option></select></label><label>Name of the piece<input id="name" placeholder="Brionvega Algol television"></label></div>
+    <div id="qs"></div>
+  </div>
+  <div class="side">
+    <div class="grade"><small>Condition</small><b id="g">—</b><p id="gd"></p><div class="meter" id="meter"></div></div>
+    <div class="card" style="margin-top:14px">
+      <label>Condition note<textarea id="note"></textarea></label>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="copy" class="pri">Copy note</button><button id="reset">Start again</button></div>
+      <p id="msg" class="note" hidden></p>
+    </div>
+  </div>
+</div></section>
+<footer class="wrap">Grades: Mint, Excellent, Very good, Good, Fair. Disclose restoration and replaced parts in every listing; buyers trust what they're told up front. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// each option: [label, score 0-4, phrase for note]
+const Q={
+surface:['Surface and finish','Paint, veneer, plastic, chrome, upholstery',[['As new','4','The surface is in remarkable condition'],['Light wear','3','The surface shows light wear consistent with age'],['Visible wear','2','The surface shows visible wear, with marks and scratches'],['Heavy wear','1','The surface shows heavy wear'],['Damaged','0','The surface has notable damage']]],
+structure:['Structure','Joints, frame, cracks, stability',[['Solid','4','Structurally sound'],['Slight looseness','3','Structurally sound with slight play'],['Needs attention','1','Needs structural attention'],['Broken','0','Has structural damage']]],
+works:['Does it work?','Electrics, mechanisms, drawers, switches',[['Fully working','4','Fully working'],['Works with quirks','3','Working, with minor quirks'],['Not tested','2','Not tested'],['Not working','0','Not working at present'],['Not applicable','-','']]],
+complete:['Complete and original?','Parts, knobs, shades, labels',[['All original parts','4','complete with all original parts'],['Minor part replaced','3','with a minor part sympathetically replaced'],['Major part missing or replaced','1','with a significant part missing or replaced']]],
+resto:['Restoration','Refinishing, re-upholstery, rewiring',[['None','4','Unrestored'],['Professional','3','Professionally restored'],['Amateur','1','Shows amateur repairs']]],
+age:['Patina','Signs of age',[['Honest patina','4','with an honest patina that speaks to its history'],['Refreshed','3','refreshed while keeping its character'],['None','3','']]]};
+const ORDER=['surface','structure','works','complete','resto','age'];
+const ans={};
+function draw(){$('#qs').innerHTML=ORDER.map(k=>{const[t,s,o]=Q[k];return `<div class="q"><p>${t}<small>${s}</small></p><div class="chips">${o.map((x,i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${ans[k]===i}">${x[0]}</button>`).join('')}</div></div>`}).join('');calc()}
+function calc(){
+  const picked=ORDER.filter(k=>ans[k]!=null).map(k=>Q[k][2][ans[k]]);
+  const sc=picked.filter(o=>o[1]!=='-').map(o=>+o[1]);
+  const meter=$('#meter');
+  if(sc.length<3){$('#g').textContent='—';$('#gd').textContent='Answer at least three questions.';meter.innerHTML='<i></i>'.repeat(5);$('#note').value='';return}
+  const avg=sc.reduce((a,b)=>a+b,0)/sc.length,min=Math.min(...sc);
+  let lvl=avg>=3.8?4:avg>=3.2?3:avg>=2.5?2:avg>=1.6?1:0;if(min===0)lvl=Math.min(lvl,1);
+  const G=[['Fair','Needs work. Priced and described as a project.'],['Good','Usable and presentable, with visible wear or minor issues.'],['Very good','Light, honest wear. Ready to live with.'],['Excellent','Barely any wear. Exceptional for its age.'],['Mint','As close to new as a vintage piece gets.']];
+  $('#g').textContent=G[lvl][0];$('#gd').textContent=G[lvl][1];
+  meter.innerHTML=G.map((_,i)=>`<i class="${i<=lvl?'on':''}"></i>`).join('');
+  const get=k=>ans[k]!=null?Q[k][2][ans[k]][2]:'';
+  const name=$('#name').value.trim()||'This piece';
+  const lines=[];
+  const s1=[get('surface'),get('age')].filter(Boolean);if(s1.length)lines.push(s1.join(', ')+'.');
+  const st=get('structure');const w=ans.works!=null&&Q.works[2][ans.works][1]!=='-'?get('works'):'';
+  if(st||w)lines.push([st,w&&w.toLowerCase()].filter(Boolean).join(' and ')+'.');
+  const c=get('complete'),r=get('resto');if(r||c)lines.push([r,c].filter(Boolean).join(', ')+'.');
+  $('#note').value=`${name} · Condition: ${G[lvl][0]}\n\n`+lines.map(l=>l.charAt(0).toUpperCase()+l.slice(1)).join(' ')+`\n\nPlease see the photographs for detail; we're happy to send more on request.`;
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,i=+b.dataset.i;ans[k]=ans[k]===i?undefined:i;draw()});
+$('#name').addEventListener('input',calc);
+$('#kind').addEventListener('change',()=>{const k=$('#kind').value;if(k==='object'||k==='textile'){ans.works=4}else if(ans.works===4)delete ans.works;draw()});
+$('#copy').addEventListener('click',()=>{const m=$('#msg');navigator.clipboard.writeText($('#note').value).then(()=>{m.textContent='Copied.';m.hidden=false},()=>{m.textContent='Copy was blocked; select the text and copy it.';m.hidden=false});setTimeout(()=>m.hidden=true,3000)});
+$('#reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];$('#name').value='';draw()});
+draw();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
