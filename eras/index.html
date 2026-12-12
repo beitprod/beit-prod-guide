@@ -28,14 +28,14 @@
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--acc:#294892;--sun:#e59122;--burg:#82002f;--green:#417057}
+:root{color-scheme:dark;--bg:#090909;--panel:rgba(237,231,216,.05);--line:rgba(237,231,216,.14);--ink:#ede7d8;--mute:rgba(237,231,216,.62);--acc:#294892;--sun:#e59122;--burg:#82002f;--green:#417057}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:24px;margin-bottom:14px}
 button,input{font:inherit;color:inherit}
-button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
-input{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:100%}
+button{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+input{background:rgba(237,231,216,.07);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px;width:100%}
 :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .mute{color:var(--mute)}
@@ -87,7 +87,7 @@ input{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding
 <main class="wrap era" id="era" aria-live="polite"></main>
 
 <style>
-.band{background:#100e0d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.band{background:rgba(237,231,216,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
 .qs{display:grid;gap:16px}
 .q p{margin:0 0 8px;font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -139,7 +139,7 @@ const ERAS=[
  who:[['Marcel Breuer','Hungarian-German designer',[['Wassily (B3) chair','1925'],['Cesca chair','1928']]],['Ludwig Mies van der Rohe','German architect',[['Barcelona chair','1929'],['MR10 cantilever chair','1927']]],['Le Corbusier, Pierre Jeanneret & Charlotte Perriand','French studio',[['LC4 chaise longue','1928']]],['Wilhelm Wagenfeld','German designer',[['WA24 table lamp','1924']]]],
  look:['These designs are still made under licence; licensed pieces carry the maker’s mark and often a production date','Early tubular steel was usually nickel-plated before chrome took over','Check welds and joints: period pieces are typically finished by hand'],
  tags:{mat:['metal','leather','glass'],shape:['geometric','cantilever'],col:['black','white','primary']}},
-{id:'mcm',n:'Mid-Century Modern',y:'c. 1945 – 1969',c:'#417057',sw:['#417057','#e59122','#ede7d8','#5a3a22'],
+{id:'mcm',n:'Mid-Century Modern',y:'c. 1945 – 1969',c:'#417057',sw:['#417057','#e59122','#ede7d8','#090909'],
  mood:'Warm, optimistic modernism. New moulding techniques meet natural woods and organic, human forms.',
  mat:'Teak, walnut, rosewood, moulded plywood, fibreglass, wire, wool upholstery',
  shape:'Tapered legs, organic curves, low profiles, floating cases',
