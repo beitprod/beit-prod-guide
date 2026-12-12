@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poster Dating Guide · Beit Prod Guide</title>
+<meta name="claude:search" content="Poster Dating Guide, a free collecting tool in the Beit Prod Guide for original vintage film posters. It identifies poster formats by size, decodes National Screen Service numbers, and runs an original-or-reprint checklist, with a glossary of collector terms. Dark interface with burgundy accents.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#82002f}</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Poster Dating Guide</h1>
+  <p>Is it an original theatrical poster, a re-release or a reprint? Measure it, read the small print, and check it against what the cinemas actually used.</p>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.dims{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.dims span{padding-bottom:12px;color:var(--mute)}
+.match{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border:0}
+.shape{background:#26201d;border:2px solid var(--burg);border-radius:3px;margin:auto}
+.match b{font-weight:600}
+.match small{display:block;color:var(--mute)}
+.nss{font-family:"Clash Display",system-ui,sans-serif;font-size:28px;margin-top:12px}
+</style>
+<section><div class="wrap two">
+  <div class="card">
+    <h2>What size is it?</h2>
+    <div class="dims">
+      <label>Width<input id="w" inputmode="decimal" value="27"></label><span>×</span>
+      <label>Height<input id="h" inputmode="decimal" value="41"></label>
+    </div>
+    <div class="chips" style="margin-top:10px"><button id="uin" aria-pressed="true">Inches</button><button id="ucm" aria-pressed="false">Centimetres</button></div>
+    <div id="matches" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2>Decode the NSS number</h2>
+    <p class="mute" style="margin-top:-6px">US posters distributed by the National Screen Service from about 1940 to 1984 carry a code in the bottom border, like <b>68/245</b> or <b>R77/112</b>.</p>
+    <label>Code<input id="nss" placeholder="68/245" autocapitalize="characters"></label>
+    <div id="nssOut"></div>
+  </div>
+</div></section>
+
+<style>
+.check{display:grid;gap:8px}
+.check button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;text-align:left;border-radius:14px;padding:12px 14px;align-items:start}
+.check button::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);margin-top:1px}
+.check button[aria-pressed=true]{border-color:var(--burg);background:#1d1013}
+.check button[aria-pressed=true]::before{background:var(--burg);border-color:var(--burg)}
+.check small{display:block;color:var(--mute);font-size:14px}
+.verdict{margin-top:16px;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.verdict b{font-family:"Clash Display",system-ui,sans-serif;font-size:24px;font-weight:600;display:block}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Original or reprint?</h2>
+  <p class="mute" style="margin-top:-6px">Tick everything that's true of the poster in front of you.</p>
+  <div class="two">
+    <div><p style="font-weight:600;margin:0 0 8px">Signs of an original</p><div class="check" id="good"></div></div>
+    <div><p style="font-weight:600;margin:0 0 8px">Warning signs</p><div class="check" id="bad"></div></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</div></section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.gl div{border-left:3px solid var(--burg);padding:4px 0 4px 12px}
+.gl b{display:block}
+.gl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section><div class="wrap">
+  <h2>Collector's glossary</h2>
+  <div class="gl" id="gl"></div>
+</div></section>
+<footer class="wrap">Sizes are the standard formats and vary slightly between printers and eras, so allow for trimming and paper shrinkage. For a valuable poster, ask a specialist dealer or auction house to authenticate it. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// [name, country, w in, h in, note]
+const F=[
+['One-sheet','United States',27,41,'The classic US poster. Folded until the mid-1980s.'],
+['One-sheet (later)','United States',27,40,'From the mid-1980s, usually shipped rolled; double-sided from around the 1990s.'],
+['Insert','United States',14,36,'Tall and narrow, for lobby display.'],
+['Half-sheet','United States',22,28,'Landscape, on heavier card stock.'],
+['Three-sheet','United States',41,81,'Large format, usually printed in two or three sections.'],
+['Window card','United States',14,22,'Card stock, with a blank top for the cinema to fill in.'],
+['Lobby card','United States',11,14,'Card sets of scenes, usually eight per film.'],
+['Quad','United Kingdom',40,30,'The British landscape format.'],
+['One-sheet','United Kingdom',27,40,'British portrait format.'],
+['Grande (120 × 160 cm)','France',47,63,'Large French format, usually folded.'],
+['Petite (60 × 80 cm)','France',23.6,31.5,'Smaller French format.'],
+['2-foglio (100 × 140 cm)','Italy',39,55,'The main Italian format.'],
+['4-foglio (140 × 200 cm)','Italy',55,79,'The giant Italian format, printed in two parts.'],
+['Locandina (33 × 70 cm)','Italy',13,28,'Small, tall Italian format.'],
+['B2 (515 × 728 mm)','Japan',20.3,28.7,'The standard Japanese cinema poster.'],
+['B1 (728 × 1030 mm)','Japan',28.7,40.6,'Larger Japanese format, for stations and big displays.'],
+['Daybill','Australia',13,30,'Tall Australian format.'],
+['A1 (594 × 841 mm)','Poland and Europe',23.4,33.1,'Common for Polish and East European posters.'],
+['Commercial print (24 × 36 in)','Retail',24,36,'A standard retail size. On a supposedly old film, this suggests a later commercial print.']];
+let unit='in';
+function sizes(){let w=parseFloat($('#w').value),h=parseFloat($('#h').value);if(!(w>0&&h>0)){$('#matches').innerHTML='<p class="mute">Enter both measurements.</p>';return}if(unit==='cm'){w/=2.54;h/=2.54}
+const sc=F.map(f=>{const d=Math.min(Math.hypot(f[2]-w,f[3]-h),Math.hypot(f[3]-w,f[2]-h));return{f,d}}).sort((a,b)=>a.d-b.d).slice(0,3);
+$('#matches').innerHTML=sc.map(({f,d},i)=>{const s=40/Math.max(f[2],f[3]);const conf=d<1?'Close match':d<3?'Possible, allowing for trimming':'Not a close match';return `<div class="match"><div class="shape" style="width:${f[2]*s+8}px;height:${f[3]*s+8}px"></div><div><b>${f[0]} · ${f[1]}</b><small>${f[2]} × ${f[3]} in · ${conf}</small><small>${f[4]}</small></div></div>`}).join('')}
+for(const [id,u] of [['uin','in'],['ucm','cm']])$('#'+id).addEventListener('click',()=>{if(unit===u)return;const k=u==='cm'?2.54:1/2.54;for(const x of['w','h']){const v=parseFloat($('#'+x).value);if(v>0)$('#'+x).value=(v*k).toFixed(1).replace('.0','')}unit=u;$('#uin').setAttribute('aria-pressed',u==='in');$('#ucm').setAttribute('aria-pressed',u==='cm');sizes()});
+$('#w').addEventListener('input',sizes);$('#h').addEventListener('input',sizes);sizes();
+
+function nss(){const v=$('#nss').value.trim().toUpperCase().replace(/\s/g,'');const o=$('#nssOut');if(!v){o.innerHTML='';return}const m=v.match(/^(R)?(\d{2})\/(\d{1,5})/);if(!m){o.innerHTML='<p class="mute">Codes look like 68/245, or R77/112 for a re-release.</p>';return}const y=1900+(+m[2]);const ok=y>=1940&&y<=1984;
+o.innerHTML=`<div class="nss">${m[1]?'Re-release, ':''}${y}</div><p class="mute" style="margin:6px 0 0">${m[1]?`The R means this poster was printed for a ${y} re-release, not the film's first run.`:`Printed for release in ${y}. If the film first came out earlier, this is a later printing.`} Number ${m[3]} is the title's number in that year's series.${ok?'':' Note: this year is outside the usual NSS period of about 1940 to 1984, so double-check the code.'}</p>`}
+$('#nss').addEventListener('input',nss);
+
+const G=[['Folded the way cinemas received it','Pre-1985 US one-sheets and most older formats were folded into panels.'],['NSS number or printer credit in the border','Look for the code, the printer\'s name or a copyright line.'],['Studio credits and rating box','Censor ratings and the full credit block are period details reprints often omit.'],['Matte, slightly toned paper','Age-appropriate paper with no modern bright-white glow.'],['Rich printed texture under a loupe','Older lithography shows varied, irregular ink, not a perfect uniform dot grid.'],['Pinholes, tape ghosts or cinema stamps','Signs of real use in a cinema.']];
+const B=[['Glossy photo paper','Most theatrical posters were printed on paper stock, not photographic gloss.'],['Rolled, never folded, on a pre-1985 title','Some were rolled, but most were folded; ask for proof.'],['Commercial size like 24 × 36 in','Standard retail sizes suggest a commercial print.'],['Glows bright under a UV light','Optical brighteners in the paper are typical of modern stock.'],['Blurry text or a visible pixel or dot grid','A sign of a scan reproduced from an original.'],['Too perfect for its age','No wear at all on a decades-old poster deserves questions.']];
+const pick={g:new Set(),b:new Set()};
+function draw(){$('#good').innerHTML=G.map((x,i)=>`<button data-k="g" data-i="${i}" aria-pressed="${pick.g.has(i)}"><span>${x[0]}<small>${x[1]}</small></span></button>`).join('');$('#bad').innerHTML=B.map((x,i)=>`<button data-k="b" data-i="${i}" aria-pressed="${pick.b.has(i)}"><span>${x[0]}<small>${x[1]}</small></span></button>`).join('');
+const g=pick.g.size,b=pick.b.size;let t,s;if(!g&&!b){t='Start ticking';s='Your verdict appears here.'}else if(b>=2){t='Likely a reprint';s='Several warning signs. Treat it as a reproduction unless the seller can prove otherwise.'}else if(b===1&&g<3){t='Ask more questions';s='One warning sign. Request close-up photos of the border, folds and paper before buying.'}else if(g>=4&&!b){t='Promising original';s='Strong signs of a genuine theatrical poster. For a valuable title, get it authenticated.'}else{t='Leaning original';s='A good start. Check the size and the NSS number too.'}
+$('#verdict').innerHTML=`<b>${t}</b><span class="mute">${s}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.check button');if(!b)return;const S=pick[b.dataset.k],i=+b.dataset.i;S.has(i)?S.delete(i):S.add(i);draw()});draw();
+
+const GL=[['Advance or teaser','Released before the main campaign, often with minimal artwork.'],['Style A, B, C','Different artwork designs for the same film and format.'],['Re-release','A poster printed for a later return to cinemas; usually worth less than the first release.'],['Linen-backed','Mounted on acid-free paper and canvas to conserve it. Standard and accepted for older posters.'],['Paper-backed','Mounted on paper instead of linen, common for heavier card formats.'],['Fold lines','Creases from the original folding. Expected on older posters, not a flaw.'],['Double-sided','Printed with a reversed image on the back for lightboxes, common from around the 1990s.'],['Country of origin','The same film had different art in each market. Italian, Polish and Japanese posters are collected for their artwork.']];
+$('#gl').innerHTML=GL.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
