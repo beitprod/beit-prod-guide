@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Your Room · Beit Prod Guide</title>
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beit Prod Guide">
+<meta property="og:title" content="Light Your Room · Beit Prod Guide">
+<meta property="og:description" content="Warm or cool, layered or flat: see how light changes a room, and how much you need.">
+<meta property="og:url" content="https://beitprod.github.io/beit-prod-guide/light/">
+<meta property="og:image" content="https://beitprod.github.io/beit-prod-guide/assets/og/light.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Light Your Room · Beit Prod Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Warm or cool, layered or flat: see how light changes a room, and how much you need.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://beitprod.github.io/beit-prod-guide/assets/icon-32.png">
+<!-- /share -->
+<meta name="claude:search" content="Light Your Room, a free tool in the Beit Prod Guide. A colour temperature slider shows a room under warm to cool light with the right Kelvin for each room, three switchable light layers show ambient, task and accent lighting, and a calculator gives the lumens a room needs from its size and use.">
+<meta name="theme-color" content="#e59122">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Light">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#e59122}</style>
+</head>
+<body>
+
+<style>
+.hero{background:#e59122;color:#090909}
+.scene{border-radius:20px;overflow:hidden;position:relative;background:#090909}
+.scene svg{display:block;width:100%;height:auto}
+.kv{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:14px}
+.kv b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(40px,9vw,60px);line-height:1}
+.kv span{font-size:18px}
+input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-color:#e59122;width:100%}
+.ramp{height:14px;border-radius:7px;margin-top:6px}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:14px}
+.marks button{border-radius:14px;text-align:left;padding:10px 12px;display:grid;gap:2px;min-height:0}
+.marks button b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:20px}
+.marks button span{font-size:14px;color:var(--mute)}
+.marks button[aria-pressed=true]{background:#090909;border-color:#090909;color:#ede7d8}.marks button[aria-pressed=true] span{color:rgba(237,231,216,.75)}
+.layers{background:#294892;color:#ede7d8}
+.layers .mute{color:rgba(237,231,216,.7)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:800px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lbtns{display:grid;gap:10px}
+.lbtns button{text-align:left;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:rgba(9,9,9,.2);border-color:rgba(237,231,216,.25);color:#ede7d8}
+.lbtns button i{width:44px;height:26px;border-radius:13px;background:rgba(237,231,216,.2);position:relative}
+.lbtns button i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#ede7d8;transition:left .2s}
+.lbtns button[aria-pressed=true]{border-color:#e59122}.lbtns button[aria-pressed=true] i{background:#e59122}.lbtns button[aria-pressed=true] i::after{left:21px}
+.lbtns b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:20px;display:block}
+.lbtns small{display:block;font-size:14px;color:rgba(237,231,216,.75)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}}
+.res{border-radius:18px;background:#417057;color:#ede7d8;padding:18px}
+.res small{display:block;font-size:13px;opacity:.8}
+.res b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(34px,8vw,48px);line-height:1;display:block;margin-top:4px}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin-top:14px}
+.splitk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:14px}
+.splitk b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:20px;margin:0}
+.bulbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.bulbs i{width:18px;height:24px;border-radius:9px 9px 5px 5px;background:#e59122}
+.chips button[aria-pressed=true]{background:#090909;border-color:#090909;color:#ede7d8}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../" style="color:#090909">Beit Prod Guide</a>
+  <h1>Light Your Room</h1>
+  <p>Light changes every colour in a room. Choose its warmth, layer it, and get the amount right.</p>
+</div></header>
+<section><div class="wrap">
+  <h2>Warm or cool?</h2>
+  <div class="scene"><svg id="room" viewBox="0 0 800 420" role="img" aria-label="Room under the chosen light"></svg></div>
+  <div class="kv"><b id="kval">2700 K</b><span id="kname">Warm white</span></div>
+  <input type="range" id="k" min="1800" max="6500" step="100" value="2700" aria-label="Colour temperature in Kelvin">
+  <div class="ramp" id="ramp"></div>
+  <div class="marks" id="marks"></div>
+</div></section>
+<section class="layers"><div class="wrap">
+  <h2>Layer it</h2>
+  <p class="mute" style="margin-top:-6px">A good room has three kinds of light. Switch them on one by one.</p>
+  <div class="lgrid"><div class="scene"><svg id="lroom" viewBox="0 0 800 420" role="img" aria-label="Room with light layers"></svg></div><div class="lbtns" id="lbtns"></div></div>
+</div></section>
+<section><div class="wrap calc">
+  <div class="card">
+    <h2>How much light?</h2>
+    <h3 style="font-size:16px;margin:4px 0 8px">Room</h3><div class="chips" id="rt"></div>
+    <div class="row" style="margin-top:12px"><label>Width (m)<input id="w" inputmode="decimal" value="4"></label><label>Length (m)<input id="l" inputmode="decimal" value="5"></label></div>
+    <p class="note" style="margin-top:12px">Choose bulbs with a CRI of 90 or more: colours, wood and fabrics look true.</p>
+  </div>
+  <div class="res" id="res"></div>
+</div></section>
+<footer class="wrap">Lux levels are typical home guidance; the split between layers is a starting point, so adjust to taste and use dimmers where you can. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+
+function k2rgb(k){const t=k/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}const c=v=>Math.round(Math.max(0,Math.min(255,v)));return `rgb(${c(r)},${c(g)},${c(b)})`}
+const ROOM=(warm,lay)=>`<rect width="800" height="420" fill="#ede7d8"/><rect y="320" width="800" height="100" fill="#9a6a3a"/>
+<rect x="470" y="70" width="150" height="190" fill="#090909"/><rect x="482" y="82" width="126" height="166" fill="#e59122"/><circle cx="545" cy="150" r="40" fill="#82002f"/>
+<path d="M130 230 h300 v100 h-300z" fill="#417057"/><rect x="120" y="200" width="320" height="50" rx="22" fill="#417057"/><rect x="100" y="225" width="40" height="105" rx="16" fill="#355c47"/><rect x="420" y="225" width="40" height="105" rx="16" fill="#355c47"/>
+<rect x="500" y="300" width="160" height="16" fill="#294892"/><rect x="510" y="316" width="10" height="44" fill="#090909"/><rect x="640" y="316" width="10" height="44" fill="#090909"/>
+<rect x="190" y="340" width="420" height="40" fill="#82002f" opacity=".85"/>
+<line x1="400" y1="0" x2="400" y2="40" stroke="#090909" stroke-width="3"/><path d="M370 40 h60 l15 30 h-90z" fill="#e59122"/>
+<path d="M700 330 v-170" stroke="#090909" stroke-width="5"/><path d="M670 160 h60 l-10 -40 h-40z" fill="#ede7d8" stroke="#090909" stroke-width="3"/>`;
+const NAMES=[[2000,'Candlelight'],[2400,'Very warm'],[3000,'Warm white'],[3500,'Soft white'],[4500,'Neutral white'],[5500,'Cool white'],[9999,'Daylight']];
+const MK=[[2200,'Evening and dining','Candle-like, for low, intimate light'],[2700,'Living rooms and bedrooms','The classic warm home light'],[3000,'Kitchens and bathrooms','Warm but crisp'],[4000,'Desks and workshops','Neutral, for close work'],[5000,'Studios and shooting','Daylight, true colour']];
+function temp(){const k=+$('#k').value;$('#kval').textContent=k+' K';$('#kname').textContent=NAMES.find(n=>k<n[0])[1];
+const tint=k2rgb(k);$('#room').innerHTML=ROOM()+`<rect width="800" height="420" fill="${tint}" style="mix-blend-mode:multiply" opacity=".7"/>`;
+$('#marks').innerHTML=MK.map(m=>`<button data-k="${m[0]}" aria-pressed="${Math.abs(k-m[0])<150}"><b>${m[0]} K</b><span>${m[1]}</span></button>`).join('')}
+$('#ramp').style.background=`linear-gradient(90deg,${[1800,2700,3500,4500,5500,6500].map(k2rgb).join(',')})`;
+$('#k').addEventListener('input',temp);$('#marks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#k').value=b.dataset.k;temp()});temp();
+// layers
+const LY=[['ambient','Ambient','Overall light from a pendant, ceiling or bounced uplighter. Sets the mood.'],['task','Task','A focused lamp where you read, cook or work.'],['accent','Accent','A picture light or small lamp that shows off a piece you love.']];
+const on={ambient:true,task:false,accent:false};
+function layers(){const g='#ffd9a0';let glow=`<defs><radialGradient id="ga"><stop offset="0" stop-color="${g}" stop-opacity=".9"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></radialGradient></defs>`;
+const lit=(on.ambient?.55:0)+(on.task?.2:0)+(on.accent?.15:0);
+let s=ROOM()+`<rect width="800" height="420" fill="#090909" opacity="${(.82-lit).toFixed(2)}"/>`+glow;
+if(on.ambient)s+=`<ellipse cx="400" cy="90" rx="360" ry="200" fill="url(#ga)" opacity=".45"/><path d="M370 40 h60 l15 30 h-90z" fill="#ffd9a0"/>`;
+if(on.task)s+=`<path d="M675 165 L610 330 H800 L725 165Z" fill="${g}" opacity=".35"/><ellipse cx="700" cy="150" rx="120" ry="90" fill="url(#ga)" opacity=".7"/><path d="M670 160 h60 l-10 -40 h-40z" fill="#fff3dc" stroke="#090909" stroke-width="3"/>`;
+if(on.accent)s+=`<path d="M490 60 L470 260 H620 L600 60Z" fill="${g}" opacity=".35"/><rect x="482" y="82" width="126" height="166" fill="#e59122"/><circle cx="545" cy="150" r="40" fill="#82002f"/><rect x="505" y="52" width="80" height="10" rx="5" fill="#090909"/>`;
+$('#lroom').innerHTML=s;
+$('#lbtns').innerHTML=LY.map(l=>`<button data-l="${l[0]}" aria-pressed="${on[l[0]]}"><i></i><span><b>${l[1]}</b><small>${l[2]}</small></span></button>`).join('')}
+$('#lbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.l]=!on[b.dataset.l];layers()});layers();
+// lumens
+const RT=[['Living room',150],['Bedroom',100],['Dining',150],['Kitchen',300],['Home office',400],['Bathroom',200]];let rt=0;
+function calc(){$('#rt').innerHTML=RT.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===rt}">${r[0]}</button>`).join('');
+const a=(parseFloat($('#w').value)||0)*(parseFloat($('#l').value)||0),lm=Math.round(a*RT[rt][1]/50)*50,b=Math.max(1,Math.round(lm/800));
+const sp=[['Ambient',.5,'#e59122'],['Task',.3,'#ede7d8'],['Accent',.2,'#82002f']];
+$('#res').innerHTML=`<small>About ${RT[rt][1]} lux over ${a.toFixed(1).replace('.0','')} m²</small><b>${lm.toLocaleString()} lumens</b><p style="margin:8px 0 0">Roughly ${b} standard bulb${b>1?'s':''} of 800 lumens. Spread them across the room; never just one central light.</p>
+<div class="split">${sp.map(x=>`<i style="flex:${x[1]};background:${x[2]}"></i>`).join('')}</div><div class="splitk">${sp.map(x=>`<span><b>${Math.round(lm*x[1]/50)*50}</b>${x[0]}</span>`).join('')}</div><div class="bulbs">${'<i></i>'.repeat(Math.min(b,30))}</div>`}
+$('#rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rt=+b.dataset.i;calc()});$('#w').addEventListener('input',calc);$('#l').addEventListener('input',calc);calc();
+
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

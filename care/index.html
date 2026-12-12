@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vintage Care · Beit Prod Guide</title>
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beit Prod Guide">
+<meta property="og:title" content="Vintage Care · Beit Prod Guide">
+<meta property="og:description" content="How to clean and look after teak, chrome, brass, plastics, leather, rugs, posters and vintage electronics.">
+<meta property="og:url" content="https://beitprod.github.io/beit-prod-guide/care/">
+<meta property="og:image" content="https://beitprod.github.io/beit-prod-guide/assets/og/care.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vintage Care · Beit Prod Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="How to clean and look after teak, chrome, brass, plastics, leather, rugs, posters and vintage electronics.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://beitprod.github.io/beit-prod-guide/assets/icon-32.png">
+<!-- /share -->
+<meta name="claude:search" content="Vintage Care, a free tool in the Beit Prod Guide. Tap a material, such as oiled teak, chrome, brass, Space Age plastics, fibreglass, leather, wool, hand-tufted rugs, glass, posters or vintage electronics, to see how to clean it, how to care for it, what to avoid, and a tip for hot, air-conditioned homes like Dubai.">
+<meta name="theme-color" content="#417057">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Care">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#417057}</style>
+</head>
+<body>
+
+<style>
+.hero{background:#417057}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.mats button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:start;gap:6px;text-align:center;font-size:14px;font-weight:600;line-height:1.2;padding:8px;border-radius:16px}
+.mats button:focus-visible{outline:2px solid #e59122}
+.mats button[aria-pressed=true]{background:rgba(65,112,87,.18)}
+.mats svg{width:100%;aspect-ratio:1;border-radius:50%;display:block;border:1px solid var(--line)}
+.sheet{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.sheet h2{grid-column:1/-1;margin:0;font-size:clamp(28px,6vw,40px)}
+.blk{border-radius:18px;padding:16px}
+.blk small{display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:18px;margin-bottom:6px}
+.blk ul{margin:0;padding-left:18px}.blk li{margin:3px 0}
+.clim{background:#294892;color:#ede7d8}
+.clim .grid div{border-radius:18px;padding:16px;background:rgba(9,9,9,.2)}
+.clim b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:28px;color:#e59122}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Vintage Care</h1>
+  <p>Good pieces last lifetimes if you treat them right. Tap a material.</p>
+</div></header>
+<section><div class="wrap">
+  <div class="mats" id="mats"></div>
+  <div class="sheet" id="sheet" aria-live="polite"></div>
+</div></section>
+<section class="clim"><div class="wrap">
+  <h2>Living with heat and air conditioning</h2>
+  <div class="grid">
+    <div><b>Sun</b>UV fades wood, fabric and paper and yellows plastics. Keep pieces out of direct sun, or use blinds and UV film.</div>
+    <div><b>AC vents</b>Constant cold, dry air cracks solid wood and dries leather. Keep pieces at least a metre from vents.</div>
+    <div><b>45–55%</b>A steady indoor humidity suits wood, paper and leather. A small humidifier helps in a dry, air-conditioned room.</div>
+    <div><b>Dust</b>Fine dust scratches. Dust often with a soft, dry microfibre cloth before you clean anything wet.</div>
+  </div>
+</div></section>
+<footer class="wrap">Always test any cleaner on a hidden spot first. For valuable or fragile pieces, ask a specialist restorer. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const r=a=>{let x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x)};
+const grain=(b,l)=>`<rect width="100" height="100" fill="${b}"/>${Array.from({length:14},(_,i)=>`<path d="M0 ${i*7.5} q50 ${(r(i)-.5)*14} 100 0" stroke="${l}" stroke-width="1.4" fill="none" opacity=".55"/>`).join('')}`;
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id})"/>`;
+const M=[
+['teak','Oiled teak and rosewood',grain('#9a5a2b','#5e3518'),['Dust with a dry cloth','Wipe marks with a barely damp cloth, then dry'],['Oil sparingly once or twice a year with teak oil','Wipe off all excess after 15 minutes'],['Silicone polish sprays','Oiling lacquered pieces','Hot cups straight on the wood']],
+['lacquer','Lacquered and polished wood',grain('#6b2d1c','#2d1209')+`<rect width="100" height="40" fill="#fff" opacity=".15"/>`,['Soft, damp cloth, dried straight away'],['A good furniture wax now and then','Coasters and mats, always'],['Oils','Abrasive cleaners or sprays with silicone']],
+['chrome','Chrome and steel',grad('cg','#8f9397','#f4f5f6'),['Warm soapy water and a soft cloth','Dry completely'],['A thin coat of wax keeps damp off','Light rust spots: rub gently with scrunched foil and water'],['Scouring pads and bleach','Leaving it wet']],
+['brass','Brass and bronze',grad('bg','#8a6a24','#e0c27a'),['Dry, soft cloth'],['Let patina be; it is part of the value','Check for lacquer before polishing anything'],['Polishing lacquered brass','Acid dips and harsh metal polish on old pieces']],
+['plastic','Space Age plastics and acrylic',`<rect width="100" height="100" fill="#e59122"/><circle cx="35" cy="35" r="22" fill="#fff" opacity=".35"/>`,['Microfibre and mild soapy water'],['Keep out of direct sun: UV yellows and fades plastic','Plastic polish for fine scratches on acrylic'],['Alcohol, ammonia and window cleaner, which craze acrylic','Solvents and abrasive pads']],
+['fibreglass','Fibreglass',`<rect width="100" height="100" fill="#ede7d8"/>${Array.from({length:40},(_,i)=>`<path d="M${r(i)*100} ${r(i+40)*100} l${(r(i+2)-.5)*20} ${(r(i+3)-.5)*20}" stroke="#9a8f78" stroke-width=".8"/>`).join('')}`,['Mild soap and water'],['Car wax restores a dull sheen'],['Abrasives that cut through the gel coat']],
+['leather','Leather',`<rect width="100" height="100" fill="#6b3a1c"/>${Array.from({length:80},(_,i)=>`<circle cx="${r(i)*100}" cy="${r(i+80)*100}" r="1.2" fill="#3d220f" opacity=".5"/>`).join('')}`,['Dust, then wipe with a damp cloth'],['Condition once or twice a year','Keep away from heat and sun'],['Household cleaners, baby wipes and hair dryers']],
+['wool','Wool and bouclé upholstery',`<rect width="100" height="100" fill="#ede7d8"/>${Array.from({length:90},(_,i)=>`<circle cx="${r(i)*100}" cy="${r(i+300)*100}" r="${2+r(i+1)*3}" fill="none" stroke="#c9bfa5" stroke-width="1.6"/>`).join('')}`,['Vacuum with a soft brush head','Blot spills; never rub'],['Turn and plump cushions','Professional clean for stains'],['Sun','Rubbing a stain, which spreads it and felts the wool']],
+['rug','Hand-tufted rugs',`<rect width="100" height="100" fill="#82002f"/><circle cx="50" cy="50" r="28" fill="#e59122"/><rect x="0" y="0" width="100" height="100" fill="none" stroke="#294892" stroke-width="16"/>`,['Vacuum often, without the beater bar','Blot spills straight away'],['Turn it every six months so it wears and fades evenly','Trim a loose tuft level with scissors'],['Pulling loose tufts','Soaking it, or steam cleaning at home']],
+['glass','Glass and mirror',`<rect width="100" height="100" fill="#cfe0e0"/><path d="M10 80 L80 10 M30 95 L95 30" stroke="#fff" stroke-width="6" opacity=".7"/>`,['Microfibre and water, or glass cleaner on the cloth'],['Spray onto the cloth, not the glass, to protect frames and mirror backs'],['Abrasives and wet edges on old mirrors']],
+['paper','Posters and prints',`<rect width="100" height="100" fill="#ede7d8"/><rect x="22" y="15" width="56" height="70" fill="#294892"/><circle cx="50" cy="45" r="15" fill="#e59122"/>`,['Never clean the surface; dust the frame only'],['Frame with UV-filtering glass and acid-free mounts','Linen-backing protects older posters'],['Direct sun, bathrooms and kitchens','Tape, pins and glue on the poster']],
+['tech','Vintage electronics',`<rect width="100" height="100" fill="#090909"/><rect x="15" y="22" width="48" height="40" rx="8" fill="#ede7d8" opacity=".85"/><circle cx="76" cy="34" r="8" fill="#e59122"/><circle cx="76" cy="56" r="6" fill="#ede7d8"/>`,['Soft brush for vents and grilles','Barely damp cloth on the case, never inside'],['Have it serviced before switching on after years of storage','Check the voltage and plug for your country'],['Spraying cleaners into controls','Running it with a damaged cord']]];
+let cur=0;
+function draw(){$('#mats').innerHTML=M.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===cur}"><svg viewBox="0 0 100 100" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span></button>`).join('');
+const m=M[cur],L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('#sheet').innerHTML=`<h2>${m[1]}</h2><div class="blk" style="background:#417057;color:#ede7d8"><small>Clean</small>${L(m[3])}</div><div class="blk" style="background:#e59122;color:#090909"><small>Care</small>${L(m[4])}</div><div class="blk" style="background:#82002f;color:#ede7d8"><small>Avoid</small>${L(m[5])}</div>`}
+$('#mats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;draw();if(innerWidth<800)$('#sheet').scrollIntoView({behavior:'smooth',block:'start'})});draw();
+
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

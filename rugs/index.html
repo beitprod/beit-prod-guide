@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rug Size Guide · Beit Prod Guide</title>
+<!-- share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beit Prod Guide">
+<meta property="og:title" content="Rug Size Guide · Beit Prod Guide">
+<meta property="og:description" content="The right rug size for your living room, dining table or bed, drawn to scale.">
+<meta property="og:url" content="https://beitprod.github.io/beit-prod-guide/rugs/">
+<meta property="og:image" content="https://beitprod.github.io/beit-prod-guide/assets/og/rugs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rug Size Guide · Beit Prod Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The right rug size for your living room, dining table or bed, drawn to scale.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://beitprod.github.io/beit-prod-guide/assets/icon-32.png">
+<!-- /share -->
+<meta name="claude:search" content="Rug Size Guide, a free tool in the Beit Prod Guide. Choose a living room, dining room or bedroom, enter the room and furniture sizes, and it recommends a standard rug size and draws the plan to scale, flagging rugs that are too small or too big.">
+<meta name="theme-color" content="#82002f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rugs">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/app.css">
+<style>:root{--acc:#82002f}</style>
+</head>
+<body>
+
+<style>
+.hero{background:#82002f}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.ctl h3{font-size:16px;margin:16px 0 8px}.ctl>h3:first-child{margin-top:0}
+.chips button[aria-pressed=true]{background:#82002f;border-color:#82002f;color:#ede7d8}
+.plan{background:#ede7d8;border:1px solid var(--line);border-radius:20px;overflow:hidden;position:sticky;top:12px}
+.plan svg{display:block;width:100%;height:auto;max-height:62vh}
+.verdict{padding:16px;background:#82002f;color:#ede7d8}
+.verdict small{display:block;font-size:13px;opacity:.8}
+.verdict b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,7vw,42px);line-height:1;display:block;margin-top:4px}
+.verdict p{margin:8px 0 0}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;padding:14px}
+.sizes button{padding:6px 12px;min-height:36px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.sizes i{width:10px;height:10px;border-radius:50%;flex:none}
+.sizes button[aria-pressed=true]{outline:2px solid #090909}
+.key{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 14px;font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;gap:6px;align-items:center}.key i{width:10px;height:10px;border-radius:50%}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.rule{border-radius:18px;padding:16px;color:#ede7d8}
+.rule b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:30px;line-height:1}
+.rule span{display:block;margin-top:6px;font-size:15px}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Rug Size Guide</h1>
+  <p>The most common mistake is a rug that is too small. Plan it to scale first.</p>
+</div></header>
+<section><div class="wrap cols">
+  <div class="card ctl">
+    <h3>Room</h3><div class="chips" id="room"></div>
+    <div class="row" style="margin-top:12px"><label>Room width (cm)<input id="rw" inputmode="numeric" value="420"></label><label>Room length (cm)<input id="rl" inputmode="numeric" value="520"></label></div>
+    <div id="furn"></div>
+  </div>
+  <div class="plan"><svg id="plan" role="img" aria-label="Room plan to scale"></svg>
+    <div class="verdict" id="verdict"></div>
+    <div class="sizes" id="sizes"></div>
+    <div class="key"><span><i style="background:#417057"></i>Fits well</span><span><i style="background:#e59122"></i>Too small</span><span><i style="background:#090909"></i>Too big for the room</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Rules of thumb</h2>
+  <div class="rules" id="rules"></div>
+  <p style="margin-top:16px">Looking for a statement piece? See the hand-tufted rugs Beit Prod makes in Los Angeles at <a href="https://beitprod.com">beitprod.com</a>.</p>
+</div></section>
+<footer class="wrap">Sizes are common standard sizes; rug makers vary by a few centimetres. Measure twice and mark the outline with tape before buying. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const SZ=[[120,170],[160,230],[200,250],[200,300],[250,350],[300,400],[150,0],[200,0],[250,0]];// [w,l]; l=0 round
+const BEDS=[['Single',90,200],['Double',140,200],['Queen',160,200],['King',180,200],['Super king',200,200]];
+const RULES={living:[['15 cm','Let the rug run at least this far past each end of the sofa.','#82002f'],['Front legs','At minimum, the sofa’s front legs sit on the rug.','#417057'],['30–60 cm','Leave a band of bare floor between rug and walls.','#294892']],
+dining:[['60–75 cm','Beyond the table on every side, so chairs stay on the rug when pulled out.','#82002f'],['Same shape','Round table, round rug. Rectangular table, rectangular rug.','#417057'],['Low pile','Flat or short pile lets chairs slide.','#294892']],
+bed:[['50 cm+','Of rug showing on each side of the bed.','#82002f'],['Two thirds','Slide the rug under the lower two thirds of the bed, clear of the bedside tables.','#417057'],['Sideways','A rectangle runs across the bed, its long side wider than the bed.','#294892']]};
+let S={room:'living',sw:220,sd:95,tl:200,tw:100,round:false,bed:2,pick:-1};
+function furn(){const r=S.room;let h='';
+if(r==='living')h=`<h3>Sofa</h3><div class="row"><label>Sofa width (cm)<input data-k="sw" inputmode="numeric" value="${S.sw}"></label><label>Sofa depth (cm)<input data-k="sd" inputmode="numeric" value="${S.sd}"></label></div>`;
+if(r==='dining')h=`<h3>Table</h3><div class="chips"><button data-round="0" aria-pressed="${!S.round}">Rectangular</button><button data-round="1" aria-pressed="${S.round}">Round</button></div><div class="row" style="margin-top:10px"><label>${S.round?'Diameter':'Length'} (cm)<input data-k="tl" inputmode="numeric" value="${S.tl}"></label>${S.round?'':`<label>Width (cm)<input data-k="tw" inputmode="numeric" value="${S.tw}"></label>`}</div>`;
+if(r==='bed')h=`<h3>Bed</h3><div class="chips">${BEDS.map((b,i)=>`<button data-bed="${i}" aria-pressed="${S.bed===i}">${b[0]} <span class="mute" style="font-size:13px">${b[1]}×${b[2]}</span></button>`).join('')}</div>`;
+$('#furn').innerHTML=h}
+const num=(id,d)=>Math.max(50,parseFloat($('#'+id).value)||d);
+function need(){const r=S.room;
+if(r==='living')return{w:S.sw+30,l:0,round:false};
+if(r==='dining')return S.round?{w:S.tl+120,l:0,round:true}:{w:S.tl+120,l:S.tw+120,round:false};
+const b=BEDS[S.bed];return{w:b[1]+100,l:0,round:false}}
+function fit(z){const RW=num('rw',420),RL=num('rl',520),n=need(),round=!z[1];
+const long=Math.max(z[0],z[1]||z[0]),short=Math.min(z[0],z[1]||z[0]);
+if(long>Math.max(RW,RL)-60||short>Math.min(RW,RL)-60)return 'big';
+if(S.room==='dining'&&n.round!==round)return 'shape';
+if(S.room!=='dining'&&round)return 'shape';
+if(n.round)return z[0]>=n.w?'ok':'small';
+if(n.l)return long>=Math.max(n.w,n.l)&&short>=Math.min(n.w,n.l)?'ok':'small';
+return long>=n.w&&(S.room!=='living'||short>=160)?'ok':'small'}
+function draw(){
+$('#room').innerHTML=[['living','Living room'],['dining','Dining'],['bed','Bedroom']].map(([v,t])=>`<button data-room="${v}" aria-pressed="${S.room===v}">${t}</button>`).join('');
+const RW=num('rw',420),RL=num('rl',520);
+const st=SZ.map(z=>fit(z));
+let best=SZ.findIndex((z,i)=>st[i]==='ok');
+const idx=S.pick>=0&&st[S.pick]!=='shape'?S.pick:best;
+$('#sizes').innerHTML=SZ.map((z,i)=>st[i]==='shape'?'':`<button data-i="${i}" aria-pressed="${i===idx}"><i style="background:${st[i]==='ok'?'#417057':st[i]==='small'?'#e59122':'#090909'}"></i>${z[1]?z[0]+' × '+z[1]:'Round '+z[0]}</button>`).join('');
+// plan: room wide horizontally
+const P=30;let s=`<rect x="${P}" y="${P}" width="${RW}" height="${RL}" fill="#e6dfcd" stroke="#090909" stroke-width="4"/>`;
+const cx=P+RW/2;let rugCy,rotate=false;
+const z=idx>=0?SZ[idx]:null;
+let furnSvg='';
+if(S.room==='living'){const sy=P+RL*0.3;furnSvg=`<rect x="${cx-S.sw/2}" y="${sy-S.sd}" width="${S.sw}" height="${S.sd}" rx="14" fill="#417057"/><rect x="${cx-S.sw/2}" y="${sy-S.sd}" width="${S.sw}" height="${S.sd*.3}" rx="10" fill="#090909" opacity=".25"/><rect x="${cx-55}" y="${sy+50}" width="110" height="60" rx="8" fill="#294892"/>`;rugCy=sy-S.sd*.3+ (z?Math.min(z[0],z[1]||z[0])/2:0)}
+if(S.room==='dining'){const ty=P+RL/2;furnSvg=S.round?`<circle cx="${cx}" cy="${ty}" r="${S.tl/2}" fill="#294892"/>`:`<rect x="${cx-S.tl/2}" y="${ty-S.tw/2}" width="${S.tl}" height="${S.tw}" rx="6" fill="#294892"/>`;
+ const chairs=S.round?[0,60,120,180,240,300].map(a=>{const r=S.tl/2+28,x=cx+r*Math.cos(a*Math.PI/180),y=ty+r*Math.sin(a*Math.PI/180);return `<rect x="${x-20}" y="${y-20}" width="40" height="40" rx="8" fill="#417057"/>`}).join(''):[[-1,0],[1,0]].flatMap(([d])=>[-1,0,1].map(k=>`<rect x="${cx+k*S.tl/3.2-20}" y="${ty+d*(S.tw/2+30)-20}" width="40" height="40" rx="8" fill="#417057"/>`)).join('');
+ furnSvg+=chairs;rugCy=ty}
+if(S.room==='bed'){const b=BEDS[S.bed];furnSvg=`<rect x="${cx-b[1]/2}" y="${P+4}" width="${b[1]}" height="${b[2]}" rx="10" fill="#294892"/><rect x="${cx-b[1]/2+8}" y="${P+14}" width="${b[1]-16}" height="40" rx="10" fill="#ede7d8"/><rect x="${cx-b[1]/2-55}" y="${P+6}" width="45" height="45" rx="6" fill="#417057"/><rect x="${cx+b[1]/2+10}" y="${P+6}" width="45" height="45" rx="6" fill="#417057"/>`;rugCy=P+4+b[2]*0.62}
+let rug='';
+if(z){const round=!z[1];const long=Math.max(z[0],z[1]||z[0]),short=Math.min(z[0],z[1]||z[0]);
+ let w=long,h=short;if(S.room==='dining'&&!S.round&&S.tl<S.tw){w=short;h=long}
+ const col=st[idx]==='ok'?'#82002f':st[idx]==='small'?'#e59122':'#090909';
+ rug=round?`<circle cx="${cx}" cy="${rugCy}" r="${z[0]/2}" fill="${col}"/><circle cx="${cx}" cy="${rugCy}" r="${z[0]/2-14}" fill="none" stroke="#ede7d8" stroke-width="3" opacity=".6"/>`:`<rect x="${cx-w/2}" y="${rugCy-h/2}" width="${w}" height="${h}" fill="${col}"/><rect x="${cx-w/2+14}" y="${rugCy-h/2+14}" width="${w-28}" height="${h-28}" fill="none" stroke="#ede7d8" stroke-width="3" opacity=".6"/>`}
+$('#plan').setAttribute('viewBox',`0 0 ${RW+P*2} ${RL+P*2}`);$('#plan').innerHTML=s+rug+furnSvg;
+const n=need();
+const v=$('#verdict');
+if(best<0&&idx<0){v.innerHTML=`<small>Recommended</small><b>Made to measure</b><p>No standard size fits this room and furniture. A custom rug, or a smaller room layout, is the answer.</p>`;return}
+const z2=SZ[idx],lab=z2[1]?z2[0]+' × '+z2[1]+' cm':'Round, '+z2[0]+' cm';
+const why=st[idx]==='ok'?(idx===best?'The smallest standard size that does the job.':'This size works too.'):st[idx]==='small'?`Too small: you want at least ${n.l?n.w+' × '+n.l:n.w} cm here.`:'Too big for the room: leave at least 30 cm of floor around it.';
+v.style.background=st[idx]==='ok'?'#82002f':st[idx]==='small'?'#e59122':'#090909';v.style.color=st[idx]==='small'?'#090909':'#ede7d8';
+v.innerHTML=`<small>${idx===best?'Recommended':'You picked'}</small><b>${lab}</b><p>${why}</p>`;
+$('#rules').innerHTML=RULES[S.room].map(r=>`<div class="rule" style="background:${r[2]}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.room){S.room=d.room;S.pick=-1;furn()}else if(d.round!=null){S.round=d.round==='1';S.tl=S.round?120:200;S.pick=-1;furn()}else if(d.bed!=null){S.bed=+d.bed;S.pick=-1;furn()}else if(d.i!=null){S.pick=+d.i===S.pick?-1:+d.i}else return;draw()});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=parseFloat(e.target.value)||0;S.pick=-1}if(k||e.target.id==='rw'||e.target.id==='rl')draw()});
+furn();draw();
+
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
