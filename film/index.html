@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Film Companion · Beit Prod Guide</title>
+<meta name="claude:search" content="Film Companion, a free analogue photography tool in the Beit Prod Guide. It has a film stock library, push and pull calculator, reciprocity timer for long exposures, a sunny 16 exposure guide and a roll log. Dark interface with green accents, similar to film photography helper apps.">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Film">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#131110;--line:#2b2724;--ink:#ede7d8;--mute:#a39c90;--acc:#417057;--sun:#e59122;--burg:#82002f;--blue:#294892}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:24px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:#1d1a18;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
+input,select,textarea{background:#1d1a18;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+label{display:block;font-size:13px;color:var(--mute)}
+label>input,label>select{margin-top:4px}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--acc);padding:calc(18px + env(safe-area-inset-top)) 0 26px}
+.back{color:var(--ink);opacity:.8;font-size:13px;text-decoration:none}.back::before{content:"‹ "}
+.hero h1{font-size:clamp(38px,8vw,64px);margin-top:10px}
+.hero p{margin:10px 0 0;max-width:34em}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+.tabs a.on{color:var(--ink);background:var(--acc);border-color:var(--acc)}
+section{padding:26px 0;scroll-margin-top:70px}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="back" href="../">Beit Prod Guide</a>
+  <h1>Film Companion</h1>
+  <p>Everything for a day on film: what's loaded, how to rate it, how long to hold the shutter open, and a record of every frame.</p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#timer" class="on">Long exposure</a><a href="#push">Push and pull</a><a href="#sunny">Sunny 16</a><a href="#log">Roll log</a><a href="#stocks">Film stocks</a>
+</div></nav>
+
+<style>
+.timerGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+@media(max-width:760px){.timerGrid{grid-template-columns:minmax(0,1fr)}}
+.clock{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#tDisp{font-size:clamp(64px,16vw,120px);letter-spacing:-.02em}
+#tSub{color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:#26221f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.res div{background:#1b1816;border-radius:14px;padding:12px}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res b{font-family:"Clash Display",system-ui,sans-serif;font-size:28px;font-weight:600}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+</style>
+<section id="timer"><div class="wrap">
+  <h2>Long exposure</h2>
+  <div class="timerGrid">
+    <div class="card">
+      <div class="row">
+        <label>Film<select id="rStock"></select></label>
+        <label>Metered time<select id="rMeter"></select></label>
+      </div>
+      <div class="res">
+        <div><small>Expose for</small><b id="rOut">—</b></div>
+        <div><small>Extra light</small><b id="rStops">—</b></div>
+      </div>
+      <p class="src" id="rSrc"></p>
+    </div>
+    <div class="card clock">
+      <div id="tDisp" class="big">0:00</div>
+      <div class="bar"><i id="tBar"></i></div>
+      <div id="tSub">Set a time, then press Start as you open the shutter.</div>
+      <div class="btns"><button id="tStart" class="pri">Start</button><button id="tStop">Reset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.steps button{padding:8px 12px;min-height:40px}
+.steps button.on{background:var(--acc);border-color:var(--acc)}
+#ppOut{font-size:34px;margin-top:14px}
+</style>
+<section id="push"><div class="wrap">
+  <h2>Push and pull</h2>
+  <div class="pp">
+    <div class="card">
+      <label>Film<select id="pStock"></select></label>
+      <p class="mute" style="margin:14px 0 0">Rate it at</p>
+      <div class="steps" id="pSteps"></div>
+      <div id="ppOut" class="big"></div>
+      <p id="ppNote" class="mute"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:8px">When to push or pull</h3>
+      <p class="mute" style="margin:0">Push in low light when you need a faster shutter: contrast and grain rise, shadows thin out. Pull in harsh sun or with high-contrast scenes: softer contrast, finer grain. Rate the whole roll the same way and tell the lab on drop-off, because the change happens in development.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sunny{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sun{text-align:left;border-radius:16px;padding:14px;background:#1b1816;border:1px solid var(--line)}
+.sun.on{border-color:var(--sun);background:#221a10}
+.sun b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:20px;font-weight:600}
+.sun span{color:var(--mute);font-size:14px}
+.eq{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.eq span{background:#1b1816;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+</style>
+<section id="sunny"><div class="wrap">
+  <h2>Sunny 16</h2>
+  <div class="card">
+    <div class="row" style="margin-bottom:14px"><label>Film speed (ISO)<select id="sIso"></select></label></div>
+    <div class="sunny" id="sun"></div>
+    <p class="mute" style="margin:16px 0 0">Same exposure, your choice of depth and motion:</p>
+    <div class="eq" id="sEq"></div>
+  </div>
+</div></section>
+
+<style>
+.logHead{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.frames{list-style:none;padding:0;margin:14px 0 0}
+.frames li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.frames .n{font-family:"Clash Display",system-ui,sans-serif;font-size:22px;color:var(--acc)}
+.frames small{color:var(--mute);display:block}
+.frames button{padding:6px 10px;min-height:36px;font-size:13px}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+</style>
+<section id="log"><div class="wrap">
+  <h2>Roll log</h2>
+  <div class="card">
+    <div class="logHead">
+      <label>Camera<input id="lCam" placeholder="Hasselblad 500C/M"></label>
+      <label>Film<select id="lStock"></select></label>
+      <label>Rated at (ISO)<input id="lIso" inputmode="numeric"></label>
+    </div>
+    <div class="add">
+      <label>Aperture<input id="fA" placeholder="f/8"></label>
+      <label>Shutter<input id="fS" placeholder="1/125"></label>
+      <label style="grid-column:span 2">Note<input id="fN" placeholder="Showroom, window light"></label>
+    </div>
+    <div class="btns" style="justify-content:flex-start"><button id="fAdd" class="pri">Log frame</button><button id="lCopy">Copy roll</button><button id="lNew">New roll</button></div>
+    <p id="lMsg" class="mute" hidden></p>
+    <ol class="frames" id="frames"></ol>
+    <p class="src">The log is saved on this device only.</p>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{padding:8px 14px;min-height:40px}
+.filters button.on{background:var(--acc);border-color:var(--acc)}
+.stocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.stock{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:4px solid var(--c)}
+.stock h3{font-size:20px}
+.stock p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:8px 6px 0 0;color:var(--ink)}
+</style>
+<section id="stocks"><div class="wrap">
+  <h2>Film stocks</h2>
+  <div class="filters" id="fil"></div>
+  <div class="stocks" id="stockList"></div>
+</div></section>
+
+<style>
+footer{color:var(--mute);font-size:13px;padding:10px 16px calc(40px + env(safe-area-inset-bottom))}
+footer a{color:var(--ink)}
+</style>
+<footer class="wrap">Reciprocity figures follow the makers' published data where it exists; where a maker publishes none, the app gives a widely used starting point and says so. Long exposures vary with light and processing, so bracket important frames. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// r: reciprocity model. {p} Schwarzschild exponent Tc=Tm^p above 1s; {t:[[m,c],...]} maker table, log-log interpolated; {none:x} no correction up to x seconds then table/exponent; src text
+const STOCKS=[
+ {id:'portra160',n:'Kodak Portra 160',iso:160,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Soft, natural skin tones and gentle contrast. A portrait and wedding classic.',r:{none:1,p:1.33,src:'Kodak lists no correction up to 1 second; beyond that, Tc = Tm^1.33 is a common starting point.'}},
+ {id:'portra400',n:'Kodak Portra 400',iso:400,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Warm, forgiving and fine-grained for its speed. Holds up to overexposure beautifully.',r:{none:1,p:1.33,src:'Kodak lists no correction up to 1 second; beyond that, Tc = Tm^1.33 is a common starting point.'}},
+ {id:'portra800',n:'Kodak Portra 800',iso:800,t:'Colour negative',pr:'C-41',c:'#e59122',d:'The low-light Portra: saturated, warm and grainier.',r:{none:1,p:1.33,src:'Kodak lists no correction up to 1 second; beyond that, Tc = Tm^1.33 is a common starting point.'}},
+ {id:'ektar',n:'Kodak Ektar 100',iso:100,t:'Colour negative',pr:'C-41',c:'#82002f',d:'Vivid colour and very fine grain. Landscapes, products, saturated reds.',r:{none:1,p:1.33,src:'Kodak lists no correction up to 1 second; beyond that, Tc = Tm^1.33 is a common starting point.'}},
+ {id:'gold',n:'Kodak Gold 200',iso:200,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Golden, nostalgic consumer colour. Sunlight looks like summer.',r:{none:1,p:1.33,src:'No maker data beyond 1 second; Tc = Tm^1.33 is a common starting point.'}},
+ {id:'ultramax',n:'Kodak UltraMax 400',iso:400,t:'Colour negative',pr:'C-41',c:'#e59122',d:'Punchy everyday colour with visible grain.',r:{none:1,p:1.33,src:'No maker data beyond 1 second; Tc = Tm^1.33 is a common starting point.'}},
+ {id:'cinestill',n:'CineStill 800T',iso:800,t:'Colour negative',pr:'C-41',c:'#294892',d:'Tungsten-balanced cinema film. Cool night tones and red halos around lights.',r:{none:1,p:1.33,src:'Treat as a starting point: Tc = Tm^1.33 beyond 1 second, and bracket.'}},
+ {id:'trix',n:'Kodak Tri-X 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Gritty, contrasty and endlessly pushable. The reportage standard.',r:{t:[[1,2],[10,50],[100,1200]],src:'Kodak data: 1s → 2s, 10s → 50s, 100s → 20 min, with shorter development.'}},
+ {id:'tmax100',n:'Kodak T-Max 100',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Ultra-fine grain and crisp detail. Rewards careful exposure.',r:{t:[[1,1],[10,15],[100,200]],src:'Kodak data: 10s → 15s, 100s → 200s.'}},
+ {id:'tmax400',n:'Kodak T-Max 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Clean, sharp and fast, with better long-exposure behaviour than Tri-X.',r:{t:[[1,1.3],[10,15],[100,200]],src:'Kodak data: 1s → 1.3s, 10s → 15s, 100s → 200s.'}},
+ {id:'hp5',n:'Ilford HP5 Plus',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Classic, flexible and soft-grained. Pushes well to 1600 and beyond.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
+ {id:'fp4',n:'Ilford FP4 Plus',iso:125,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Medium speed with smooth tones. Lovely in medium format.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
+ {id:'panf',n:'Ilford Pan F Plus',iso:50,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Slow, almost grainless, high contrast. For bright light and big prints.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
+ {id:'d100',n:'Ilford Delta 100',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Modern tabular grain: sharp, smooth and fine.',r:{none:1,p:1.26,src:'Ilford data: Tc = Tm^1.26 beyond 1 second.'}},
+ {id:'d400',n:'Ilford Delta 400',iso:400,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Fast with finer grain than classic 400 films.',r:{none:1,p:1.41,src:'Ilford data: Tc = Tm^1.41 beyond 1 second.'}},
+ {id:'d3200',n:'Ilford Delta 3200',iso:3200,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'For the dark: nightlife, concerts, candlelight. Big, beautiful grain.',r:{none:1,p:1.33,src:'Ilford data: Tc = Tm^1.33 beyond 1 second.'}},
+ {id:'sfx',n:'Ilford SFX 200',iso:200,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Extended red sensitivity. With a deep red filter, skies go black and foliage glows.',r:{none:1,p:1.43,src:'Ilford data: Tc = Tm^1.43 beyond 1 second.'}},
+ {id:'xp2',n:'Ilford XP2 Super',iso:400,t:'Black and white',pr:'C-41',c:'#ede7d8',d:'Black and white developed in colour chemistry, so any lab can process it.',r:{none:1,p:1.31,src:'Ilford data: Tc = Tm^1.31 beyond 1 second.'}},
+ {id:'e100',n:'Kodak Ektachrome E100',iso:100,t:'Slide',pr:'E-6',c:'#294892',d:'Clean, neutral slide film with cool, true colour.',r:{none:10,p:1.33,src:'Kodak lists no correction up to 10 seconds; beyond that, bracket generously.'}},
+ {id:'velvia50',n:'Fujifilm Velvia 50',iso:50,t:'Slide',pr:'E-6',c:'#417057',d:'Intensely saturated landscape film. Exposure must be exact.',r:{t:[[1,1],[4,5],[8,11.3],[16,25.4],[32,64]],src:'Fujifilm data: +1/3 stop at 4s, +1/2 at 8s, +2/3 at 16s, +1 at 32s; longer is not recommended.'}},
+ {id:'velvia100',n:'Fujifilm Velvia 100',iso:100,t:'Slide',pr:'E-6',c:'#417057',d:'Velvia saturation with an extra stop of speed.',r:{none:60,t:[[60,60],[120,151]],src:'Fujifilm data: no correction up to 1 minute; about +1/3 stop from 2 minutes.'}},
+ {id:'provia',n:'Fujifilm Provia 100F',iso:100,t:'Slide',pr:'E-6',c:'#417057',d:'Balanced, faithful slide film with excellent long-exposure behaviour.',r:{none:128,t:[[128,128],[240,302]],src:'Fujifilm data: no correction up to 128 seconds; +1/3 stop at 4 minutes.'}},
+ {id:'acros',n:'Fujifilm Acros II',iso:100,t:'Black and white',pr:'B&W',c:'#ede7d8',d:'Very fine grain and famously little reciprocity failure. A night-photography favourite.',r:{none:120,t:[[120,120],[1000,1414]],src:'Fujifilm data: no correction up to 120 seconds; +1/2 stop from 120 to 1000 seconds.'}}
+];
+const byId=Object.fromEntries(STOCKS.map(s=>[s.id,s]));
+function correct(s,m){const r=s.r;if(m<=(r.none||0))return m;if(r.t){const t=r.t;if(m<t[0][0])return m;if(m===t[0][0])return t[0][1];for(let i=1;i<t.length;i++){const[a,A]=t[i-1],[b,B]=t[i];if(m<=b){const f=(Math.log(m)-Math.log(a))/(Math.log(b)-Math.log(a));return Math.exp(Math.log(A)+f*(Math.log(B)-Math.log(A)))}}const[a,A]=t[t.length-2],[b,B]=t[t.length-1];const k=(Math.log(B)-Math.log(A))/(Math.log(b)-Math.log(a));return B*Math.pow(m/b,k)}const base=r.none||1;return m<=1?m:Math.pow(m,r.p)*(base>1?Math.pow(base,1-r.p):1)}
+const fmtT=s=>{s=Math.round(s);if(s<60)return s+'s';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return((h?h+'h ':'')+(m||h?m+'m ':'')+(x?x+'s':'')).trim()};
+const clockT=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const METER=[1,2,4,8,15,30,60,90,120,180,240,300,480,600,900,1200,1800];
+const opt=(arr,f,sel)=>arr.map(x=>`<option value="${f(x)[0]}"${f(x)[0]==sel?' selected':''}>${f(x)[1]}</option>`).join('');
+let saved={};try{saved=JSON.parse(localStorage.getItem('bp-film')||'{}')}catch(_){}
+const persist=()=>{try{localStorage.setItem('bp-film',JSON.stringify(saved))}catch(_){}};
+const stockOpts=sel=>opt(STOCKS,s=>[s.id,s.n],sel);
+$('#rStock').innerHTML=stockOpts(saved.rStock||'hp5');$('#rMeter').innerHTML=opt(METER,m=>[m,fmtT(m)],saved.rMeter||30);
+let target=0;
+function recip(){const s=byId[$('#rStock').value],m=+$('#rMeter').value,c=Math.round(correct(s,m));target=c;$('#rOut').textContent=fmtT(c);const st=Math.log2(c/m);$('#rStops').textContent=st<0.05?'None':'+'+(Math.round(st*3)/3).toFixed(1).replace('.0','')+' stop'+(st>1.05?'s':'');$('#rSrc').textContent=s.r.src;saved.rStock=s.id;saved.rMeter=m;persist();if(!run)paint(c,c)}
+$('#rStock').addEventListener('change',recip);$('#rMeter').addEventListener('change',recip);
+
+let run=null,end=0,ctx=null,lock=null;
+function paint(left,total){$('#tDisp').textContent=clockT(left);$('#tBar').style.width=(total?100*(1-left/total):0)+'%'}
+function beep(n){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);const t=ctx.currentTime+i*0.35;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);o.start(t);o.stop(t+0.3)}}catch(_){}try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(_){}}
+$('#tStart').addEventListener('click',async()=>{if(run)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(_){}try{lock=await navigator.wakeLock.request('screen')}catch(_){}const total=target;end=Date.now()+total*1000;$('#tSub').textContent='Shutter open. Close it at zero.';let warned=false;run=setInterval(()=>{const left=(end-Date.now())/1000;paint(left,total);if(!warned&&total>15&&left<=10){warned=true;beep(1)}if(left<=0){clearInterval(run);run=null;beep(3);$('#tSub').textContent='Close the shutter now.';try{lock&&lock.release()}catch(_){}}},200)});
+$('#tStop').addEventListener('click',()=>{clearInterval(run);run=null;try{lock&&lock.release()}catch(_){}$('#tSub').textContent='Set a time, then press Start as you open the shutter.';paint(target,target)});
+recip();
+
+// push pull
+$('#pStock').innerHTML=stockOpts(saved.pStock||'trix');
+function pp(sel){const s=byId[$('#pStock').value];const ei=[-2,-1,0,1,2,3].map(k=>({k,ei:Math.round(s.iso*2**k)}));const cur=sel??(saved.pStop??0);$('#pSteps').innerHTML=ei.map(e=>`<button data-k="${e.k}" class="${e.k===cur?'on':''}">${e.ei}${e.k===0?' box':''}</button>`).join('');const k=cur,e=Math.round(s.iso*2**k);$('#ppOut').textContent=k===0?'Box speed':(k>0?'Push +'+k:'Pull '+k);
+const slide=s.pr==='E-6';$('#ppNote').textContent=k===0?`Shoot at ISO ${s.iso} and develop normally.`:`Set your meter to ISO ${e} for the whole roll and ask the lab to ${k>0?'push':'pull'} ${Math.abs(k)} stop${Math.abs(k)>1?'s':''}.`+(slide&&Math.abs(k)>1?' Slide film has little latitude; one stop is the usual limit.':'')+(s.pr==='C-41'&&k<0?' Colour negative is usually overexposed instead of pulled: rate it lower and develop normally.':'');saved.pStock=s.id;saved.pStop=k;persist()}
+$('#pStock').addEventListener('change',()=>pp(0));$('#pSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pp(+b.dataset.k)});pp();
+
+// sunny 16
+const ISOS=[25,50,64,100,125,160,200,400,800,1600,3200];
+$('#sIso').innerHTML=opt(ISOS,i=>[i,'ISO '+i],saved.sIso||400);
+const COND=[['Snow or sand','Bright sun, hard shadows',22],['Sunny','Distinct shadows',16],['Light cloud','Soft-edged shadows',11],['Overcast','Barely visible shadows',8],['Heavy overcast','No shadows',5.6],['Open shade or sunset','Low light',4]];
+let cond=saved.cond??1;
+const SH=[1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1];
+const shName=t=>t>=1?t+'s':'1/'+Math.round(1/t);
+const FS=[1.4,2,2.8,4,5.6,8,11,16,22];
+function sunny(){const iso=+$('#sIso').value;$('#sun').innerHTML=COND.map((c,i)=>`<button class="sun${i===cond?' on':''}" data-i="${i}"><b>f/${c[2]}</b>${c[0]}<br><span>${c[1]}</span></button>`).join('');
+const f0=COND[cond][2],t0=1/iso;const ev=Math.log2(f0*f0/t0);
+const pairs=FS.map(f=>{const t=f*f/2**ev;let best=SH[0];for(const s of SH)if(Math.abs(Math.log2(s/t))<Math.abs(Math.log2(best/t)))best=s;return Math.abs(Math.log2(best/t))<0.5?`f/${f} at ${shName(best)}`:null}).filter(Boolean);
+$('#sEq').innerHTML=pairs.map(p=>`<span>${p}</span>`).join('');saved.sIso=iso;saved.cond=cond;persist()}
+$('#sIso').addEventListener('change',sunny);$('#sun').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cond=+b.dataset.i;sunny()}});sunny();
+
+// roll log
+const roll=saved.roll||{cam:'',stock:'portra400',iso:'',frames:[]};
+$('#lStock').innerHTML=stockOpts(roll.stock);$('#lCam').value=roll.cam;$('#lIso').value=roll.iso||byId[roll.stock].iso;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawLog(){$('#frames').innerHTML=roll.frames.map((f,i)=>`<li><span class="n">${i+1}</span><div>${esc([f.a,f.s].filter(Boolean).join(' · ')||'—')}<small>${esc(f.note||'')}${f.note?' · ':''}${esc(f.time)}</small></div><button data-i="${i}" aria-label="Remove frame ${i+1}">Remove</button></li>`).join('');saved.roll=roll;persist()}
+['lCam','lIso'].forEach(id=>$('#'+id).addEventListener('input',()=>{roll.cam=$('#lCam').value;roll.iso=$('#lIso').value;drawLog()}));
+$('#lStock').addEventListener('change',()=>{roll.stock=$('#lStock').value;$('#lIso').value=roll.iso=byId[roll.stock].iso;drawLog()});
+$('#fAdd').addEventListener('click',()=>{roll.frames.push({a:$('#fA').value.trim(),s:$('#fS').value.trim(),note:$('#fN').value.trim(),time:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})});$('#fN').value='';drawLog()});
+$('#frames').addEventListener('click',e=>{const b=e.target.closest('button');if(b){roll.frames.splice(+b.dataset.i,1);drawLog()}});
+const msg=t=>{const m=$('#lMsg');m.textContent=t;m.hidden=false;setTimeout(()=>m.hidden=true,3000)};
+$('#lCopy').addEventListener('click',()=>{const t=`${roll.cam||'Camera'} · ${byId[roll.stock].n} @ ISO ${roll.iso}\n`+roll.frames.map((f,i)=>`${i+1}. ${[f.a,f.s].filter(Boolean).join(' ')}${f.note?' — '+f.note:''} (${f.time})`).join('\n');navigator.clipboard.writeText(t).then(()=>msg('Roll copied.'),()=>msg('Copy was blocked by the browser.'))});
+let armed=false;$('#lNew').addEventListener('click',()=>{if(!armed&&roll.frames.length){armed=true;$('#lNew').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#lNew').textContent='New roll'},3000);return}armed=false;$('#lNew').textContent='New roll';roll.frames=[];drawLog()});
+drawLog();
+
+// stocks
+const TYPES=['All','Colour negative','Black and white','Slide'];let ty='All';
+function stocks(){$('#fil').innerHTML=TYPES.map(t=>`<button class="${t===ty?'on':''}">${t}</button>`).join('');$('#stockList').innerHTML=STOCKS.filter(s=>ty==='All'||s.t===ty).map(s=>`<article class="stock" style="--c:${s.c}"><h3>${s.n}</h3><p>${s.d}</p><span class="tag">ISO ${s.iso}</span><span class="tag">${s.pr}</span><span class="tag">${s.t}</span></article>`).join('')}
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ty=b.textContent;stocks()}});stocks();
+
+// tabs highlight
+const links=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
