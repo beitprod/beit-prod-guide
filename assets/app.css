@@ -33,3 +33,14 @@ footer{color:var(--mute);font-size:13px;padding:10px 16px calc(40px + env(safe-a
 footer a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+
+/* checkboxes and switches, consistent everywhere */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;min-height:0;padding:0;margin:0;flex:none;border-radius:50%;border:1.5px solid rgba(9,9,9,.35);background:transparent;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;transition:background .15s,border-color .15s}
+input[type=checkbox]::after{content:"";width:10px;height:6px;border:2.5px solid transparent;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+input[type=checkbox]:checked{background:#e59122;border-color:#e59122}
+input[type=checkbox]:checked::after{border-color:#090909}
+input[type=checkbox]:focus-visible{outline:2px solid #294892;outline-offset:2px}
+input[type=checkbox][role=switch]{width:46px;height:28px;border-radius:14px;border:0;background:rgba(9,9,9,.18);position:relative;display:inline-block}
+input[type=checkbox][role=switch]::after{position:absolute;left:3px;top:3px;width:22px;height:22px;border:0;border-radius:50%;background:#ede7d8;transform:none;box-shadow:0 1px 3px rgba(9,9,9,.3);transition:left .2s}
+input[type=checkbox][role=switch]:checked{background:#e59122}
+input[type=checkbox][role=switch]:checked::after{left:21px;border:0;background:#ede7d8}

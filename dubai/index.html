@@ -16,14 +16,14 @@
 <meta property="og:image:alt" content="Dubai, by Beit Prod">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Galleries, old quarters, finds and golden-hour spots, chosen by Beit Prod.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
 <!-- /share -->
 <meta name="claude:search" content="Dubai by Beit Prod, a free city guide in the Beit Prod Guide: design, art, old Dubai, finds and golden-hour spots chosen by a vintage design studio in Al Quoz. Filter by category, open each place in maps, and plan the light with Heliotrope. Dark interface with burgundy accents.">
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/app.css">
 <style>:root{--acc:#82002f}</style>
@@ -42,8 +42,8 @@
   <h1>Dubai, by Beit Prod</h1>
   <p>Our city, seen from a warehouse in Al Quoz: the galleries, the old quarters, the finds and the places where the light is worth waiting for.</p>
   <div class="hq">
-    <div><h2>Begin at Beit Prod HQ</h2><p>A speakeasy showroom of space-age and mid-century design behind a jewellery shop, by appointment only.</p><p class="note" style="color:#ede7d8;opacity:.85;margin-top:6px">Alia Bin Omair, Warehouse 10, 4A Street, Al Quoz 1, Dubai</p></div>
-    <div><a href="https://beitprod.com">Book a visit</a><a href="https://www.google.com/maps/search/?api=1&query=Al+Quoz+1+Dubai">Map</a></div>
+    <div><h2>Begin at Beit Prod HQ</h2><p>A speakeasy showroom of space-age and mid-century design behind a jewellery shop, by appointment only.</p></div>
+    <div><a href="https://beitprod.com/pages/book-a-visit">Book a visit</a></div>
   </div>
 </div></header>
 
@@ -52,16 +52,20 @@
 .bar .chips{flex-wrap:nowrap;overflow-x:auto}
 .bar .chips button{flex:none}
 .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.pl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--c)}
-.pl .cat{font-size:13px;color:var(--mute)}
-.pl{position:relative}
-.pl.pick{background:rgba(229,145,34,.1);border-color:rgba(229,145,34,.5)}
+.pl{position:relative;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) 9%,#ede7d8);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.pl .top{background:var(--c);color:var(--t);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.pl .top span:last-child{font-weight:400;opacity:.85;text-align:right}
+.pl .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .badge{align-self:flex-start;background:#e59122;color:#090909;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px}
 .pl h3{font-size:22px}
 .pl p{margin:0;color:var(--mute)}
 .pl .when{color:var(--ink);font-size:15px}
 .pl .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.pl .links a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+.pl .links a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;background:rgba(237,231,216,.6)}
+.bar .chips button{display:inline-flex;align-items:center;gap:7px}
+.bar .chips i{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(9,9,9,.2)}
+.bar .chips button[aria-pressed=true]{background:var(--c,#090909);border-color:var(--c,#090909);color:var(--t,#ede7d8)}
+.bar .chips button[aria-pressed=true] i{border-color:currentColor}
 </style>
 <nav class="bar"><div class="wrap chips" id="cats"></div></nav>
 <section><div class="wrap places" id="places"></div></section>
@@ -70,35 +74,52 @@
 <script>
 {
 const $=s=>document.querySelector(s);
-const C={"Prod's picks":'#e59122','Art and design':'#294892','Old Dubai':'#e59122','Eat and drink':'#417057','Golden hour':'#82002f','Finds':'#417057','Architecture':'#ede7d8','Day trip':'#294892'};
+const C={'Art and design':['#294892','#ede7d8'],'Museums and landmarks':['#090909','#ede7d8'],'Eat and drink':['#417057','#ede7d8'],'Old Dubai':['#e59122','#090909'],'Golden hour':['#82002f','#ede7d8']};
 const P=[
 ['Alserkal Avenue','Art and design','Al Quoz 1','Warehouses turned galleries, studios and concept spaces, a few minutes from our door. The heart of the city’s art scene.','Late afternoon, then stay for an opening','Alserkal Avenue Dubai'],
+['The Third Line','Art and design','Alserkal Avenue','One of the city’s first contemporary galleries, showing artists from the Middle East and its diaspora since 2005.','Opening nights','The Third Line Gallery Dubai'],
+['Green Art Gallery','Art and design','Alserkal Avenue','A cosmopolitan programme of artists from the region and beyond, in a generous warehouse space.','Weekday afternoons','Green Art Gallery Dubai'],
+['Lawrie Shabibi','Art and design','Alserkal Avenue','Contemporary art from the Middle East, North Africa and South Asia, with talks and screenings alongside.','Late afternoon','Lawrie Shabibi Dubai'],
+['Gallery Isabelle van den Eynde','Art and design','Alserkal Avenue','Long devoted to Emirati and regional artists, including the late Hassan Sharif.','Weekday afternoons','Gallery Isabelle van den Eynde Dubai'],
+['Custot Gallery','Art and design','Alserkal Avenue','Modern and contemporary masters, from Dubuffet to Bernar Venet, in a bright double-height space.','Any afternoon','Custot Gallery Dubai'],
+['Ishara Art Foundation','Art and design','Alserkal Avenue','A non-profit foundation with thoughtful, research-led exhibitions.','Weekday mornings','Ishara Art Foundation Dubai'],
 ['Dubai Design District','Art and design','d3, Business Bay side','Showrooms, studios and the design community in one place; the base for Dubai Design Week.','Design Week in November','Dubai Design District d3'],
+['Louvre Abu Dhabi','Museums and landmarks','Saadiyat Island, Abu Dhabi · day trip','Jean Nouvel’s floating dome over a museum of world art, with light falling through it like rain.','Midday, for the rain of light under the dome','Louvre Abu Dhabi'],
+['Guggenheim Abu Dhabi','Museums and landmarks','Saadiyat Cultural District, Abu Dhabi · day trip','Frank Gehry’s museum of modern and contemporary art, the largest Guggenheim yet. Open since December 2026.','A weekday, booked ahead','Guggenheim Abu Dhabi'],
+['Sharjah Art Foundation','Museums and landmarks','Sharjah Arts Area · day trip','One of the region’s most important art institutions, spread through Sharjah’s historic quarter.','A day trip, ideally during the Sharjah Biennial','Sharjah Art Foundation'],
+['Museum of the Future','Museums and landmarks','Sheikh Zayed Road','A torus of steel and Arabic calligraphy. Space-age, done in the present tense.','Night, when the script is lit','Museum of the Future Dubai'],
+['Etihad Museum','Museums and landmarks','Jumeirah','Its roof is shaped like the pages of a manuscript; inside, the story of 1971.','Late morning','Etihad Museum Dubai'],
+['Jumeirah Mosque','Museums and landmarks','Jumeirah','Fatimid-style stone and one of the few mosques in the city that welcomes visitors on guided tours.','Morning tour','Jumeirah Mosque'],
 ['Al Fahidi Historical Neighbourhood','Old Dubai','Bur Dubai','Wind towers, coral-stone walls and shaded lanes. The city before the skyline.','Early morning for soft light and quiet lanes','Al Fahidi Historical Neighbourhood'],
 ['Abra across the Creek','Old Dubai','Bur Dubai to Deira','The wooden water taxis that have crossed the Creek for generations. A one-dirham crossing.','Golden hour, facing west','Bur Dubai Abra Station'],
 ['Gold and Spice Souks','Old Dubai','Deira','Saffron, frankincense, filigree and the art of haggling.','Evening, when the souks come alive','Deira Spice Souk'],
+['Weekend flea markets','Old Dubai','Across the city','Where vintage lamps, records and the odd Brionvega still surface. Arrive early.','Cooler months, first thing','Dubai flea market'],
+['Satwa','Old Dubai','Al Satwa','Tailors, fabric shops and old-school neighbourhood life, ideal for upholstery cloth and trims.','Late afternoon','Al Satwa Dubai'],
 ['Kite Beach','Golden hour','Umm Suqeim','Long sand, the Burj Al Arab on the horizon and a sunset worth planning around.','Sunset; check Heliotrope for the exact time','Kite Beach Dubai'],
+['Sunset Beach','Golden hour','Umm Suqeim','A small public beach right beside the Burj Al Arab, made for the last light of the day.','The half hour before sunset','Sunset Beach Umm Suqeim Dubai'],
+['Secret Beach','Golden hour','Al Sufouh','A quiet stretch of sand away from the crowds, with the sun setting straight over the water.','Sunset on a weekday','Secret Beach Al Sufouh Dubai'],
 ['Al Qudra Lakes','Golden hour','Desert, south of the city','Lakes in the dunes, birdlife and a sky without towers.','Sunrise, and stay for the blue hour after dark','Al Qudra Lakes'],
-['Al Seef','Golden hour','Dubai Creek','A rebuilt creekside quarter that glows when the lights come on.','Blue hour, just after sunset','Al Seef Dubai'],
-['Museum of the Future','Architecture','Sheikh Zayed Road','A torus of steel and Arabic calligraphy. Space-age, done in the present tense.','Night, when the script is lit','Museum of the Future Dubai'],
-['Etihad Museum','Architecture','Jumeirah','Its roof is shaped like the pages of a manuscript; inside, the story of 1971.','Late morning','Etihad Museum Dubai'],
-['Jumeirah Mosque','Architecture','Jumeirah','Fatimid-style stone and one of the few mosques in the city that welcomes visitors on guided tours.','Morning tour','Jumeirah Mosque'],
-['Weekend flea markets','Finds','Across the city','Where vintage lamps, records and the odd Brionvega still surface. Arrive early.','Cooler months, first thing','Dubai flea market'],
-['Satwa','Finds','Al Satwa','Tailors, fabric shops and old-school neighbourhood life, ideal for upholstery cloth and trims.','Late afternoon','Al Satwa Dubai']];
+['Al Seef','Golden hour','Dubai Creek','A rebuilt creekside quarter that glows when the lights come on.','Blue hour, just after sunset','Al Seef Dubai']];
 const PICKS=[
+['Middle Child','Eat and drink','Alserkal Avenue','Chef Lynn Hazim’s comfort-food restaurant, with a communal table, a cookbook shop and a small grocer. Walk-ins only.','Lunch between gallery visits','Middle Child Alserkal Avenue Dubai'],
+['Window','Eat and drink','Alserkal Avenue','A 32-seat counter around an open fire, from the team behind Kokoro. Walk-ins only.','Off-peak, so you get a seat at the counter','Window Alserkal Avenue Dubai'],
+['Itadaku','Eat and drink','Wasl Vita Mall, Jumeirah 1','A family-run Japanese restaurant with a Japanese team, seasonal dishes and omakase.','A seasonal omakase dinner','Itadaku Wasl Vita Mall Dubai'],
+['Firuzeh','Eat and drink','Dubai Marina','Modern Persian cooking: saffron rice, slow stews and kebabs, with the marina outside.','Dinner, when the marina lights up','Firuzeh Dubai Marina'],
+['Tashas Jumeirah','Eat and drink','The Galleria, Al Wasl','The first tashas in the UAE, recently restored with garden-inspired interiors.','A late breakfast','tashas Jumeirah Galleria Al Wasl Dubai'],
+['The Lazy Guy','Eat and drink','Al Satwa','A laid-back café for good coffee, sandwiches and long, slow afternoons.','An unhurried afternoon coffee','The Lazy Guy cafe Dubai'],
 ['HAPI','Eat and drink','Al Khazzan Park, opposite City Walk','An ice cream shop and all-day diner tucked into a neighbourhood park. Easy, sunny and good at any hour.','A slow weekend breakfast, then ice cream in the park','HAPI Al Khazzan Park Dubai'],
-['amongst few','Eat and drink','Jumeirah 1','A café beside the amongst few store, for a quiet coffee among considered clothes and objects.','Mid-morning, before the day gets busy','amongst few cafe Jumeirah Dubai'],
+['Amongst Few','Eat and drink','Jumeirah 1','A café beside the Amongst Few store, for a quiet coffee among considered clothes and objects.','Mid-morning, before the day gets busy','amongst few cafe Jumeirah Dubai'],
 ['Jameel Arts Centre','Art and design','Jaddaf Waterfront','Changing exhibitions of emerging and established artists, talks, and a landscaped garden on the creek.','Weekday mornings, when the galleries are quiet','Jameel Arts Centre Dubai'],
-['XVA Art Hotel','Old Dubai','Al Fahidi Historical Neighbourhood','A small art hotel inside a traditional wind-tower house, with a gallery and a shaded courtyard café.','Late afternoon, then wander the lanes at golden hour','XVA Art Hotel Dubai'],
-['Sharjah Art Foundation','Day trip','Sharjah Art and Heritage Areas','One of the region\'s most important art institutions, spread through Sharjah\'s historic quarter.','A day trip, ideally during the Sharjah Biennial','Sharjah Art Foundation']];
+['XVA Art Hotel','Old Dubai','Al Fahidi Historical Neighbourhood','A small art hotel inside a traditional wind-tower house, with a gallery and a shaded courtyard café.','Late afternoon, then wander the lanes at golden hour','XVA Art Hotel Dubai']];
 let cat='All';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function card([n,c,a,d,w,q],pick){return `<article class="pl${pick?' pick':''}" style="--c:${pick?'#e59122':C[c]}">${pick?'<span class="badge">Prod\'s pick</span>':''}<span class="cat">${c} · ${a}</span><h3>${n}</h3><p>${d}</p><p class="when">Best: ${w}</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Open in maps</a>${c==='Golden hour'?'<a href="../heliotrope/">Plan the light</a>':''}</div></article>`}
-function draw(){const cats=["All","Prod's picks",...Object.keys(C).filter(k=>k!=="Prod's picks"&&[...P,...PICKS].some(p=>p[1]===k))];$('#cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+function card([n,c,a,d,w,q],pick){const[bg,fg]=C[c];return `<article class="pl" style="--c:${bg};--t:${fg}"><div class="top"><span>${c}</span><span>${a}</span></div><div class="body">${pick?'<span class="badge">Prod\'s pick</span>':''}<h3>${n}</h3><p>${d}</p><p class="when">Best: ${w}</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">Open in maps</a>${c==='Golden hour'?'<a href="../heliotrope/">Golden hour times</a>':''}</div></div></article>`}
+function draw(){const cats=["All","Prod's picks",...Object.keys(C)];
+$('#cats').innerHTML=cats.map(c=>{const col=C[c];return `<button data-c="${c}" aria-pressed="${c===cat}" style="${col?`--c:${col[0]};--t:${col[1]}`:c==="Prod's picks"?'--c:#e59122;--t:#090909':''}">${col?`<i style="background:${col[0]}"></i>`:''}${c}</button>`}).join('');
 const pk=PICKS.filter(p=>cat==='All'||cat==="Prod's picks"||p[1]===cat).map(p=>card(p,true));
 const rest=cat==="Prod's picks"?[]:P.filter(p=>cat==='All'||p[1]===cat).map(p=>card(p,false));
 $('#places').innerHTML=pk.join('')+rest.join('')}
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.textContent;draw()}});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}});
 draw();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 }

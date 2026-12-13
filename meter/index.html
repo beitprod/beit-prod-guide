@@ -16,14 +16,14 @@
 <meta property="og:image:alt" content="Light Meter · Beit Prod Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Meter a scene with your phone and get aperture and shutter settings for your film.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
 <!-- /share -->
 <meta name="claude:search" content="Light Meter, a free photography tool in the Beit Prod Guide. It meters a scene through the phone camera where the browser allows, or from a scene guide, and shows matching aperture and shutter speed pairs for the chosen film speed, with ND filter and exposure compensation, hold, and calibration.">
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/app.css">
 <style>:root{--acc:#e59122}.hero{background:#090909;border-bottom:1px solid var(--line)}.hero h1 span{color:var(--sun)}.pri{color:#090909}</style>
@@ -67,7 +67,7 @@
 .read .set em{font-style:normal;color:#e59122}
 .read .evs{font-size:12px;color:rgba(237,231,216,.6);margin-top:4px}
 .read .tag{display:inline-block;background:#e59122;color:#090909;border-radius:999px;padding:1px 8px;font:600 11px Area,system-ui,sans-serif;margin-left:6px;vertical-align:middle}
-.read .hold{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;background:#ede7d8;color:#090909;display:grid;place-items:center;font:600 12px Area,system-ui,sans-serif;box-shadow:inset 0 0 0 4px #090909,0 0 0 2px #ede7d8}
+.read .hold{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:#ede7d8;color:#090909;display:grid;place-items:center;font:600 13px Area,system-ui,sans-serif;box-shadow:inset 0 0 0 4px #090909,0 0 0 2px #ede7d8}
 .read .hold[aria-pressed=true]{background:#e59122}
 .hist{grid-column:1/-1;display:flex;gap:2px;height:30px;align-items:flex-end}
 .hist i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
@@ -92,7 +92,7 @@
 .setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .setup label{min-width:0}.setup select{width:100%}
 .tog{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:12px;cursor:pointer}
-.tog input{width:20px;height:20px;accent-color:#e59122;min-height:0}
+
 .advice{margin-top:12px;border-radius:14px;padding:12px 14px;background:#e59122;color:#090909;font-size:15px}
 .advice b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600}
 .advice.calm{background:rgba(9,9,9,.06);color:var(--ink)}
@@ -124,7 +124,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600
       </div>
       <div class="read" id="read" hidden>
         <div style="min-width:0"><small id="setLab">Your setup</small><div class="set" id="setOut">–</div><div class="evs" id="evOut">EV –</div></div>
-        <button class="hold" id="hold" aria-pressed="false">HOLD</button>
+        <button class="hold" id="hold" aria-pressed="false">Hold</button>
         <div class="hist" id="hist" aria-hidden="true"></div>
         <div class="zkey"><span>Shadows</span><span>Mid-tone</span><span>Highlights</span></div>
       </div>
@@ -146,7 +146,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600
         <label id="isoL" hidden>ISO<select id="iso"></select></label>
         <label id="distL">Focus distance<select id="dist"></select></label>
       </div>
-      <label class="tog"><input type="checkbox" id="tripod"> On a tripod</label>
+      <label class="tog"><input type="checkbox" id="tripod" role="switch"> On a tripod</label>
       <details class="more"><summary>Filters and compensation</summary>
         <div class="setup" style="margin-top:10px"><label>ND filter<select id="nd"></select></label><label>Compensation<select id="comp"></select></label></div>
       </details>
@@ -234,7 +234,7 @@ function solve(){if(ev==null)return null;const dig=S.mode==='digital';const C=CA
  const mk=iso=>{const e=base+Math.log2(iso/100);return stops.map(N=>{const t=N*N/2**e;if(t<fast/1.5)return null;let shown=t>slow*1.5?Math.round(t*10)/10:nearest(C.sh,t);if(t<=slow*1.5&&Math.abs(Math.log2(shown/t))>0.6)return null;return{N,t:shown,bulb:t>slow*1.5}}).filter(Boolean)};
  const pick=ps=>{const ok=ps.filter(p=>p.t<=hand*1.01&&!p.bulb);if(!ok.length)return null;let b=null,d=1e9;for(const p of ok){const k=S.tripod?Math.abs(Math.log2(p.N/11)):Math.abs(Math.log2(p.N/8))*0.8+Math.abs(Math.log2(p.t*250))*0.5;if(k<d){d=k;b=p}}return b};
  let iso,advice='',push=0,tag='';
- if(dig){const R=C.isoR;if(S.iso==='auto'){const want=Math.log2(64*250)-base;let i=100*2**want;i=Math.min(R[1],Math.max(R[0],i));iso=Math.round(100*2**(Math.round(Math.log2(i/100)*3)/3));if(iso>R[1])iso=R[1]}else iso=+S.iso;
+ if(dig){const R=C.isoR;if(S.iso==='auto'){const want=Math.log2(64*250)-base;let i=100*2**want;i=Math.min(R[1],Math.max(R[0],i));const STD=[100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600,32000,40000,51200].filter(v=>v>=R[0]&&v<=R[1]);iso=STD.reduce((b,v)=>Math.abs(Math.log2(v/i))<Math.abs(Math.log2(b/i))?v:b,STD[0])}else iso=+S.iso;
   const ps=mk(iso),b=pick(ps);if(!b&&!S.tripod)advice=`<b>Too dark to hand-hold at ISO ${iso}.</b> Raise the ISO or use a tripod.`;else advice=S.iso==='auto'?`Auto ISO picked ISO ${iso} for about f/8 at 1/250.`:'';return{iso,ps,b,advice,tag:'',bel:0}}
  const F=FILMS[S.film];iso=Math.round(F[1]/2**S.rate);let ps=mk(iso),b=pick(ps);
  if(!b&&!S.tripod){// too dark or too bright?
@@ -265,7 +265,7 @@ bind('film',v=>{S.film=+v;S.rate=0});bind('rate',v=>S.rate=+v);bind('iso',v=>S.i
 bind('tripod',(v,el)=>S.tripod=el.checked);bind('nd',v=>S.nd=+v);bind('comp',v=>S.comp=+v);bind('cal',v=>S.cal=+v);
 bind('xiso',v=>S.xiso=+v);bind('xap',v=>S.xap=+v);bind('xsh',v=>S.xsh=+v);bind('xoff',v=>S.xoff=+v);
 let src='';
-$('#xuse').addEventListener('click',()=>{ev=Math.log2(S.xap*S.xap/S.xsh)-Math.log2(S.xiso/100)+S.xoff;src=`from digital: f/${S.xap} · ${sn(S.xsh)} · ISO ${S.xiso}`;held=true;if(typeof cam!=='undefined'&&cam.srcObject)cam.pause();const h=$('#hold');if(h){h.setAttribute('aria-pressed',true);h.textContent='HELD'}$('#xmsg').textContent='Using your digital reading. Tap HOLD on the meter, or pick a light, to go back to live.';pairs();$('#main3').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#xuse').addEventListener('click',()=>{ev=Math.log2(S.xap*S.xap/S.xsh)-Math.log2(S.xiso/100)+S.xoff;src=`from digital: f/${S.xap} · ${sn(S.xsh)} · ISO ${S.xiso}`;held=true;if(typeof cam!=='undefined'&&cam.srcObject)cam.pause();const h=$('#hold');if(h){h.setAttribute('aria-pressed',true);h.textContent='Held'}$('#xmsg').textContent='Using your digital reading. Tap HOLD on the meter, or pick a light, to go back to live.';pairs();$('#main3').scrollIntoView({behavior:'smooth',block:'center'})});
 let ev=null,held=false,running=false,absolute=false;
 const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const ZC=[[9,9,9],[20,32,74],[41,72,146],[47,94,87],[65,112,87],[237,231,216],[240,190,110],[229,145,34],[175,60,40],[130,0,47],[130,0,47]];
@@ -274,7 +274,7 @@ setupUI();
 const fmtEV=v=>{const r=Math.round(v*3)/3,w=Math.trunc(r),f=Math.round(Math.abs(r-w)*3);return 'EV '+(r<0&&w===0?'-':'')+w+(f===1?'⅓':f===2?'⅔':'')};
 function scenes(){const h=SCENES.map(([v,a,b],i)=>`<button data-i="${i}" aria-pressed="${S.scene===i}">${a}<small>${b} · EV ${v}</small></button>`).join('');$('#scenes').innerHTML=h;
  $('#lights').innerHTML=`<b>Light</b>`+SCENES.map(([v,a],i)=>`<button class="pill" data-i="${i}" aria-pressed="${S.scene===i}">${a}</button>`).join('')}
-function pickScene(i){S.scene=i;scenes();src='';if(held&&running){held=false;cam.play();$('#hold').setAttribute('aria-pressed',false);$('#hold').textContent='HOLD'}smooth=null;if(!running){ev=SCENES[i][0];src='scene: '+SCENES[i][1].toLowerCase()}pairs()}
+function pickScene(i){S.scene=i;scenes();src='';if(held&&running){held=false;cam.play();$('#hold').setAttribute('aria-pressed',false);$('#hold').textContent='Hold'}smooth=null;if(!running){ev=SCENES[i][0];src='scene: '+SCENES[i][1].toLowerCase()}pairs()}
 $('#scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickScene(+b.dataset.i)});
 $('#lights').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickScene(+b.dataset.i)});
 
@@ -287,7 +287,7 @@ view.addEventListener('click',e=>{if(!running||e.target.closest('button'))return
 function place(){const r=$('#ring');r.style.left=(spot.x*100)+'%';r.style.top=(spot.y*100)+'%';r.classList.toggle('below',spot.y<0.25)}
 function setMode(m){view.dataset.mode=m;document.querySelectorAll('[data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===m));smooth=null}
 $('#topbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ov){view.dataset.ov=b.dataset.ov;document.querySelectorAll('[data-ov]').forEach(x=>x.tagName==='BUTTON'&&x.setAttribute('aria-pressed',x.dataset.ov===b.dataset.ov))}if(b.dataset.md)setMode(b.dataset.md)});
-$('#hold').addEventListener('click',()=>{held=!held;if(!held&&/digital/.test(src)){src='';smooth=null}$('#hold').setAttribute('aria-pressed',held);$('#hold').textContent=held?'HELD':'HOLD';if(held)cam.pause();else cam.play()});
+$('#hold').addEventListener('click',()=>{held=!held;if(!held&&/digital/.test(src)){src='';smooth=null}$('#hold').setAttribute('aria-pressed',held);$('#hold').textContent=held?'Held':'Hold';if(held)cam.pause();else cam.play()});
 // map a point in the view (0..1) to the sampled frame, accounting for object-fit:cover
 function toFrame(px,py,w,h){const V=view.getBoundingClientRect(),s=Math.max(V.width/w,V.height/h),ox=(V.width-w*s)/2,oy=(V.height-h*s)/2;return[(px*V.width-ox)/s,(py*V.height-oy)/s,V.width/s]}
 $('#go').addEventListener('click',async()=>{
