@@ -10,7 +10,7 @@
 <meta property="og:title" content="Light Meter · Beit Prod Guide">
 <meta property="og:description" content="Meter a scene with your phone and get aperture and shutter settings for your film.">
 <meta property="og:url" content="https://guide.beitprod.com/meter/">
-<meta property="og:image" content="https://guide.beitprod.com/assets/og/meter.png">
+<meta property="og:image" content="https://guide.beitprod.com/assets/og/meter.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Light Meter · Beit Prod Guide">
@@ -32,41 +32,84 @@
 <header class="hero"><div class="wrap">
   <a class="back" href="../">Beit Prod Guide</a>
   <h1>Light <span>Meter</span></h1>
-  <p>Point, read, shoot. Choose your film speed and get every matching aperture and shutter speed.</p>
+  <p>Point, tap, shoot. A live meter with a zone map of the light, and the settings to use for your film.</p>
 </div></header>
 
 <style>
-.m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:20px 0}
+.m{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:20px 0}
 @media(max-width:820px){.m{grid-template-columns:minmax(0,1fr)}}
-.view{position:relative;border-radius:18px;overflow:hidden;background:#090909;color:#ede7d8;aspect-ratio:3/4;max-height:70vh;width:100%}
-.view video{width:100%;height:100%;object-fit:cover;display:block}
-.view .spot{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--sun);border-radius:50%}
-.view .ev{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;background:rgba(9,9,9,.7);border-radius:14px;padding:10px 14px}
-.view .ev b{font-family:"Clash Display",system-ui,sans-serif;font-size:40px;font-weight:600;line-height:1}
-.view .start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.view{position:relative;border-radius:20px;overflow:hidden;background:#090909;color:#ede7d8;aspect-ratio:3/4;max-height:74vh;width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.view video,.view canvas.z{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.view canvas.z{opacity:.72;transition:opacity .25s;filter:blur(1.2px)}
+.view[data-ov=live] canvas.z{opacity:0}
+.ring{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border:2.5px solid #e59122;border-radius:50%;box-shadow:0 0 0 1.5px rgba(9,9,9,.5);pointer-events:none;transition:left .15s,top .15s}
+.ring::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#e59122}
+.ring span{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;background:#e59122;color:#090909;border-radius:999px;padding:3px 10px;font:600 13px Area,system-ui,sans-serif}
+.view[data-mode=avg] .ring{width:58%;height:58%;margin:0;left:21%!important;top:21%!important;border-style:dashed;border-radius:24px}
+.view[data-mode=avg] .ring::after{display:none}
+.view[data-mode=avg] .ring span{top:-34px}
+.topbar{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{all:unset;cursor:pointer;background:rgba(9,9,9,.72);color:#ede7d8;border-radius:999px;padding:7px 12px;font:600 13px Area,system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill[aria-pressed=true]{background:#ede7d8;color:#090909}
+.pill.acc{background:#e59122;color:#090909}
+.seg{display:inline-flex;background:rgba(9,9,9,.72);border-radius:999px;padding:3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.seg .pill{background:none;padding:5px 11px}.seg .pill[aria-pressed=true]{background:#ede7d8;color:#090909}
+.lights{position:absolute;left:0;right:0;top:54px;display:flex;gap:6px;overflow-x:auto;padding:0 10px 4px;scrollbar-width:none}
+.lights::-webkit-scrollbar{display:none}
+.lights .pill{flex:none}
+.read{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(9,9,9,.8);border-radius:18px;padding:12px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.read small{display:block;font-size:12px;color:rgba(237,231,216,.7)}
+.read .evv{font:600 38px/1 "Clash Display",system-ui,sans-serif}
+.read .set{font:600 22px/1.1 "Clash Display",system-ui,sans-serif;color:#e59122}
+.read .hold{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;background:#ede7d8;color:#090909;display:grid;place-items:center;font:600 12px Area,system-ui,sans-serif;box-shadow:inset 0 0 0 4px #090909,0 0 0 2px #ede7d8}
+.read .hold[aria-pressed=true]{background:#e59122}
+.hist{grid-column:1/-1;display:flex;gap:2px;height:30px;align-items:flex-end}
+.hist i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.zkey{grid-column:1/-1;display:flex;justify-content:space-between;font-size:10px;color:rgba(237,231,216,.6);margin-top:-8px}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:#294892}
+.start svg{width:42%;max-width:200px}
+.start p{max-width:22em;margin:0;color:rgba(237,231,216,.85)}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .scenes button{text-align:left;border-radius:14px;padding:10px 12px;min-height:56px}
-.scenes button[aria-pressed=true]{border-color:var(--sun);background:#e59122}
+.scenes button[aria-pressed=true]{border-color:#e59122;background:#e59122}
 .scenes small{display:block;color:var(--mute);font-size:13px}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
-.pairs div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.pairs div.hi{border-color:var(--sun)}
+.pairs div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;transition:background .2s}
+.pairs div.hi{border-color:#e59122}
+.pairs div.best{background:#e59122;border-color:#e59122}
 .pairs b{display:block;font-family:"Clash Display",system-ui,sans-serif;font-size:22px;font-weight:600}
-.pairs span{color:var(--mute);font-size:14px}
+.pairs span{color:var(--mute);font-size:14px}.pairs div.best span{color:#090909}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.zones{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin-top:10px}
+.zones div{aspect-ratio:1/1.4;border-radius:6px;display:grid;place-items:end center;font:600 11px Area,system-ui,sans-serif;padding-bottom:4px}
 </style>
 <main class="wrap m">
   <div>
-    <div class="view" id="view">
+    <div class="view" id="view" data-ov="zones" data-mode="spot">
       <video id="cam" playsinline muted autoplay></video>
-      <div class="spot" id="spot" hidden></div>
-      <div class="start" id="start"><p>Meter through the camera, aiming the circle at a mid-tone like grass, stone or skin in shade.</p><button id="go" class="pri">Start camera</button></div>
-      <div class="ev" id="evBox" hidden><div><small class="mute">Reading</small><br><b id="evOut">—</b></div><div style="text-align:right"><small class="mute" id="mode"></small><br><button id="hold">Hold</button></div></div>
+      <canvas class="z" id="zc"></canvas>
+      <div class="ring" id="ring" hidden><span id="ringLab">Zone V</span></div>
+      <div class="topbar" id="topbar" hidden>
+        <span class="seg"><button class="pill" data-ov="zones" aria-pressed="true">Zones</button><button class="pill" data-ov="live" aria-pressed="false">Clean</button></span>
+        <span class="seg"><button class="pill" data-md="spot" aria-pressed="true">Spot</button><button class="pill" data-md="avg" aria-pressed="false">Average</button></span>
+      </div>
+      <div class="lights" id="lights" hidden></div>
+      <div class="start" id="start">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#090909" stroke="#ede7d8" stroke-width="3"/><path d="M50 50 L94.0 50.0 A44 44 0 0 1 72.0 88.1Z" fill="#e59122" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 88.1 A44 44 0 0 1 28.0 88.1Z" fill="#82002f" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 88.1 A44 44 0 0 1 6.0 50.0Z" fill="#417057" transform="rotate(12 50 50)"/><path d="M50 50 L6.0 50.0 A44 44 0 0 1 28.0 11.9Z" fill="#294892" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 11.9 A44 44 0 0 1 72.0 11.9Z" fill="#ede7d8" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 11.9 A44 44 0 0 1 94.0 50.0Z" fill="#e59122" transform="rotate(12 50 50)"/><circle cx="50" cy="50" r="16" fill="#090909"/></svg>
+        <p>Live metering through your camera. Tap the frame to meter any spot, and see the light mapped in zones.</p>
+        <button id="go" class="pri">Start the meter</button>
+      </div>
+      <div class="read" id="read" hidden>
+        <div><small id="evLab">Exposure value</small><div class="evv" id="evOut">EV –</div></div>
+        <div><small id="setLab">Shoot at ISO 400</small><div class="set" id="setOut">–</div></div>
+        <button class="hold" id="hold" aria-pressed="false">HOLD</button>
+        <div class="hist" id="hist" aria-hidden="true"></div>
+        <div class="zkey"><span>Shadows</span><span>Mid-tone</span><span>Highlights</span></div>
+      </div>
     </div>
     <p class="note" id="msg"></p>
     <div id="sceneBox">
-      <h3 style="margin-top:14px">Or pick the light</h3>
+      <h3 style="margin-top:14px" id="sceneH">Or pick the light</h3>
       <div class="scenes" id="scenes"></div>
     </div>
   </div>
@@ -81,13 +124,18 @@
       <p class="note" id="long"></p>
     </div>
     <div class="card" style="margin-top:14px">
+      <h3>Reading the zones</h3>
+      <p class="mute" style="margin:6px 0 0">Each colour is one stop. Mid-tones sit in zone V; place your subject where you want it, and watch for burgundy, where highlights start to clip.</p>
+      <div class="zones" id="zkey"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
       <h3>Calibrate</h3>
       <p class="mute" style="margin:6px 0 0">If your negatives come out thin or dense, or a trusted meter disagrees, nudge this once and it's remembered.</p>
       <label style="margin-top:10px">Offset<select id="cal"></select></label>
     </div>
   </div>
 </main>
-<footer class="wrap">Camera metering works where the browser shares the camera's exposure, currently Chrome on most Android phones. Elsewhere, use the scene guide. Readings assume a mid-tone subject. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<footer class="wrap">On Android, Chrome shares the camera's exposure, so readings are absolute. On iPhone the browser keeps it private, so set the light once and the meter reads everything else against it, live. Readings assume a mid-tone subject. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
 
 <script>
 {
@@ -95,48 +143,83 @@ const $=s=>document.querySelector(s);
 const ISO=[25,50,64,80,100,125,160,200,250,320,400,640,800,1600,3200];
 const NDS=[[0,'None'],[1,'ND2 (1 stop)'],[2,'ND4 (2 stops)'],[3,'ND8 (3 stops)'],[6,'ND64 (6 stops)'],[10,'ND1000 (10 stops)']];
 const STEPS=[-2,-1.5,-1,-0.5,0,0.5,1,1.5,2];
-const SCENES=[[16,'Snow or sand','Bright sun'],[15,'Bright sun','Hard shadows'],[14,'Hazy sun','Soft shadows'],[13,'Bright overcast','Faint shadows'],[12,'Overcast or open shade','No shadows'],[11,'Sunset, deep shade','Golden hour'],[9,'Bright interior','Window light'],[8,'Bright street at night','Shop windows'],[7,'Home interior','Lamps on'],[5,'Candlelit room','Dim'],[3,'City at dusk','Blue hour, distant lights']];
-let S={iso:400,nd:0,comp:0,cal:0};try{Object.assign(S,JSON.parse(localStorage.getItem('bp-meter')||'{}'))}catch(_){}
+const SCENES=[[16,'Snow or sand','Bright sun'],[15,'Bright sun','Hard shadows'],[14,'Hazy sun','Soft shadows'],[13,'Bright overcast','Faint shadows'],[12,'Open shade','No shadows'],[11,'Golden hour','Sunset, deep shade'],[9,'Bright interior','Window light'],[8,'Night street','Shop windows'],[7,'Home interior','Lamps on'],[5,'Candlelight','Dim room'],[3,'Blue hour','City at dusk']];
+let S={iso:400,nd:0,comp:0,cal:0,scene:null};try{Object.assign(S,JSON.parse(localStorage.getItem('bp-meter')||'{}'))}catch(_){}
 $('#iso').innerHTML=ISO.map(i=>`<option${i==S.iso?' selected':''}>${i}</option>`).join('');
 $('#nd').innerHTML=NDS.map(([v,t])=>`<option value="${v}"${v==S.nd?' selected':''}>${t}</option>`).join('');
 const sg=v=>(v>0?'+':'')+v;
 $('#comp').innerHTML=STEPS.map(v=>`<option value="${v}"${v==S.comp?' selected':''}>${v?sg(v)+' EV':'None'}</option>`).join('');
 $('#cal').innerHTML=STEPS.map(v=>`<option value="${v}"${v==S.cal?' selected':''}>${v?sg(v)+' EV':'None'}</option>`).join('');
-let ev=null,held=false,scene=null;
+let ev=null,held=false,running=false,absolute=false;
 const F=[1.4,2,2.8,4,5.6,8,11,16,22,32];
 const SH=[1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1,2,4,8,15,30,60,120,240];
 const sn=t=>t>=1?(t>=60?t/60+' min':t+'s'):'1/'+Math.round(1/t);
-function pairs(){for(const k of['iso','nd','comp','cal'])S[k]=+$('#'+k).value;try{localStorage.setItem('bp-meter',JSON.stringify(S))}catch(_){}
- if(ev==null){$('#pairs').innerHTML='<p class="mute" style="grid-column:1/-1">Start the camera or pick the light to see settings.</p>';$('#long').textContent='';return}
- const e=ev+S.cal+Math.log2(S.iso/100)-S.nd-S.comp;
- const out=F.map(f=>{const t=f*f/2**e;let b=SH[0];for(const s of SH)if(Math.abs(Math.log2(s/t))<Math.abs(Math.log2(b/t)))b=s;return Math.abs(Math.log2(b/t))<0.6?[f,b]:null}).filter(Boolean);
- $('#pairs').innerHTML=out.map(([f,t])=>`<div class="${(t>=1/250&&t<=1/60)?'hi':''}"><b>f/${f}</b><span>${sn(t)}</span></div>`).join('')||'<p class="mute">Outside the usual range. Try an ND filter or a different film speed.</p>';
- $('#long').innerHTML=out.some(([,t])=>t>=1)?'Exposures of a second or longer need a reciprocity correction. <a href="../film/#timer">Open the long-exposure timer</a>':'Highlighted pairs are easy to hand-hold.'}
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const ZC=[[9,9,9],[20,32,74],[41,72,146],[47,94,87],[65,112,87],[237,231,216],[240,190,110],[229,145,34],[175,60,40],[130,0,47],[130,0,47]];
+$('#zkey').innerHTML=ZC.map((c,i)=>`<div style="background:rgb(${c});color:${i>=5&&i<=7?'#090909':'#ede7d8'}${i===10?';background-image:repeating-linear-gradient(45deg,#82002f 0 4px,#ede7d8 4px 8px)':''}">${ROMAN[i]}</div>`).join('');
+function calc(){for(const k of['iso','nd','comp','cal'])S[k]=+$('#'+k).value;try{localStorage.setItem('bp-meter',JSON.stringify(S))}catch(_){}
+ if(ev==null)return null;const e=ev+S.cal+Math.log2(S.iso/100)-S.nd-S.comp;
+ return F.map(f=>{const t=f*f/2**e;let b=SH[0];for(const s of SH)if(Math.abs(Math.log2(s/t))<Math.abs(Math.log2(b/t)))b=s;return Math.abs(Math.log2(b/t))<0.6?[f,b]:null}).filter(Boolean)}
+function best(out){if(!out||!out.length)return null;let b=out[0],d=1e9;for(const p of out){const k=Math.abs(Math.log2(p[1]*125))+(p[0]<4?0.6:0)+(p[0]>16?0.4:0);if(k<d){d=k;b=p}}return b}
+let lastPairs='';
+function pairs(){const out=calc();
+ if(!out){$('#pairs').innerHTML='<p class="mute" style="grid-column:1/-1">Start the meter or pick the light to see settings.</p>';$('#long').textContent='';$('#setOut').textContent='–';return}
+ const bp=best(out);
+ const html=out.map(([f,t])=>`<div class="${bp&&f===bp[0]?'best':(t>=1/250&&t<=1/60)?'hi':''}"><b>f/${f}</b><span>${sn(t)}</span></div>`).join('')||'<p class="mute">Outside the usual range. Try an ND filter or a different film speed.</p>';
+ if(html!==lastPairs){$('#pairs').innerHTML=html;lastPairs=html}
+ $('#long').innerHTML=out.some(([,t])=>t>=1)?'Exposures of a second or longer need a reciprocity correction. <a href="../film/#timer">Open the long-exposure timer</a>':'The orange pair is the easiest to hand-hold.';
+ $('#setOut').textContent=bp?`f/${bp[0]} · ${sn(bp[1])}`:'Out of range';$('#setLab').textContent=`Shoot at ISO ${S.iso}`}
 for(const k of['iso','nd','comp','cal'])$('#'+k).addEventListener('change',pairs);
-function scenes(){$('#scenes').innerHTML=SCENES.map(([v,a,b],i)=>`<button data-i="${i}" aria-pressed="${scene===i}">${a}<small>${b} · EV ${v}</small></button>`).join('')}
-$('#scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scene=+b.dataset.i;ev=SCENES[scene][0];held=false;scenes();pairs()});
+const fmtEV=v=>{const r=Math.round(v*3)/3,w=Math.trunc(r),f=Math.round(Math.abs(r-w)*3);return 'EV '+(r<0&&w===0?'-':'')+w+(f===1?'⅓':f===2?'⅔':'')};
+function scenes(){const h=SCENES.map(([v,a,b],i)=>`<button data-i="${i}" aria-pressed="${S.scene===i}">${a}<small>${b} · EV ${v}</small></button>`).join('');$('#scenes').innerHTML=h;
+ $('#lights').innerHTML=`<span class="pill acc">Light:</span>`+SCENES.map(([v,a],i)=>`<button class="pill" data-i="${i}" aria-pressed="${S.scene===i}">${a}</button>`).join('')}
+function pickScene(i){S.scene=i;scenes();if(!running){ev=SCENES[i][0];pairs();$('#evOut').textContent=fmtEV(ev)}}
+$('#scenes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickScene(+b.dataset.i)});
+$('#lights').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickScene(+b.dataset.i)});
 
-let track=null,manual=false,loop=0;
-const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-const lin=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+// live metering
+let track=null,loop=0,spot={x:.5,y:.5},smooth=null,lastT=0;
+const zc=$('#zc'),zx=zc.getContext('2d',{willReadFrequently:true});
+const LIN=new Float32Array(256);for(let i=0;i<256;i++){const v=i/255;LIN[i]=v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+const view=$('#view'),cam=$('#cam');
+view.addEventListener('click',e=>{if(!running||e.target.closest('button'))return;const r=view.getBoundingClientRect();spot={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};setMode('spot');place();smooth=null});
+function place(){const r=$('#ring');r.style.left=(spot.x*100)+'%';r.style.top=(spot.y*100)+'%'}
+function setMode(m){view.dataset.mode=m;document.querySelectorAll('[data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===m));smooth=null}
+$('#topbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ov){view.dataset.ov=b.dataset.ov;document.querySelectorAll('[data-ov]').forEach(x=>x.tagName==='BUTTON'&&x.setAttribute('aria-pressed',x.dataset.ov===b.dataset.ov))}if(b.dataset.md)setMode(b.dataset.md)});
+$('#hold').addEventListener('click',()=>{held=!held;$('#hold').setAttribute('aria-pressed',held);$('#hold').textContent=held?'HELD':'HOLD';if(held)cam.pause();else cam.play()});
+// map a point in the view (0..1) to the sampled frame, accounting for object-fit:cover
+function toFrame(px,py,w,h){const V=view.getBoundingClientRect(),s=Math.max(V.width/w,V.height/h),ox=(V.width-w*s)/2,oy=(V.height-h*s)/2;return[(px*V.width-ox)/s,(py*V.height-oy)/s,V.width/s]}
 $('#go').addEventListener('click',async()=>{
- if(!isSecureContext||!navigator.mediaDevices){$('#msg').textContent='The camera needs the app opened from its own link.';return}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640}},audio:false})}catch(_){$('#msg').textContent='Camera access was refused. Allow it in your browser settings, or use the scene guide.';return}
- track=stream.getVideoTracks()[0];$('#cam').srcObject=stream;$('#start').hidden=true;$('#spot').hidden=false;$('#evBox').hidden=false;
- const caps=track.getCapabilities?track.getCapabilities():{};let set=track.getSettings?track.getSettings():{};
- if(caps.exposureMode&&caps.exposureMode.includes('manual')&&caps.exposureTime&&caps.iso){try{const et=Math.min(caps.exposureTime.max,Math.max(caps.exposureTime.min,100));const is=Math.min(caps.iso.max,Math.max(caps.iso.min,100));await track.applyConstraints({advanced:[{exposureMode:'manual',exposureTime:et,iso:is}]});manual=true}catch(_){}}
- set=track.getSettings?track.getSettings():{};
- const can=set.exposureTime!=null&&set.iso!=null;
- $('#mode').textContent=can?(manual?'Camera meter · locked':'Camera meter'):'Relative only';
- if(!can)$('#msg').textContent='This browser does not share the camera\'s exposure, so it can\'t give an absolute reading. Use the scene guide below; on Android, Chrome meters directly.';
- const N=1.8; // typical phone lens; calibration absorbs the difference
- const tick=()=>{loop=requestAnimationFrame(tick);if(held)return;const v=$('#cam');if(!v.videoWidth)return;const w=64,h=Math.round(64*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const r=Math.round(w*0.11),x0=w/2-r,y0=h/2-r;const d=cx.getImageData(x0,y0,2*r,2*r).data;let s=0,n=0;for(let i=0;i<d.length;i+=4){s+=0.2126*lin(d[i])+0.7152*lin(d[i+1])+0.0722*lin(d[i+2]);n++}const L=Math.max(s/n,0.001);
-  if(!can){$('#evOut').textContent='—';return}
-  const st=track.getSettings(),t=st.exposureTime/10000,iso=st.iso;const evc=Math.log2(N*N/t)-Math.log2(iso/100);ev=Math.round((evc+Math.log2(L/0.18))*3)/3;$('#evOut').textContent='EV '+ev.toFixed(1).replace('.0','');pairs()};
- tick();
-});
-$('#hold').addEventListener('click',()=>{held=!held;$('#hold').textContent=held?'Release':'Hold';$('#hold').classList.toggle('pri',held)});
-scenes();pairs();
+ if(!isSecureContext||!navigator.mediaDevices){$('#msg').textContent='The camera needs the Guide opened from its own link.';return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false})}catch(_){$('#msg').textContent='Camera access was refused. Allow it in your browser settings, or pick the light below.';return}
+ track=stream.getVideoTracks()[0];cam.srcObject=stream;try{await cam.play()}catch(_){}
+ $('#start').hidden=true;$('#ring').hidden=false;$('#read').hidden=false;$('#topbar').hidden=false;running=true;place();
+ const caps=track.getCapabilities?track.getCapabilities():{},set=track.getSettings?track.getSettings():{};
+ absolute=set.exposureTime!=null&&set.iso!=null&&caps.exposureTime!=null;
+ if(!absolute){$('#lights').hidden=false;if(S.scene==null)S.scene=4;scenes();$('#sceneH').textContent='Set the light';$('#msg').textContent='Your browser keeps the camera’s exposure private, so set the light once with the strip at the top. The meter then reads every spot against it, live.'}
+ else{$('#msg').textContent='Reading straight from the camera’s exposure.';$('#sceneBox').hidden=true}
+ tick()});
+function tick(t){loop=requestAnimationFrame(tick);if(held||!cam.videoWidth)return;if(t-lastT<70)return;lastT=t;
+ const W=96,H=Math.round(W*cam.videoHeight/cam.videoWidth);if(zc.width!==W){zc.width=W;zc.height=H}
+ zx.drawImage(cam,0,0,W,H);const img=zx.getImageData(0,0,W,H),d=img.data,n=W*H,Lp=new Float32Array(n);
+ let sum=0,logSum=0;for(let i=0,j=0;j<n;i+=4,j++){const L=0.2126*LIN[d[i]]+0.7152*LIN[d[i+1]]+0.0722*LIN[d[i+2]];Lp[j]=L;sum+=L;logSum+=Math.log2(L+1e-4)}
+ const avg=Math.max(sum/n,1e-4);
+ // reading area
+ let Lr;if(view.dataset.mode==='spot'){const[fx,fy,vis]=toFrame(spot.x,spot.y,W,H),rad=Math.max(2,vis*0.08);let s=0,c=0;for(let y=Math.max(0,fy-rad|0);y<Math.min(H,fy+rad);y++)for(let x=Math.max(0,fx-rad|0);x<Math.min(W,fx+rad);x++){if((x-fx)**2+(y-fy)**2<=rad*rad){s+=Lp[y*W+x|0];c++}}Lr=c?s/c:avg}else{let s=0,c=0;for(let y=H*.2|0;y<H*.8;y++)for(let x=W*.2|0;x<W*.8;x++){s+=Lp[y*W+x];c++}Lr=s/c}
+ Lr=Math.max(Lr,1e-4);
+ const ref=absolute?0.18:avg;const rel=Math.log2(Lr/ref);
+ // zones overlay + histogram
+ const hist=new Array(11).fill(0);
+ for(let i=0,j=0;j<n;i+=4,j++){const clip=d[i]>250&&d[i+1]>250&&d[i+2]>250;let z=clip?10:Math.round(5+Math.log2((Lp[j]+1e-4)/ref));z=z<0?0:z>10?10:z;hist[z]++;let c=ZC[z];if(z===10&&((j%W+(j/W|0))&4))c=ZC[5];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}
+ zx.putImageData(img,0,0);
+ const mx=Math.max(...hist,1);$('#hist').innerHTML=hist.map((v,i)=>`<i style="height:${Math.max(6,v/mx*100)}%;background:rgb(${ZC[i]});${i===10?'background-image:repeating-linear-gradient(45deg,#82002f 0 3px,#ede7d8 3px 6px)':''}"></i>`).join('');
+ const zone=Math.max(0,Math.min(10,Math.round(5+rel)));$('#ringLab').textContent=`Zone ${ROMAN[zone]} · ${Math.abs(rel)<0.05?'±0':(rel>0?'+':'−')+Math.abs(rel).toFixed(1)}`;
+ // exposure value
+ let e=null;
+ if(absolute){const st=track.getSettings();const tt=st.exposureTime/10000,iso=st.iso,N=1.8;e=Math.log2(N*N/tt)-Math.log2(iso/100)+rel}
+ else if(S.scene!=null)e=SCENES[S.scene][0]+rel;
+ if(e!=null&&isFinite(e)){smooth=smooth==null?e:smooth+(e-smooth)*0.35;ev=smooth;$('#evOut').textContent=fmtEV(ev);$('#evLab').textContent=absolute?'Exposure value':'EV vs '+SCENES[S.scene][1].toLowerCase();pairs()}}
+scenes();if(S.scene!=null){ev=SCENES[S.scene][0];$('#evOut').textContent=fmtEV(ev)}pairs();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
 }
 </script>
