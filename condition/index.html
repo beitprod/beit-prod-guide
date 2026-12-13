@@ -91,6 +91,66 @@ textarea{min-height:150px;margin-top:6px;line-height:1.5}
   <p class="mute" style="margin-top:-6px">Where to look before you grade. Follows the type of piece chosen above; tap a dot.</p>
   <div class="inGrid"><div class="stagebox" id="istage"></div><div class="hsInfo" id="iInfo" aria-live="polite"></div></div>
 </div></section>
+
+<style>
+.cam{background:#294892;color:#ede7d8}
+.cam .mute{color:rgba(237,231,216,.75)}
+.camGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.camGrid{grid-template-columns:minmax(0,1fr)}}
+.shots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.shots button{all:unset;cursor:pointer;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;background:rgba(9,9,9,.25);border:1px solid rgba(237,231,216,.3)}
+.shots button[aria-pressed=true]{background:#e59122;color:#090909;border-color:#e59122}
+.shots button.done::before{content:"✓ ";color:#e59122}.shots button[aria-pressed=true].done::before{color:#090909}
+.cview{position:relative;border-radius:20px;overflow:hidden;background:#090909;aspect-ratio:4/3;width:100%}
+.cview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center;transition:transform .2s,filter .2s}
+.cview[data-reveal="1"] video{filter:grayscale(1) contrast(2.3) brightness(1.08)}
+.cview .grid3{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,rgba(237,231,216,.35) 33.3% 33.5%,transparent 33.6% 66.5%,rgba(237,231,216,.35) 66.6% 66.8%,transparent 66.9%),linear-gradient(transparent 33.2%,rgba(237,231,216,.35) 33.3% 33.5%,transparent 33.6% 66.5%,rgba(237,231,216,.35) 66.6% 66.8%,transparent 66.9%)}
+.cview .cstart{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:20px}
+.ctools{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.ctools button{all:unset;cursor:pointer;background:rgba(9,9,9,.7);color:#ede7d8;border-radius:999px;padding:7px 12px;font:600 13px Area,system-ui,sans-serif}
+.ctools button[aria-pressed=true]{background:#ede7d8;color:#090909}
+.snap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);all:unset;cursor:pointer;width:64px;height:64px;border-radius:50%;background:#ede7d8;box-shadow:inset 0 0 0 5px #090909,0 0 0 3px #ede7d8}
+.snapWrap{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center}
+.snapWrap button{all:unset;cursor:pointer;width:64px;height:64px;border-radius:50%;background:#ede7d8;box-shadow:inset 0 0 0 5px #090909,0 0 0 3px #ede7d8}
+.snapWrap button:active{background:#e59122}
+.flash{position:absolute;inset:0;background:#ede7d8;opacity:0;pointer-events:none;transition:opacity .25s}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:rgba(9,9,9,.25);aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:6px;bottom:6px;background:rgba(9,9,9,.75);border-radius:999px;padding:3px 9px;font-size:12px}
+.gal button{all:unset;cursor:pointer;position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(9,9,9,.75);display:grid;place-items:center;font-size:14px}
+.tipbox{border-radius:16px;background:rgba(9,9,9,.22);padding:14px 16px;font-size:15px}
+.tipbox b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:18px;display:block;margin-bottom:4px}
+</style>
+<section class="cam"><div class="wrap">
+  <h2>Photograph it</h2>
+  <p class="mute" style="margin-top:-6px">Work through the shot list. Reveal boosts contrast to show scratches, crazing and repairs that the eye misses.</p>
+  <div class="camGrid">
+    <div>
+      <div class="shots" id="shotList"></div>
+      <div class="cview" id="cview" data-reveal="0">
+        <video id="ccam" playsinline muted autoplay></video>
+        <div class="grid3" id="grid3" hidden></div>
+        <div class="flash" id="flash"></div>
+        <div class="ctools" id="ctools" hidden>
+          <button data-t="reveal" aria-pressed="false">Reveal</button>
+          <button data-t="zoom" aria-pressed="false">1×</button>
+          <button data-t="grid" aria-pressed="false">Grid</button>
+          <button data-t="torch" aria-pressed="false" hidden>Torch</button>
+        </div>
+        <div class="snapWrap" id="snapWrap" hidden><button id="snap" aria-label="Take photo"></button></div>
+        <div class="cstart" id="cstart"><button id="cgo" class="pri">Open camera</button><label class="note" style="color:rgba(237,231,216,.75);cursor:pointer;text-decoration:underline">or add photos from your library<input id="cfile" type="file" accept="image/*" multiple hidden></label></div>
+      </div>
+    </div>
+    <div>
+      <div class="tipbox" id="shotTip"></div>
+      <h3 style="margin:16px 0 8px">Photos <small class="mute" id="pcount"></small></h3>
+      <div class="gal" id="gal"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="report" class="pri" style="background:#e59122;border-color:#e59122;color:#090909">Save condition report</button><button id="clearP">Clear photos</button></div>
+      <p class="note" id="rmsg" style="color:rgba(237,231,216,.8)">A branded PDF with the grade, the note and every photo, labelled. Photos stay on this device.</p>
+    </div>
+  </div>
+</div></section>
 <section><div class="wrap">
   <h2>Name the wear</h2>
   <p class="mute" style="margin-top:-6px">Tap what you see to get the right word, and how much it matters.</p>
@@ -160,18 +220,18 @@ $('#kind').addEventListener('change',()=>{ii=0;insp()});insp();
 // wear swatches
 const rnd=a=>{let x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x)};
 const SW={
-patina:`<rect width="100" height="100" fill="#b8892f"/><rect width="100" height="100" fill="#417057" opacity=".25"/>${Array.from({length:40},(_,i)=>`<circle cx="${rnd(i)*100}" cy="${rnd(i+50)*100}" r="${4+rnd(i+9)*9}" fill="#6b4a14" opacity=".25"/>`).join('')}`,
-crazing:`<rect width="100" height="100" fill="#ede7d8"/>${Array.from({length:22},(_,i)=>{const x=rnd(i)*100,y=rnd(i+30)*100;return `<path d="M${x} ${y} l${(rnd(i+3)-.5)*40} ${(rnd(i+4)-.5)*40} l${(rnd(i+5)-.5)*30} ${(rnd(i+6)-.5)*30}" stroke="#090909" stroke-width=".7" fill="none" opacity=".55"/>`}).join('')}`,
-foxing:`<rect width="100" height="100" fill="#ede7d8"/>${Array.from({length:26},(_,i)=>`<circle cx="${rnd(i)*100}" cy="${rnd(i+70)*100}" r="${1+rnd(i+2)*4}" fill="#9a5a2b" opacity="${.3+rnd(i+8)*.5}"/>`).join('')}`,
-pitting:`<rect width="100" height="100" fill="#cfd3d6"/><rect width="100" height="40" fill="#fff" opacity=".4"/>${Array.from({length:60},(_,i)=>`<circle cx="${rnd(i)*100}" cy="${rnd(i+90)*100}" r="${.6+rnd(i+1)*1.6}" fill="#7a5a3a" opacity=".7"/>`).join('')}`,
-fade:`<defs><linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#82002f"/><stop offset="1" stop-color="#c98a8f"/></linearGradient></defs><rect width="100" height="100" fill="url(#fd)"/>`,
-yellow:`<defs><linearGradient id="yl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#e0c98a"/></linearGradient></defs><rect width="100" height="100" fill="url(#yl)"/>`,
-ring:`<rect width="100" height="100" fill="#8a5a33"/><circle cx="52" cy="50" r="26" fill="none" stroke="#e9dcc4" stroke-width="5" opacity=".6"/>`,
-hairline:`<rect width="100" height="100" fill="#090909"/>${Array.from({length:30},(_,i)=>`<path d="M${rnd(i)*100} ${rnd(i+40)*100} l${20+rnd(i+2)*30} ${(rnd(i+3)-.5)*12}" stroke="#ede7d8" stroke-width=".5" opacity=".6"/>`).join('')}`,
-veneer:`<rect width="100" height="100" fill="#9a5a2b"/>${Array.from({length:12},(_,i)=>`<path d="M0 ${i*9} q50 ${(rnd(i)-.5)*10} 100 0" stroke="#6b3a1c" stroke-width="1.4" fill="none" opacity=".6"/>`).join('')}<path d="M55 0 L100 0 L100 40 Q80 30 55 0Z" fill="#c9a77a"/><path d="M55 0 Q80 30 100 40" stroke="#3d220f" stroke-width="2" fill="none"/>`,
-moth:`<rect width="100" height="100" fill="#82002f"/>${Array.from({length:9},(_,i)=>`<ellipse cx="${10+rnd(i)*80}" cy="${10+rnd(i+20)*80}" rx="${3+rnd(i+3)*7}" ry="${2+rnd(i+4)*5}" fill="#ede7d8"/>`).join('')}`,
-chip:`<rect width="100" height="100" fill="#294892"/><path d="M0 0 H100 V100 H0Z" fill="#294892"/><path d="M62 0 L80 0 L74 14 L64 10Z" fill="#ede7d8"/><path d="M0 70 L8 64 L12 76 L0 80Z" fill="#ede7d8"/>`,
-dent:`<defs><radialGradient id="dn"><stop offset="0" stop-color="#8f9397"/><stop offset=".7" stop-color="#e4e7ea"/><stop offset="1" stop-color="#cfd3d6"/></radialGradient></defs><rect width="100" height="100" fill="#cfd3d6"/><ellipse cx="50" cy="52" rx="24" ry="18" fill="url(#dn)"/>`};
+patina:`<defs><filter id="wpa" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .42  0 0 0 0 .33  0 0 0 -2.6 1.5"/></filter><filter id="wpa2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .02  0 0 0 .5 -.15"/></filter><linearGradient id="wpag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98a3a"/><stop offset=".5" stop-color="#8c6524"/><stop offset="1" stop-color="#a87b33"/></linearGradient></defs><rect width="100" height="100" fill="url(#wpag)"/><rect width="100" height="100" filter="url(#wpa)"/><rect width="100" height="100" filter="url(#wpa2)"/>`,
+crazing:`<defs><filter id="wcr" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.07" numOctaves="2" seed="17" result="t"/><feColorMatrix in="t" values="0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .14  -8 0 0 0 1.25"/></filter><radialGradient id="wcrg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#e2d8c2"/></radialGradient></defs><rect width="100" height="100" fill="url(#wcrg)"/><rect width="100" height="100" filter="url(#wcr)"/>`,
+foxing:`<defs><filter id="wfo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="31"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .32  0 0 0 0 .14  0 0 0 16 -10.6"/><feGaussianBlur stdDeviation=".5"/></filter><filter id="wfo2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .3 -.08"/></filter></defs><rect width="100" height="100" fill="#efe6d2"/><rect width="100" height="100" filter="url(#wfo2)"/><rect width="100" height="100" filter="url(#wfo)"/>`,
+pitting:`<defs><linearGradient id="wpig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".35" stop-color="#9ba1a7"/><stop offset=".5" stop-color="#e3e6e9"/><stop offset=".7" stop-color="#7d838a"/><stop offset="1" stop-color="#c9cdd1"/></linearGradient><filter id="wpi" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.28" numOctaves="2" seed="41"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .26  0 0 0 0 .12  0 0 0 20 -14"/></filter></defs><rect width="100" height="100" fill="url(#wpig)"/><rect width="100" height="100" filter="url(#wpi)"/>`,
+fade:`<defs><linearGradient id="wfd" x1="0" x2="1"><stop offset="0" stop-color="#82002f"/><stop offset=".55" stop-color="#9a2a4c"/><stop offset="1" stop-color="#d9a7ae"/></linearGradient><filter id="wfdn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 -.12"/></filter></defs><rect width="100" height="100" fill="url(#wfd)"/><rect width="100" height="100" filter="url(#wfdn)"/><rect x="0" y="0" width="30" height="100" fill="#82002f" opacity=".35"/>`,
+yellow:`<defs><linearGradient id="wyl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f4ec"/><stop offset=".55" stop-color="#eadcb0"/><stop offset="1" stop-color="#d8b867"/></linearGradient><radialGradient id="wyl2" cx=".25" cy=".2" r=".35"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#wyl)"/><rect width="100" height="100" fill="url(#wyl2)"/>`,
+ring:`<defs><filter id="wrg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.3" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .2  0 0 0 0 .08  0 0 0 -1.1 1"/></filter><filter id="wrgb"><feGaussianBlur stdDeviation="1.6"/></filter></defs><rect width="100" height="100" fill="#8a5a33"/><rect width="100" height="100" filter="url(#wrg)" opacity=".8"/><circle cx="52" cy="50" r="25" fill="none" stroke="#efe1c6" stroke-width="5" opacity=".7" filter="url(#wrgb)"/><circle cx="52" cy="50" r="25" fill="none" stroke="#efe1c6" stroke-width="1.4" opacity=".6"/>`,
+hairline:`<defs><linearGradient id="whl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#090909"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient><filter id="whlf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3 1.9"/></filter></defs><rect width="100" height="100" fill="url(#whl)"/><g transform="rotate(-12 50 50)"><rect x="-20" y="-20" width="140" height="140" filter="url(#whlf)" opacity=".28"/></g><path d="M0 0 L100 100" stroke="#fff" stroke-opacity=".06" stroke-width="30"/>`,
+veneer:`<defs><filter id="wve" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.32" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .27  0 0 0 0 .12  0 0 0 -1.1 1.05"/></filter><linearGradient id="wveg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b98d"/><stop offset="1" stop-color="#b89466"/></linearGradient><filter id="wvs"><feGaussianBlur stdDeviation="2"/></filter></defs><rect width="100" height="100" fill="#a4632f"/><rect width="100" height="100" filter="url(#wve)"/><path d="M52 0 Q78 24 100 36 L100 0Z" fill="#090909" opacity=".45" filter="url(#wvs)"/><path d="M58 0 Q80 22 100 30 L100 0Z" fill="url(#wveg)"/><path d="M58 0 Q80 22 100 30" stroke="#3d220f" stroke-width="1.6" fill="none"/>`,
+moth:`<defs><filter id="wmo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.22"/></filter><filter id="wmoh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="44"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .9  0 0 0 0 .85  0 0 0 18 -12.2"/><feGaussianBlur stdDeviation=".4"/></filter></defs><rect width="100" height="100" fill="#82002f"/><rect width="100" height="100" filter="url(#wmo)"/><rect width="100" height="100" filter="url(#wmoh)"/>`,
+chip:`<defs><radialGradient id="wchg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#3a5ab0"/><stop offset="1" stop-color="#1f3778"/></radialGradient><filter id="wchs"><feDropShadow dx="0" dy="0" stdDeviation="1" flood-color="#090909" flood-opacity=".5"/></filter></defs><rect width="100" height="100" fill="url(#wchg)"/><path d="M60 0 L86 0 L80 9 L74 16 L68 11 L63 7Z" fill="#f3eee2" filter="url(#wchs)"/><path d="M0 62 L7 58 L11 66 L8 74 L0 77Z" fill="#f3eee2" filter="url(#wchs)"/>`,
+dent:`<defs><radialGradient id="wdn" cx=".52" cy=".5" r=".3"><stop offset="0" stop-color="#6f757b"/><stop offset=".55" stop-color="#b9bec3"/><stop offset=".8" stop-color="#f2f4f5"/><stop offset="1" stop-color="#cfd3d6" stop-opacity="0"/></radialGradient><linearGradient id="wdng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#c3c8cc"/><stop offset="1" stop-color="#9aa0a6"/></linearGradient></defs><rect width="100" height="100" fill="url(#wdng)"/><ellipse cx="52" cy="50" rx="30" ry="24" fill="url(#wdn)"/>`};
 const WR=[['patina','Patina','The soft darkening and mellowing of metal, wood and leather with age.','Adds value. Never polish it away.'],
 ['crazing','Crazing','A web of fine cracks in glaze, lacquer or old plastic.','Minor if stable'],
 ['foxing','Foxing','Rust-brown spots on paper, from damp and age.','Lowers paper grades'],
@@ -188,6 +248,60 @@ let wi=-1;
 function wear(){$('#wear').innerHTML=WR.map((w,i)=>`<button data-i="${i}" aria-pressed="${i===wi}"><svg viewBox="0 0 100 100" aria-hidden="true">${SW[w[0]]}</svg><span>${w[1]}</span></button>`).join('');
 $('#wOut').innerHTML=wi<0?`<b>Use the right word</b><p>Buyers trust a note that names the wear precisely.</p>`:`<b>${WR[wi][1]}</b><p>${WR[wi][2]}</p><span class="tag">${WR[wi][3]}</span>`}
 $('#wear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wi=+b.dataset.i===wi?-1:+b.dataset.i;wear()});wear();
+
+// ---- photograph it
+const SHOTS={common:[['Front','Square on, the whole piece, plain background.'],['Back','The whole back. Buyers always ask.'],['Maker’s mark','Fill the frame with the label, stamp or plate. Use Reveal to read faded marks.']],
+ tail:[['Flaw close-up','Each flaw on its own, with a finger or coin for scale. Light it from the side.']]};
+function shotList(){const k=$('#kind').value;const pts=(INS[k]||INS.furniture)[1].map(p=>[p[2],p[3]]);return[...SHOTS.common,...pts,...SHOTS.tail]}
+let curShot=0,photos=[],cstream=null,zoom=1;
+const pdb=new Promise(res=>{try{const r=indexedDB.open('bp-cond',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(_){res(null)}});
+async function pAll(){const d=await pdb;if(!d)return photos;return new Promise(r=>{const q=d.transaction('p').objectStore('p').getAll();q.onsuccess=()=>r(q.result.sort((a,b)=>a.t-b.t));q.onerror=()=>r([])})}
+async function pPut(o){const d=await pdb;if(d)try{d.transaction('p','readwrite').objectStore('p').put(o)}catch(_){}}
+async function pDel(id){const d=await pdb;if(d)try{d.transaction('p','readwrite').objectStore('p').delete(id)}catch(_){}}
+function shotsUI(){const L=shotList();if(curShot>=L.length)curShot=0;const done=new Set(photos.map(p=>p.label));
+ $('#shotList').innerHTML=L.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===curShot}" class="${done.has(x[0])?'done':''}">${x[0]}</button>`).join('');
+ $('#shotTip').innerHTML=`<b>${L[curShot][0]}</b>${L[curShot][1]}`;
+ $('#gal').innerHTML=photos.map(p=>`<figure><img src="${p.src}" alt="${p.label}"><figcaption>${p.label}</figcaption><button data-rm="${p.id}" aria-label="Remove photo">×</button></figure>`).join('')||'<p class="mute" style="grid-column:1/-1;margin:0">No photos yet.</p>';
+ $('#pcount').textContent=photos.length?`${photos.length} taken`:''}
+$('#shotList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){curShot=+b.dataset.i;shotsUI()}});
+$('#kind').addEventListener('change',()=>{curShot=0;shotsUI()});
+$('#gal').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;photos=photos.filter(p=>p.id!==b.dataset.rm);await pDel(b.dataset.rm);shotsUI()});
+let clr=false;$('#clearP').addEventListener('click',async()=>{if(!clr){clr=true;$('#clearP').textContent='Tap again to clear';setTimeout(()=>{clr=false;$('#clearP').textContent='Clear photos'},3000);return}for(const p of photos)await pDel(p.id);photos=[];clr=false;$('#clearP').textContent='Clear photos';shotsUI()});
+function addPhoto(src){const L=shotList(),o={id:Math.random().toString(36).slice(2,9),label:L[curShot][0],src,t:Date.now()};photos.push(o);pPut(o);if(curShot<L.length-1&&L[curShot][0]!=='Flaw close-up')curShot++;shotsUI()}
+function grab(srcEl,sw,sh,z){const max=1400,cw=sw/z,ch=sh/z,s=Math.min(1,max/Math.max(cw,ch)),c=document.createElement('canvas');c.width=Math.round(cw*s);c.height=Math.round(ch*s);c.getContext('2d').drawImage(srcEl,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}
+$('#cgo').addEventListener('click',async()=>{if(!navigator.mediaDevices){return}try{cstream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false})}catch(_){$('#rmsg').textContent='Camera access was refused. You can still add photos from your library.';return}
+ const v=$('#ccam');v.srcObject=cstream;try{await v.play()}catch(_){}
+ $('#cstart').hidden=true;$('#ctools').hidden=false;$('#snapWrap').hidden=false;
+ const tr=cstream.getVideoTracks()[0],caps=tr.getCapabilities?tr.getCapabilities():{};if(caps.torch)$('[data-t=torch]').hidden=false});
+$('#ctools').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t,v=$('#ccam');
+ if(t==='reveal'){const on=$('#cview').dataset.reveal!=='1';$('#cview').dataset.reveal=on?'1':'0';b.setAttribute('aria-pressed',on)}
+ if(t==='zoom'){zoom=zoom===1?2:zoom===2?3:1;v.style.transform=`scale(${zoom})`;b.textContent=zoom+'×';b.setAttribute('aria-pressed',zoom>1)}
+ if(t==='grid'){const on=$('#grid3').hidden;$('#grid3').hidden=!on;b.setAttribute('aria-pressed',on)}
+ if(t==='torch'){const on=b.getAttribute('aria-pressed')!=='true';try{await cstream.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.setAttribute('aria-pressed',on)}catch(_){}}});
+$('#snap').addEventListener('click',()=>{const v=$('#ccam');if(!v.videoWidth)return;addPhoto(grab(v,v.videoWidth,v.videoHeight,zoom));const f=$('#flash');f.style.opacity=.8;setTimeout(()=>f.style.opacity=0,120)});
+$('#cfile').addEventListener('change',async e=>{for(const file of e.target.files){const u=URL.createObjectURL(file);const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=u});if(im.width)addPhoto(grab(im,im.width,im.height,1));URL.revokeObjectURL(u)}e.target.value=''});
+// report
+const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+$('#report').addEventListener('click',async()=>{const btn=$('#report'),old=btn.textContent;btn.textContent='Making report…';
+ try{await loadJs('../assets/lib/html2canvas.min.js');await loadJs('../assets/lib/jspdf.umd.min.js');
+ const esc2=t=>String(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const kind=$('#kind').selectedOptions[0].textContent,grade=$('#g').textContent,gd=$('#gd').textContent,note=$('#note').value;
+ const pages=[];const head=`<div style="background:#82002f;color:#ede7d8;padding:30px 40px 26px"><div style="font-size:12px;letter-spacing:.06em">CONDITION REPORT · BEIT PROD GUIDE</div><div style="font:600 40px/1.05 'Clash Display',sans-serif;margin-top:8px">${esc2(grade)}</div><div style="font-size:14px;margin-top:6px">${esc2(kind)} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div></div>`;
+ const ph=photos.map(p=>`<figure style="margin:0"><div style="aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#d9d2c2"><img src="${p.src}" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="font-size:11px;margin-top:4px;color:rgba(9,9,9,.7)">${esc2(p.label)}</figcaption></figure>`);
+ const first=ph.slice(0,4),rest=[];for(let i=4;i<ph.length;i+=6)rest.push(ph.slice(i,i+6));
+ const grid=a=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${a.join('')}</div>`;
+ pages.push(`${head}<div style="padding:0 40px 30px"><div style="font:600 20px 'Clash Display',sans-serif;color:#82002f;margin:24px 0 8px">Summary</div><div style="font-size:13px">${esc2(gd)}</div><div style="font:600 20px 'Clash Display',sans-serif;color:#82002f;margin:22px 0 8px">Condition note</div><div style="font-size:13px;white-space:pre-wrap">${esc2(note)}</div>${first.length?`<div style="font:600 20px 'Clash Display',sans-serif;color:#82002f;margin:22px 0 10px">Photographs</div>`+grid(first):''}</div>`);
+ for(const r of rest)pages.push(`<div style="padding:30px 40px">${grid(r)}</div>`);
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px';
+ host.innerHTML=pages.map(h=>`<div class="pg" style="width:794px;height:1123px;overflow:hidden;background:#ede7d8;color:#090909;font:13px/1.5 Area,sans-serif;position:relative">${h}<div style="position:absolute;left:40px;bottom:24px;font-size:10px;color:rgba(9,9,9,.55)">Made with the Beit Prod Guide · guide.beitprod.com</div></div>`).join('');document.body.appendChild(host);
+ await document.fonts.ready;await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight();let i=0;
+ for(const pg of host.querySelectorAll('.pg')){const cv=await html2canvas(pg,{scale:2,backgroundColor:'#ede7d8'});if(i++)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.88),'JPEG',0,0,PW,PH)}
+ host.remove();const name='Condition report - Beit Prod.pdf',blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Condition report'})}catch(e){if(e.name!=='AbortError')throw e}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+ btn.textContent='Report ready';setTimeout(()=>btn.textContent=old,2000)}catch(err){console.error(err);btn.textContent=old;$('#rmsg').textContent='Could not make the report here. Check your connection and try again.'}});
+pAll().then(p=>{photos=p;shotsUI()});
 
 draw();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
