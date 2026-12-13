@@ -43,7 +43,7 @@ a{color:inherit}
 .hero{background:#82002f;color:#ede7d8;padding:calc(26px + env(safe-area-inset-top)) 0 0;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:end}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.comp{max-width:300px}}
-@media(max-width:600px){.hero p{font-size:15px;margin:24px 0 20px}.hero .comp{max-width:190px;margin-top:-56px}.grid .tile:last-child:nth-child(2n+1){min-height:140px}.grid .tile:last-child:nth-child(2n+1) svg{max-width:96px}.grid .tile:last-child:nth-child(2n+1) p{max-width:62%}}
+@media(max-width:600px){.hero p{font-size:15px;margin:24px 0 20px}.hero .comp{max-width:190px;margin-top:-56px}}
 .hero small{display:block;font-size:14px;opacity:.85;margin-bottom:16px}
 .hero h1{font-size:20.6cqw;letter-spacing:-.02em;white-space:nowrap}
 .hero p{max-width:30em;font-size:16px;line-height:1.5;margin:30px 0 34px;opacity:.9}
@@ -53,19 +53,20 @@ a{color:inherit}
 .jump a{flex:none;text-decoration:none;border:1.5px solid #090909;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
 .grp{padding:30px 0 0}
 .grp h2{font-size:clamp(26px,4vw,36px);margin:0 0 14px}
-.grp>.wrap{max-width:none;padding:0 24px}
-@media(max-width:600px){.grp>.wrap{padding:0 14px}}
+.grp>.wrap,.jump .wrap{max-width:none;padding-left:24px;padding-right:24px}
+@media(max-width:600px){.grp>.wrap,.jump .wrap{padding-left:14px;padding-right:14px}}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid .tile:last-child:nth-child(2n+1){grid-column:span 2}}
 @media(min-width:981px){.grid .tile:last-child:nth-child(3n+1){grid-column:span 3}.grid .tile:last-child:nth-child(3n+2){grid-column:span 2}}
 @media(min-width:601px) and (max-width:980px){.grid .tile:last-child:nth-child(2n+1){grid-column:span 2}}
-.tile{position:relative;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;min-height:280px;padding:24px;overflow:hidden;transition:filter .2s}
-@media(max-width:600px){.tile{min-height:178px;padding:14px}.tile h3{font-size:20px}.tile p{font-size:13px;line-height:1.35;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:none}.tile .go{display:none}.grid .tile{min-height:196px}.grid .tile svg{width:44%;max-width:96px;right:12px;bottom:12px}.grp{padding-top:22px}.grp h2{font-size:24px;margin-bottom:10px}}
+.tile{position:relative;text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"t t" "g a";column-gap:12px;min-height:280px;padding:24px;overflow:hidden;transition:filter .2s}
+.tile>div{grid-area:t}.tile .go{grid-area:g;align-self:end}
+@media(max-width:600px){.tile{min-height:178px;padding:14px}.tile h3{font-size:20px}.tile p{font-size:13px;line-height:1.35;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:none}.tile .go{display:none}.grid .tile{min-height:0}.grid .tile svg{width:84px;margin-top:10px}.grp{padding-top:22px}.grp h2{font-size:24px;margin-bottom:10px}}
 .tile:hover,.tile:focus-visible{filter:brightness(1.07);outline:none}
 .tile h3{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;line-height:1.05;font-size:clamp(26px,3vw,34px);margin:0;position:relative;z-index:1}
 .tile p{margin:8px 0 0;max-width:19em;position:relative;z-index:1;font-size:15px}
-.tile svg{position:absolute;right:-26px;bottom:-26px;width:52%;max-width:220px;height:auto}
+.tile svg{grid-area:a;position:static;align-self:end;justify-self:end;width:150px;height:auto;margin-top:12px}
 .tile .go{position:relative;z-index:1;font-size:14px;font-weight:600;margin-top:16px}
 .banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#294892;color:#ede7d8;text-decoration:none;min-height:320px;overflow:hidden}
 .banner .btxt{padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
@@ -82,8 +83,8 @@ a{color:inherit}
 .khead img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 4px 14px rgba(9,9,9,.3)}
 .khead h2{font-size:clamp(22px,4vw,28px);margin:0}
 .khead p{margin:4px 0 0;font-size:15px;opacity:.85}
-.ktabs{display:inline-flex;background:rgba(9,9,9,.25);border-radius:999px;padding:3px;margin:18px 0 12px}
-.ktabs button{all:unset;cursor:pointer;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+.ktabs{display:inline-flex;flex-wrap:wrap;background:rgba(9,9,9,.25);border-radius:999px;padding:3px;margin:18px 0 12px}
+.ktabs button{all:unset;cursor:pointer;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13px}
 .ktabs button[aria-selected=true]{background:#ede7d8;color:#090909}
 .ksteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:k}
 @media(max-width:600px){.ksteps{grid-template-columns:minmax(0,1fr)}}
@@ -136,8 +137,9 @@ footer a{color:var(--ink)}
 <section class="keep"><div class="wrap">
   <div class="kcard">
     <div class="khead"><img src="assets/icon-180.png?v=2" alt="" width="64" height="64"><div><h2>Keep the Guide on your phone</h2><p>It opens full screen like an app and works offline.</p></div></div>
-    <div class="ktabs" role="tablist"><button role="tab" aria-selected="true" data-k="ios">iPhone</button><button role="tab" aria-selected="false" data-k="and">Android</button></div>
+    <div class="ktabs" role="tablist"><button role="tab" aria-selected="true" data-k="ios">iPhone · Safari</button><button role="tab" aria-selected="false" data-k="crios">iPhone · Chrome</button><button role="tab" aria-selected="false" data-k="and">Android</button></div>
     <ol class="ksteps" data-k="ios"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg></i><span>Tap <b>Share</b> in your browser</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i><span>Choose <b>Add to Home Screen</b></span></li><li><i><img src="assets/icon-180.png?v=2" alt=""></i><span>Open it from your <b>home screen</b></span></li></ol>
+    <ol class="ksteps" data-k="crios" hidden><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg></i><span>Tap the <b>Share</b> icon in the address bar</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i><span>Scroll and choose <b>Add to Home Screen</b></span></li><li><i><img src="assets/icon-180.png?v=2" alt=""></i><span>Open it from your <b>home screen</b></span></li></ol>
     <ol class="ksteps" data-k="and" hidden><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></i><span>Tap the <b>menu</b> in Chrome</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i><span>Choose <b>Install app</b></span></li><li><i><img src="assets/icon-180.png?v=2" alt=""></i><span>Open it from your <b>home screen</b></span></li></ol>
     <button class="kshare" id="kshare">Share the Guide with a friend</button>
   </div>
@@ -159,7 +161,7 @@ footer a{color:var(--ink)}
 </div></footer>
 <script>
 document.querySelector('.ktabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.ktabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.ksteps').forEach(o=>o.hidden=o.dataset.k!==b.dataset.k)});
-if(/android/i.test(navigator.userAgent))document.querySelector('.ktabs [data-k=and]').click();
+{const ua=navigator.userAgent;const k=/android/i.test(ua)?'and':/CriOS/.test(ua)?'crios':null;if(k)document.querySelector(`.ktabs [data-k=${k}]`).click()}
 document.getElementById('kshare').addEventListener('click',async()=>{const d={title:'The Beit Prod Guide',text:'Free tools from Beit Prod for photographers, collectors and the curious.',url:'https://guide.beitprod.com/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);document.getElementById('kshare').textContent='Link copied'}}catch(_){}});
 </script>
 <script>
