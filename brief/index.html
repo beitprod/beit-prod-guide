@@ -47,13 +47,14 @@ textarea{min-height:110px;line-height:1.5}
 <header class="hero"><div class="wrap">
   <a class="back" href="../">Beit Prod Guide</a>
   <h1>Shoot <span>Brief</span></h1>
-  <p>Concept, moodboard, palette, shot list and call sheet in one place. Build it on your phone, print it or send it to the crew.</p>
+  <p>Concept, moodboard, palette, shot list and call sheet in one place. Build it on your phone, then save a PDF for the crew.</p>
 </div></header>
 
 <nav class="bar no-print"><div class="wrap">
   <select id="pick" aria-label="Your briefs"></select>
   <button id="newB">New brief</button>
-  <button id="print" class="pri">Print or save PDF</button>
+  <button id="pdf" class="pri">Save PDF</button>
+  <button id="print">Print</button>
   <button id="copy">Copy as text</button>
   <button id="del">Delete</button>
   <span id="saved" class="note"></span>
@@ -137,6 +138,10 @@ textarea{min-height:110px;line-height:1.5}
   <h3 style="margin-top:20px">Props, wardrobe and kit</h3>
   <label><textarea id="kit" placeholder="One per line: reflector, 2× C-stands, steamer, linen backdrop…"></textarea></label>
 </section>
+<section class="sec no-print" style="text-align:center">
+  <button id="pdf2" class="pri" style="min-width:220px">Save brief as PDF</button>
+  <p class="note" id="pdfNote" style="margin-top:8px">A branded PDF with your moodboard, palette, shots and call sheet, ready to send to the crew.</p>
+</section>
 </main>
 
 <style>
@@ -152,7 +157,7 @@ textarea{min-height:110px;line-height:1.5}
   .board{grid-template-columns:repeat(4,1fr)}
 }
 </style>
-<footer class="wrap no-print">Briefs and images are saved in this browser only. Use Print to save a PDF you can send. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
+<footer class="wrap no-print">Briefs and images are saved in this browser only. Use Save PDF to send it to your crew. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
 
 <script>
 {
@@ -232,6 +237,40 @@ function picker(){$('#pick').innerHTML=all.map(b=>`<option value="${b.id}"${b.id
 $('#pick').addEventListener('change',e=>{B=all.find(b=>b.id===e.target.value)||all[0];render()});
 $('#newB').addEventListener('click',()=>{B=blank();all.unshift(B);save();render();$('#title').focus()});
 let armed=false;$('#del').addEventListener('click',()=>{if(!armed){armed=true;$('#del').textContent='Tap again to delete';setTimeout(()=>{armed=false;$('#del').textContent='Delete'},3000);return}armed=false;$('#del').textContent='Delete';all=all.filter(b=>b!==B);if(!all.length)all=[blank()];B=all[0];save();render()});
+
+// ---- PDF
+const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+function sheetHTML(imgs,lightRows){const c='#090909',cr='#ede7d8',bu='#82002f',or='#e59122';
+const H=(t)=>`<div style="font:600 22px 'Clash Display',sans-serif;margin:26px 0 10px;color:${bu}">${t}</div>`;
+const pal=B.pal.map(x=>`<div style="flex:1;height:70px;background:${x};border:1px solid rgba(9,9,9,.18);border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:10px;color:${ink(x)}">${x.toUpperCase()}</div>`).join('');
+const im=imgs.map(u=>`<div style="aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#d9d2c2"><img src="${u}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
+const shotsT=B.shots.length?`<table style="width:100%;border-collapse:collapse;font-size:12px">${B.shots.map((x,i)=>`<tr style="border-top:1px solid rgba(9,9,9,.18)"><td style="padding:7px 6px;width:26px;font:600 15px 'Clash Display',sans-serif;color:${or}">${i+1}</td><td style="padding:7px 6px">${esc(x.d)}</td><td style="padding:7px 6px;width:80px">${esc(x.f)}</td><td style="padding:7px 6px;width:60px">${esc(x.l)}</td><td style="padding:7px 6px;width:160px;color:rgba(9,9,9,.65)">${esc(x.n)}</td><td style="padding:7px 6px;width:20px">${x.ok?'✓':''}</td></tr>`).join('')}</table>`:'<div style="color:rgba(9,9,9,.6)">No shots yet.</div>';
+const two=(a,b)=>`<div style="display:flex;gap:6px;font-size:12px;padding:5px 0;border-top:1px solid rgba(9,9,9,.18)"><b style="width:110px;font-weight:600">${a}</b><span>${b}</span></div>`;
+const c1=`<div style="background:${bu};color:${cr};padding:30px 40px 26px"><div style="font-size:12px;letter-spacing:.06em;opacity:.85">SHOOT BRIEF · BEIT PROD GUIDE</div><div style="font:600 40px/1.05 'Clash Display',sans-serif;margin-top:8px">${esc(B.title||'Shoot brief')}</div><div style="font-size:14px;margin-top:8px">${[B.client,B.date,B.format].filter(Boolean).map(esc).join(' · ')}</div></div>`;
+const p1=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif">${c1}<div style="padding:0 40px 30px">${B.concept?H('Concept')+`<div style="font-size:14px;white-space:pre-wrap">${esc(B.concept)}</div>`:''}${imgs.length?H('Moodboard')+`<div style="display:grid;grid-template-columns:repeat(${imgs.length>4?3:Math.max(2,imgs.length)},1fr);gap:8px">${im}</div>`:''}${B.pal.length?H('Palette')+`<div style="display:flex;gap:8px">${pal}</div>`:''}</div></div>`;
+const p2=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif;padding:20px 40px 30px;box-sizing:border-box">${H('Shot list')}${shotsT}${H('Call sheet')}${two('Location',esc(B.loc||'—'))}${two('Crew call',esc(B.call||'—'))}${two('Wrap',esc(B.wrapT||'—'))}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${lightRows.map(([k,v])=>`<div style="background:${bu};color:${cr};border-radius:8px;padding:8px 10px"><div style="font-size:10px;opacity:.8">${k}</div><div style="font:600 16px 'Clash Display',sans-serif">${v}</div></div>`).join('')}</div>${B.sched.some(x=>x.t||x.w)?H('Schedule')+B.sched.filter(x=>x.t||x.w).map(x=>two(esc(x.t),esc(x.w))).join(''):''}${B.crew.some(x=>x.n||x.r)?H('Crew and talent')+B.crew.filter(x=>x.n||x.r).map(x=>two(esc(x.r),esc(x.n)+(x.p?' · '+esc(x.p):''))).join(''):''}${B.kit?H('Props, wardrobe and kit')+`<div style="white-space:pre-wrap;font-size:12px">${esc(B.kit)}</div>`:''}<div style="margin-top:30px;font-size:10px;color:rgba(9,9,9,.55)">Made with the Beit Prod Guide · beitprod.com</div></div>`;
+return p1+p2}
+let busy=false;
+async function makePdf(btn){if(busy)return;busy=true;const old=btn.textContent;btn.textContent='Making PDF…';
+try{await loadJs('../assets/lib/html2canvas.min.js');await loadJs('../assets/lib/jspdf.umd.min.js');
+ const imgs=(await Promise.all(B.imgs.slice(0,9).map(getImg))).filter(Boolean);
+ const lightRows=[...document.querySelectorAll('#light div')].map(d=>[d.querySelector('small').textContent,d.querySelector('b').textContent]);
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px';host.innerHTML=sheetHTML(imgs,lightRows);document.body.appendChild(host);
+ await document.fonts.ready;await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'});const PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight();let first=true;
+ for(const pg of host.querySelectorAll('.pg')){const cv=await html2canvas(pg,{scale:2,backgroundColor:'#ede7d8',useCORS:true});const sliceH=Math.round(cv.width*PH/PW);
+  for(let y=0;y<cv.height-4;y+=sliceH){const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(sliceH,cv.height-y);const x=c.getContext('2d');x.fillStyle='#ede7d8';x.fillRect(0,0,c.width,sliceH);x.drawImage(cv,0,-y);
+   if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,PW,c.height*PW/c.width)}}
+ host.remove();
+ const name=((B.title||'Shoot brief').replace(/[^\w\- ]+/g,'').trim()||'Shoot brief')+' - Beit Prod.pdf';
+ const blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:B.title||'Shoot brief'})}catch(e){if(e.name!=='AbortError')throw e}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+ btn.textContent='PDF ready';setTimeout(()=>btn.textContent=old,2000)}
+catch(e){console.error(e);btn.textContent=old;$('#pdfNote').textContent='Could not make the PDF here. Check your connection and try again, or use Print.'}
+busy=false}
+$('#pdf').addEventListener('click',e=>makePdf(e.currentTarget));$('#pdf2').addEventListener('click',e=>makePdf(e.currentTarget));
+
 $('#print').addEventListener('click',()=>{document.title=(B.title||'Shoot brief')+' · Beit Prod';window.print()});
 $('#copy').addEventListener('click',()=>{const L=[`${B.title||'Shoot brief'}${B.client?' — '+B.client:''}`,`${B.date}${B.format?' · '+B.format:''}`,'',B.concept,'','SHOTS',...B.shots.map((s,i)=>`${i+1}. ${s.d} (${s.f}${s.l?', '+s.l:''})${s.n?' — '+s.n:''}`),'','CALL SHEET',`Location: ${B.loc}`,`Call ${B.call} · Wrap ${B.wrapT}`,...B.sched.map(s=>`${s.t}  ${s.w}`),'','CREW',...B.crew.map(c=>`${c.r}: ${c.n} ${c.p}`),'','KIT',B.kit,'',`Palette: ${B.pal.join(', ')}`];navigator.clipboard.writeText(L.join('\n')).then(()=>{$('#saved').textContent='Copied'},()=>{$('#saved').textContent='Copy blocked by the browser'})});
 
