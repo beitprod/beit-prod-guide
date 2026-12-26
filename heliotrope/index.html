@@ -10,13 +10,13 @@
 <meta property="og:title" content="Heliotrope · Beit Prod Guide">
 <meta property="og:description" content="Sun path, golden hour and blue hour, live on your compass and camera.">
 <meta property="og:url" content="https://guide.beitprod.com/heliotrope/">
-<meta property="og:image" content="https://guide.beitprod.com/assets/og/heliotrope.png?v=2">
+<meta property="og:image" content="https://guide.beitprod.com/assets/og/heliotrope.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Heliotrope · Beit Prod Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Sun path, golden hour and blue hour, live on your compass and camera.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=3">
 <!-- /share -->
 <meta name="claude:search" content="A sun and moon tracker for photographers and planners. It shows the sun's path on a compass dial, sunrise, sunset, golden hour and blue hour times, an elevation chart through the day, moon phase and moonrise, for any location and date. Part of the Beit Prod Guide, a set of free tools. Similar to sun-path and sun-tracker apps.">
 <meta name="theme-color" content="#090909">
@@ -25,10 +25,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Heliotrope">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=3">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:light;--bg:#ede7d8;--panel:rgba(9,9,9,.04);--line:rgba(9,9,9,.14);--ink:#090909;--mute:rgba(9,9,9,.62);--field:rgba(9,9,9,.05);--sun:#e59122;--burg:#82002f;--blue:#294892;--green:#417057}
+:root{color-scheme:light;--bg:#ede7d8;--panel:rgba(9,9,9,.04);--line:rgba(9,9,9,.14);--ink:#090909;--mute:rgba(9,9,9,.62);--field:rgba(9,9,9,.05);--sun:#e59122;--burg:#8F002E;--blue:#294892;--green:#417057}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Area,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:'Clash Display',system-ui,sans-serif;line-height:1.05;margin:0}
@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .face{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 0}
 .face b{color:var(--ink);font-weight:600}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.note{background:rgba(130,0,47,.15);border:1px solid var(--burg);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);margin:12px auto 0;max-width:520px}
+.note{background:rgba(143,0,46,.15);border:1px solid var(--burg);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);margin:12px auto 0;max-width:520px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stat small{display:block;color:var(--mute);font-size:13px}
@@ -270,7 +270,7 @@ function drawDial(){
   ['N','NE','E','SE','S','SW','W','NW'].forEach((t,i)=>{const q=(i*45-st.heading)*rad,rr=R+17;g+=`<text x="${C+rr*Math.sin(q)}" y="${C-rr*Math.cos(q)+4}" text-anchor="middle" font-family="Clash Display, system-ui, sans-serif" font-weight="700" font-size="${i%2?10:14}" fill="${t==='N'?'#e59122':'#ede7d8'}" fill-opacity="${i%2?.6:1}">${t}</text>`});
   for(const so of st.sol){g+=`<path d="${pathD(so.pts)}" fill="none" stroke="#ede7d8" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 4"/>`;let top=so.pts[0];for(const p of so.pts)if(p.alt>top.alt)top=p;if(top.alt>0){const[x,y]=pol(top.az,top.alt);g+=`<text x="${x+10}" y="${y-8}" font-size="9" fill="rgba(237,231,216,.62)">${so.label}</text>`}}
   const ray=(t,col,label)=>{if(!t)return'';const p=sunPos(t,lat,lon),q=(p.az-st.heading)*rad,x=C+R*Math.sin(q),y=C-R*Math.cos(q);return`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/><circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#ede7d8" stroke-width="1"/><text x="${C+(R-22)*Math.sin(q)}" y="${C-(R-22)*Math.cos(q)+3}" text-anchor="middle" font-size="9.5" fill="#ede7d8">${label} ${tm(t)}</text>`};
-  g+=ray(ev.sunrise,'#e59122','Rise')+ray(ev.sunset,'#82002f','Set');
+  g+=ray(ev.sunrise,'#e59122','Rise')+ray(ev.sunset,'#8F002E','Set');
   g+=`<path d="${pathD(S.filter((s,i)=>i%3===0))}" fill="none" stroke="#e59122" stroke-width="3" stroke-linecap="round"/>`;
   for(const s of S){if(s.i%60||s.alt<1)continue;const[x,y]=pol(s.az,s.alt),dx=x-C,dy=y-C,l=Math.hypot(dx,dy)||1;g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#ede7d8"/><text x="${x+dx/l*11}" y="${y+dy/l*11+3}" text-anchor="middle" font-size="9" fill="#ede7d8" fill-opacity=".75">${s.i/60}</text>`}
   if(sun.alt>0.5){const sh=Math.min(R*.9,26/Math.tan(sun.alt*rad)),q=(sun.az+180-st.heading)*rad;g+=`<line x1="${C}" y1="${C}" x2="${C+sh*Math.sin(q)}" y2="${C-sh*Math.cos(q)}" stroke="#090909" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>`}
@@ -305,7 +305,7 @@ function phaseName(p){return p<.03||p>.97?'New moon':p<.22?'Waxing crescent':p<.
 function cards(){
   const ev=st.ev,{lat,lon}=st.loc,az=t=>t?`<small>${Math.round(sunPos(t,lat,lon).az)}° ${dir(sunPos(t,lat,lon).az)}</small>`:'';
   let dayLen=ev.sunrise&&ev.sunset?dur((ev.sunset-ev.sunrise)/6e4):(ev.minAlt>-0.833?'24h sun':'No sunrise');
-  const sun=[['#294892','First light',tm(ev.astroDawn)],['#294892','Dawn',tm(ev.civilDawn)],['#e59122','Sunrise',tm(ev.sunrise)+az(ev.sunrise)],['#090909','Solar noon',tm(ev.noon.ms)+`<small>${ev.noon.alt.toFixed(1)}°</small>`],['#82002f','Sunset',tm(ev.sunset)+az(ev.sunset)],['#294892','Dusk',tm(ev.civilDusk)],['#294892','Last light',tm(ev.astroDusk)],['#417057','Day length',dayLen]];
+  const sun=[['#294892','First light',tm(ev.astroDawn)],['#294892','Dawn',tm(ev.civilDawn)],['#e59122','Sunrise',tm(ev.sunrise)+az(ev.sunrise)],['#090909','Solar noon',tm(ev.noon.ms)+`<small>${ev.noon.alt.toFixed(1)}°</small>`],['#8F002E','Sunset',tm(ev.sunset)+az(ev.sunset)],['#294892','Dusk',tm(ev.civilDusk)],['#294892','Last light',tm(ev.astroDusk)],['#417057','Day length',dayLen]];
   $('#sunRows').innerHTML=sun.map(([c,k,v])=>`<li><span><i class="dot" style="background:${c}"></i>${k}</span><b>${v}</b></li>`).join('');
   const win=(a,b)=>a&&b?`${tm(a)}–${tm(b)}<small>${dur((b-a)/6e4)}</small>`:'—';
   const ph=[['#294892','Morning blue hour',win(ev.civilDawn,ev.blueEndAM)],['#e59122','Morning golden hour',win(ev.blueEndAM,ev.goldEndAM)],['#e59122','Evening golden hour',win(ev.goldStartPM,ev.blueStartPM)],['#294892','Evening blue hour',win(ev.blueStartPM,ev.civilDusk)],['#090909','Harsh light',win(ev.goldEndAM,ev.goldStartPM)]];

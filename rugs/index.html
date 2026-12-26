@@ -10,36 +10,36 @@
 <meta property="og:title" content="Rug Size Guide · Beit Prod Guide">
 <meta property="og:description" content="The right rug size for your living room, dining table or bed, drawn to scale.">
 <meta property="og:url" content="https://guide.beitprod.com/rugs/">
-<meta property="og:image" content="https://guide.beitprod.com/assets/og/rugs.png?v=2">
+<meta property="og:image" content="https://guide.beitprod.com/assets/og/rugs.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rug Size Guide · Beit Prod Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="The right rug size for your living room, dining table or bed, drawn to scale.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=3">
 <!-- /share -->
 <meta name="claude:search" content="Rug Size Guide, a free tool in the Beit Prod Guide. Choose a living room, dining room or bedroom, enter the room and furniture sizes, and it recommends a standard rug size and draws the plan to scale, flagging rugs that are too small or too big.">
-<meta name="theme-color" content="#82002f">
+<meta name="theme-color" content="#8F002E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rugs">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=3">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/app.css">
-<style>:root{--acc:#82002f}</style>
+<style>:root{--acc:#8F002E}</style>
 </head>
 <body>
 
 <style>
-.hero{background:#82002f}
+.hero{background:#8F002E}
 .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .ctl h3{font-size:16px;margin:16px 0 8px}.ctl>h3:first-child{margin-top:0}
-.chips button[aria-pressed=true]{background:#82002f;border-color:#82002f;color:#ede7d8}
+.chips button[aria-pressed=true]{background:#8F002E;border-color:#8F002E;color:#ede7d8}
 .plan{background:#ede7d8;border:1px solid var(--line);border-radius:20px;overflow:hidden;position:sticky;top:12px}
 .plan svg{display:block;width:100%;height:auto;max-height:62vh}
-.verdict{padding:16px;background:#82002f;color:#ede7d8}
+.verdict{padding:16px;background:#8F002E;color:#ede7d8}
 .verdict small{display:block;font-size:13px;opacity:.8}
 .verdict b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,7vw,42px);line-height:1;display:block;margin-top:4px}
 .verdict p{margin:8px 0 0}
@@ -83,9 +83,9 @@ const $=s=>document.querySelector(s);
 
 const SZ=[[120,170],[160,230],[200,250],[200,300],[250,350],[300,400],[150,0],[200,0],[250,0]];// [w,l]; l=0 round
 const BEDS=[['Single',90,200],['Double',140,200],['Queen',160,200],['King',180,200],['Super king',200,200]];
-const RULES={living:[['15 cm','Let the rug run at least this far past each end of the sofa.','#82002f'],['Front legs','At minimum, the sofa’s front legs sit on the rug.','#417057'],['30–60 cm','Leave a band of bare floor between rug and walls.','#294892']],
-dining:[['60–75 cm','Beyond the table on every side, so chairs stay on the rug when pulled out.','#82002f'],['Same shape','Round table, round rug. Rectangular table, rectangular rug.','#417057'],['Low pile','Flat or short pile lets chairs slide.','#294892']],
-bed:[['50 cm+','Of rug showing on each side of the bed.','#82002f'],['Two thirds','Slide the rug under the lower two thirds of the bed, clear of the bedside tables.','#417057'],['Sideways','A rectangle runs across the bed, its long side wider than the bed.','#294892']]};
+const RULES={living:[['15 cm','Let the rug run at least this far past each end of the sofa.','#8F002E'],['Front legs','At minimum, the sofa’s front legs sit on the rug.','#417057'],['30–60 cm','Leave a band of bare floor between rug and walls.','#294892']],
+dining:[['60–75 cm','Beyond the table on every side, so chairs stay on the rug when pulled out.','#8F002E'],['Same shape','Round table, round rug. Rectangular table, rectangular rug.','#417057'],['Low pile','Flat or short pile lets chairs slide.','#294892']],
+bed:[['50 cm+','Of rug showing on each side of the bed.','#8F002E'],['Two thirds','Slide the rug under the lower two thirds of the bed, clear of the bedside tables.','#417057'],['Sideways','A rectangle runs across the bed, its long side wider than the bed.','#294892']]};
 let S={room:'living',sw:220,sd:95,tl:200,tw:100,round:false,bed:2,pick:-1};
 function furn(){const r=S.room;let h='';
 if(r==='living')h=`<h3>Sofa</h3><div class="row"><label>Sofa width (cm)<input data-k="sw" inputmode="numeric" value="${S.sw}"></label><label>Sofa depth (cm)<input data-k="sd" inputmode="numeric" value="${S.sd}"></label></div>`;
@@ -125,7 +125,7 @@ if(S.room==='bed'){const b=BEDS[S.bed];furnSvg=`<rect x="${cx-b[1]/2}" y="${P+4}
 let rug='';
 if(z){const round=!z[1];const long=Math.max(z[0],z[1]||z[0]),short=Math.min(z[0],z[1]||z[0]);
  let w=long,h=short;if(S.room==='dining'&&!S.round&&S.tl<S.tw){w=short;h=long}
- const col=st[idx]==='ok'?'#82002f':st[idx]==='small'?'#e59122':'#090909';
+ const col=st[idx]==='ok'?'#8F002E':st[idx]==='small'?'#e59122':'#090909';
  rug=round?`<circle cx="${cx}" cy="${rugCy}" r="${z[0]/2}" fill="${col}"/><circle cx="${cx}" cy="${rugCy}" r="${z[0]/2-14}" fill="none" stroke="#ede7d8" stroke-width="3" opacity=".6"/>`:`<rect x="${cx-w/2}" y="${rugCy-h/2}" width="${w}" height="${h}" fill="${col}"/><rect x="${cx-w/2+14}" y="${rugCy-h/2+14}" width="${w-28}" height="${h-28}" fill="none" stroke="#ede7d8" stroke-width="3" opacity=".6"/>`}
 $('#plan').setAttribute('viewBox',`0 0 ${RW+P*2} ${RL+P*2}`);$('#plan').innerHTML=s+rug+furnSvg;
 const n=need();
@@ -133,7 +133,7 @@ const v=$('#verdict');
 if(best<0&&idx<0){v.innerHTML=`<small>Recommended</small><b>Made to measure</b><p>No standard size fits this room and furniture. A custom rug, or a smaller room layout, is the answer.</p>`;return}
 const z2=SZ[idx],lab=z2[1]?z2[0]+' × '+z2[1]+' cm':'Round, '+z2[0]+' cm';
 const why=st[idx]==='ok'?(idx===best?'The smallest standard size that does the job.':'This size works too.'):st[idx]==='small'?`Too small: you want at least ${n.l?n.w+' × '+n.l:n.w} cm here.`:'Too big for the room: leave at least 30 cm of floor around it.';
-v.style.background=st[idx]==='ok'?'#82002f':st[idx]==='small'?'#e59122':'#090909';v.style.color=st[idx]==='small'?'#090909':'#ede7d8';
+v.style.background=st[idx]==='ok'?'#8F002E':st[idx]==='small'?'#e59122':'#090909';v.style.color=st[idx]==='small'?'#090909':'#ede7d8';
 v.innerHTML=`<small>${idx===best?'Recommended':'You picked'}</small><b>${lab}</b><p>${why}</p>`;
 $('#rules').innerHTML=RULES[S.room].map(r=>`<div class="rule" style="background:${r[2]}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

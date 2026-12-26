@@ -10,20 +10,20 @@
 <meta property="og:title" content="Light Meter · Beit Prod Guide">
 <meta property="og:description" content="Meter a scene with your phone and get aperture and shutter settings for your film.">
 <meta property="og:url" content="https://guide.beitprod.com/meter/">
-<meta property="og:image" content="https://guide.beitprod.com/assets/og/meter.png?v=2">
+<meta property="og:image" content="https://guide.beitprod.com/assets/og/meter.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Light Meter · Beit Prod Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Meter a scene with your phone and get aperture and shutter settings for your film.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=3">
 <!-- /share -->
 <meta name="claude:search" content="Light Meter, a free photography tool in the Beit Prod Guide. It meters a scene through the phone camera where the browser allows, or from a scene guide, and shows matching aperture and shutter speed pairs for the chosen film speed, with ND filter and exposure compensation, hold, and calibration.">
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=3">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/app.css">
 <style>:root{--acc:#e59122}.hero{background:#090909;border-bottom:1px solid var(--line)}.hero h1 span{color:var(--sun)}.pri{color:#090909}</style>
@@ -119,7 +119,7 @@ details.more{margin-top:12px}details.more summary{cursor:pointer;font-weight:600
         <span class="seg"><button class="pill" data-md="spot" aria-pressed="true">Spot</button><button class="pill" data-md="avg" aria-pressed="false">Average</button></span>
       </div>
       <div class="start" id="start">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#090909" stroke="#ede7d8" stroke-width="3"/><path d="M50 50 L94.0 50.0 A44 44 0 0 1 72.0 88.1Z" fill="#e59122" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 88.1 A44 44 0 0 1 28.0 88.1Z" fill="#82002f" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 88.1 A44 44 0 0 1 6.0 50.0Z" fill="#417057" transform="rotate(12 50 50)"/><path d="M50 50 L6.0 50.0 A44 44 0 0 1 28.0 11.9Z" fill="#294892" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 11.9 A44 44 0 0 1 72.0 11.9Z" fill="#ede7d8" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 11.9 A44 44 0 0 1 94.0 50.0Z" fill="#e59122" transform="rotate(12 50 50)"/><circle cx="50" cy="50" r="16" fill="#090909"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#090909" stroke="#ede7d8" stroke-width="3"/><path d="M50 50 L94.0 50.0 A44 44 0 0 1 72.0 88.1Z" fill="#e59122" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 88.1 A44 44 0 0 1 28.0 88.1Z" fill="#8F002E" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 88.1 A44 44 0 0 1 6.0 50.0Z" fill="#417057" transform="rotate(12 50 50)"/><path d="M50 50 L6.0 50.0 A44 44 0 0 1 28.0 11.9Z" fill="#294892" transform="rotate(12 50 50)"/><path d="M50 50 L28.0 11.9 A44 44 0 0 1 72.0 11.9Z" fill="#ede7d8" transform="rotate(12 50 50)"/><path d="M50 50 L72.0 11.9 A44 44 0 0 1 94.0 50.0Z" fill="#e59122" transform="rotate(12 50 50)"/><circle cx="50" cy="50" r="16" fill="#090909"/></svg>
         <p>Live metering through your camera. Tap the frame to meter any spot, and see the light mapped in zones.</p>
         <button id="go" class="pri">Start the meter</button>
       </div>
@@ -269,8 +269,8 @@ let src='';
 $('#xuse').addEventListener('click',()=>{ev=Math.log2(S.xap*S.xap/S.xsh)-Math.log2(S.xiso/100)+S.xoff;src=`from digital: f/${S.xap} · ${sn(S.xsh)} · ISO ${S.xiso}`;held=true;if(typeof cam!=='undefined'&&cam.srcObject)cam.pause();const h=$('#hold');if(h){h.setAttribute('aria-pressed',true);h.textContent='Held'}$('#xmsg').textContent='Using your digital reading. Tap HOLD on the meter, or pick a light, to go back to live.';pairs();$('#main3').scrollIntoView({behavior:'smooth',block:'center'})});
 let ev=null,held=false,running=false,absolute=false;
 const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X'];
-const ZC=[[9,9,9],[20,32,74],[41,72,146],[47,94,87],[65,112,87],[237,231,216],[240,190,110],[229,145,34],[175,60,40],[130,0,47],[130,0,47]];
-$('#zkey').innerHTML=ZC.map((c,i)=>`<div style="background:rgb(${c});color:${i>=5&&i<=7?'#090909':'#ede7d8'}${i===10?';background-image:repeating-linear-gradient(45deg,#82002f 0 4px,#ede7d8 4px 8px)':''}">${ROMAN[i]}</div>`).join('');
+const ZC=[[9,9,9],[20,32,74],[41,72,146],[47,94,87],[65,112,87],[237,231,216],[240,190,110],[229,145,34],[175,60,40],[143,0,46],[143,0,46]];
+$('#zkey').innerHTML=ZC.map((c,i)=>`<div style="background:rgb(${c});color:${i>=5&&i<=7?'#090909':'#ede7d8'}${i===10?';background-image:repeating-linear-gradient(45deg,#8F002E 0 4px,#ede7d8 4px 8px)':''}">${ROMAN[i]}</div>`).join('');
 setupUI();
 const fmtEV=v=>{const r=Math.round(v*3)/3,w=Math.trunc(r),f=Math.round(Math.abs(r-w)*3);return 'EV '+(r<0&&w===0?'-':'')+w+(f===1?'⅓':f===2?'⅔':'')};
 function scenes(){const h=SCENES.map(([v,a,b],i)=>`<button data-i="${i}" aria-pressed="${S.scene===i}">${a}<small>${b} · EV ${v}</small></button>`).join('');$('#scenes').innerHTML=h;
@@ -314,7 +314,7 @@ function tick(t){loop=requestAnimationFrame(tick);if(held||!cam.videoWidth)retur
  const hist=new Array(11).fill(0);
  for(let i=0,j=0;j<n;i+=4,j++){const clip=d[i]>250&&d[i+1]>250&&d[i+2]>250;let z=clip?10:Math.round(5+Math.log2((Lp[j]+1e-4)/ref));z=z<0?0:z>10?10:z;hist[z]++;let c=ZC[z];if(z===10&&((j%W+(j/W|0))&4))c=ZC[5];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}
  zx.putImageData(img,0,0);
- const mx=Math.max(...hist,1);$('#hist').innerHTML=hist.map((v,i)=>`<i style="height:${Math.max(6,v/mx*100)}%;background:rgb(${ZC[i]});${i===10?'background-image:repeating-linear-gradient(45deg,#82002f 0 3px,#ede7d8 3px 6px)':''}"></i>`).join('');
+ const mx=Math.max(...hist,1);$('#hist').innerHTML=hist.map((v,i)=>`<i style="height:${Math.max(6,v/mx*100)}%;background:rgb(${ZC[i]});${i===10?'background-image:repeating-linear-gradient(45deg,#8F002E 0 3px,#ede7d8 3px 6px)':''}"></i>`).join('');
  const zone=Math.max(0,Math.min(10,Math.round(5+rel)));$('#ringLab').textContent=`Zone ${ROMAN[zone]} · ${Math.abs(rel)<0.05?'±0':(rel>0?'+':'−')+Math.abs(rel).toFixed(1)}`;
  // exposure value
  let e=null;

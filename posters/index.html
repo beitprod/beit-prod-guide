@@ -10,23 +10,23 @@
 <meta property="og:title" content="Poster Dating Guide · Beit Prod Guide">
 <meta property="og:description" content="Original, re-release or reprint? Size, NSS numbers and the tells.">
 <meta property="og:url" content="https://guide.beitprod.com/posters/">
-<meta property="og:image" content="https://guide.beitprod.com/assets/og/posters.png?v=2">
+<meta property="og:image" content="https://guide.beitprod.com/assets/og/posters.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Poster Dating Guide · Beit Prod Guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Original, re-release or reprint? Size, NSS numbers and the tells.">
-<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://guide.beitprod.com/assets/icon-32.png?v=3">
 <!-- /share -->
 <meta name="claude:search" content="Poster Dating Guide, a free collecting tool in the Beit Prod Guide for original vintage film posters. It identifies poster formats by size, decodes National Screen Service numbers, and runs an original-or-reprint checklist, with a glossary of collector terms. Dark interface with burgundy accents.">
 <meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/icon-180.png?v=2">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?v=3">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/app.css">
-<style>:root{--acc:#82002f}</style>
+<style>:root{--acc:#8F002E}</style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -88,10 +88,10 @@
 .loupes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .loupes button{all:unset;box-sizing:border-box;width:calc(33.3% - 7px);cursor:pointer;display:grid;gap:8px;justify-items:center;text-align:center;font-size:15px;font-weight:600;padding:10px;border-radius:18px}
 @media(min-width:701px){.loupes button{width:calc(20% - 8px)}}
-.loupes button[aria-pressed=true]{background:rgba(130,0,47,.12)}
+.loupes button[aria-pressed=true]{background:rgba(143,0,46,.12)}
 .loupes button:focus-visible{outline:2px solid #e59122}
 .loupes svg{width:100%;max-width:150px;aspect-ratio:1;border-radius:50%;border:6px solid #090909;box-shadow:0 0 0 3px #ede7d8,0 0 0 6px #090909}
-.lOut{margin-top:14px;border-radius:18px;padding:18px;background:#82002f;color:#ede7d8}
+.lOut{margin-top:14px;border-radius:18px;padding:18px;background:#8F002E;color:#ede7d8}
 .lOut b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:22px;display:block}
 .lOut p{margin:6px 0 0}
 .gl details{border-top:1px solid var(--line);padding:12px 0}.gl details:last-child{border-bottom:1px solid var(--line)}
@@ -123,7 +123,7 @@
 .check{display:grid;gap:8px}
 .check button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;text-align:left;border-radius:14px;padding:12px 14px;align-items:start}
 .check button::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);margin-top:1px}
-.check button[aria-pressed=true]{border-color:var(--burg);background:rgba(130,0,47,.25)}
+.check button[aria-pressed=true]{border-color:var(--burg);background:rgba(143,0,46,.25)}
 .check button[aria-pressed=true]::before{background:var(--burg);border-color:var(--burg)}
 .check small{display:none;color:var(--mute);font-size:14px}.check button[aria-pressed=true] small{display:block}
 .check button{min-height:0;padding:10px 14px}
@@ -196,7 +196,7 @@ const GL=[['Advance or teaser','Released before the main campaign, often with mi
 $('#gl').innerHTML=GL.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
 
 // anatomy
-const C={bg:'#ede7d8',or:'#e59122',bu:'#82002f',bk:'#090909',bl:'#294892',gr:'#417057'};
+const C={bg:'#ede7d8',or:'#e59122',bu:'#8F002E',bk:'#090909',bl:'#294892',gr:'#417057'};
 const ART=`<rect x="0" y="0" width="400" height="607" fill="${C.bg}"/>
 <rect x="24" y="24" width="352" height="380" fill="${C.or}"/><circle cx="200" cy="200" r="110" fill="${C.bu}"/><rect x="24" y="300" width="352" height="104" fill="${C.bk}"/>
 <rect x="40" y="420" width="320" height="34" fill="${C.bk}"/>
@@ -231,11 +231,11 @@ $('#rOut').innerHTML=rs<0?`<p class="mute">Pair this with the NSS number for a t
 $('#rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rs=+b.dataset.i===rs?-1:+b.dataset.i;rate()});rate();
 // loupe
 function dots(kind){let o='';const R=(a)=>{let x=Math.sin(a*12.9898)*43758.5453;return x-Math.floor(x)};
-if(kind==='offset'){const sets=[['#294892',15],['#82002f',75],['#e59122',0]];for(const[c,ang] of sets){const a=ang*Math.PI/180;for(let i=-8;i<9;i++)for(let j=-8;j<9;j++){const x=50+(i*Math.cos(a)-j*Math.sin(a))*9,y=50+(i*Math.sin(a)+j*Math.cos(a))*9;if(x>-5&&x<105&&y>-5&&y<105)o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${c}" opacity=".85"/>`}}}
-if(kind==='inkjet'){const cs=['#294892','#82002f','#e59122','#090909'];for(let i=0;i<700;i++)o+=`<circle cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+999)*100).toFixed(1)}" r="${(0.8+R(i+77)*0.9).toFixed(2)}" fill="${cs[i%4]}"/>`}
-if(kind==='litho'){o+=`<rect width="100" height="100" fill="#e59122" opacity=".55"/>`;for(let i=0;i<260;i++)o+=`<ellipse cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+500)*100).toFixed(1)}" rx="${(1+R(i+3)*3.5).toFixed(1)}" ry="${(0.8+R(i+9)*2.5).toFixed(1)}" fill="#82002f" opacity="${(0.35+R(i+5)*0.5).toFixed(2)}"/>`}
-if(kind==='screen'){o+=`<rect width="100" height="100" fill="#e59122"/><path d="M-5 70 L55 10 L105 60 L105 105 L-5 105Z" fill="#82002f"/><path d="M30 105 L75 40 L105 75 V105Z" fill="#294892"/>`}
-if(kind==='pixel'){const cs=['#e59122','#c97a1a','#82002f','#294892'];for(let i=0;i<10;i++)for(let j=0;j<10;j++)o+=`<rect x="${i*10}" y="${j*10}" width="10.4" height="10.4" fill="${cs[Math.floor(R(i*10+j)*4)]}"/>`}
+if(kind==='offset'){const sets=[['#294892',15],['#8F002E',75],['#e59122',0]];for(const[c,ang] of sets){const a=ang*Math.PI/180;for(let i=-8;i<9;i++)for(let j=-8;j<9;j++){const x=50+(i*Math.cos(a)-j*Math.sin(a))*9,y=50+(i*Math.sin(a)+j*Math.cos(a))*9;if(x>-5&&x<105&&y>-5&&y<105)o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${c}" opacity=".85"/>`}}}
+if(kind==='inkjet'){const cs=['#294892','#8F002E','#e59122','#090909'];for(let i=0;i<700;i++)o+=`<circle cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+999)*100).toFixed(1)}" r="${(0.8+R(i+77)*0.9).toFixed(2)}" fill="${cs[i%4]}"/>`}
+if(kind==='litho'){o+=`<rect width="100" height="100" fill="#e59122" opacity=".55"/>`;for(let i=0;i<260;i++)o+=`<ellipse cx="${(R(i)*100).toFixed(1)}" cy="${(R(i+500)*100).toFixed(1)}" rx="${(1+R(i+3)*3.5).toFixed(1)}" ry="${(0.8+R(i+9)*2.5).toFixed(1)}" fill="#8F002E" opacity="${(0.35+R(i+5)*0.5).toFixed(2)}"/>`}
+if(kind==='screen'){o+=`<rect width="100" height="100" fill="#e59122"/><path d="M-5 70 L55 10 L105 60 L105 105 L-5 105Z" fill="#8F002E"/><path d="M30 105 L75 40 L105 75 V105Z" fill="#294892"/>`}
+if(kind==='pixel'){const cs=['#e59122','#c97a1a','#8F002E','#294892'];for(let i=0;i<10;i++)for(let j=0;j<10;j++)o+=`<rect x="${i*10}" y="${j*10}" width="10.4" height="10.4" fill="${cs[Math.floor(R(i*10+j)*4)]}"/>`}
 return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ede7d8"/>${o}</svg>`}
 const LP=[['offset','Neat dot rosettes','Offset printing, the usual method for posters from the mid-century on. Expected on originals, but modern reproductions use it too, so judge it with the paper and folds.'],
 ['litho','Soft, grainy ink','Older lithography, typical of earlier posters before about the 1950s. Hard to fake convincingly.'],
@@ -244,7 +244,7 @@ const LP=[['offset','Neat dot rosettes','Offset printing, the usual method for p
 ['pixel','Squares or a blurry grid','A low-resolution scan. A reproduction, however old it looks.']];
 let ls=-1;
 function loupe(){$('#loupes').innerHTML=LP.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===ls}">${dots(l[0])}<span>${l[1]}</span></button>`).join('');
-const v=ls<0?['Tap the closest match','A cheap 10× loupe is the most useful tool a poster collector can carry.']:[LP[ls][1],LP[ls][2]];$('#lOut').innerHTML=`<b>${v[0]}</b><p>${v[1]}</p>`;$('#lOut').style.background=ls<0?'#82002f':ls>=3?'#090909':ls===0?'#294892':'#417057'}
+const v=ls<0?['Tap the closest match','A cheap 10× loupe is the most useful tool a poster collector can carry.']:[LP[ls][1],LP[ls][2]];$('#lOut').innerHTML=`<b>${v[0]}</b><p>${v[1]}</p>`;$('#lOut').style.background=ls<0?'#8F002E':ls>=3?'#090909':ls===0?'#294892':'#417057'}
 $('#loupes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ls=+b.dataset.i===ls?-1:+b.dataset.i;loupe()});loupe();
 
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
