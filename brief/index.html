@@ -40,6 +40,11 @@
 .sec h2{display:flex;align-items:baseline;gap:10px}
 .sec h2 small{font-family:Area,system-ui,sans-serif;font-size:14px;color:var(--mute);font-weight:400}
 textarea{min-height:110px;line-height:1.5}
+.tf{display:flex;align-items:center;height:46px;margin-top:4px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:0 10px;overflow:hidden}
+.tf input{-webkit-appearance:none;appearance:none;box-sizing:border-box;flex:1;width:100%;min-width:0;height:44px!important;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-size:16px;line-height:44px;text-align:left}
+.tf input::-webkit-date-and-time-value{text-align:left;margin:0}
+.tf input::-webkit-calendar-picker-indicator{display:none}
+.tf:focus-within{outline:2px solid var(--sun);outline-offset:2px}.tf input:focus-visible{outline:0}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 </style>
 </head>
@@ -66,7 +71,7 @@ textarea{min-height:110px;line-height:1.5}
   <div class="f2">
     <label>Project<input id="title" placeholder="Beit Prod — campaign"></label>
     <label>Client<input id="client" placeholder="Client or brand"></label>
-    <label>Date<input id="date" type="date"></label>
+    <label>Date<div class="tf"><input id="date" type="date"></div></label>
     <label>Format<input id="format" placeholder="Medium format, 6×7 · Portra 400"></label>
   </div>
   <label style="margin-top:12px">Concept<textarea id="concept" placeholder="The idea in a few lines: story, mood, references, what success looks like."></textarea></label>
@@ -98,7 +103,7 @@ textarea{min-height:110px;line-height:1.5}
 .shots .ok{width:44px;text-align:center}
 .shots .ok input{width:22px;height:22px;min-height:0;accent-color:var(--green);margin-top:9px}
 .shots .x button{min-height:40px;padding:6px 10px}
-@media(max-width:640px){.shots thead{display:none}.shots tbody{display:block}.shots tr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.shots td{border:0;padding:0;display:block}.shots td.n{width:28px;padding-top:0}.shots td.n{order:1}.shots td.d{order:2;flex:1 1 calc(100% - 90px)}.shots td.ok{order:3;width:40px;text-align:center}.shots td.ok input{margin:0}.shots td.fr{order:4;flex:1 1 55%}.shots td.ln{order:5;flex:1 1 35%}.shots td.nt{order:6;flex:1 1 calc(100% - 50px)}.shots td.x{order:7;width:40px}}
+@media(max-width:899px){.shots thead{display:none}.shots tbody{display:block}.shots tr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.shots td{border:0;padding:0;display:block}.shots td.n{width:28px;padding-top:0}.shots td.n{order:1}.shots td.d{order:2;flex:1 1 calc(100% - 90px)}.shots td.ok{order:3;width:40px;text-align:center}.shots td.ok input{margin:0}.shots td.fr{order:4;flex:1 1 55%}.shots td.ln{order:5;flex:1 1 35%}.shots td.nt{order:6;flex:1 1 calc(100% - 50px)}.shots td.x{order:7;width:40px}}
 </style>
 <section class="sec">
   <h2>Shot list <small id="prog"></small></h2>
@@ -123,17 +128,20 @@ textarea{min-height:110px;line-height:1.5}
 .light b{font-family:"Clash Display",system-ui,sans-serif;font-size:15px;font-weight:600;white-space:nowrap}
 .xb{width:40px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;border-radius:12px}
 .cs input:not([type=checkbox]),.cs select{height:46px}
-.tl input[type=time],.ppl input[type=time]{padding-left:10px;padding-right:6px}
-.tl input[type=time]::-webkit-calendar-picker-indicator,.ppl input[type=time]::-webkit-calendar-picker-indicator{display:none}
+.tl .tf{margin-top:0}
+.tl .tf,.ppl .tf{padding:0 9px}
 .tl .xb{width:32px}
-.tl .r{display:grid;grid-template-columns:104px 1fr 32px;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.tl .r{display:grid;grid-template-columns:114px 1fr 32px;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
 .tl .r:first-child,.ppl .p:first-child{border-top:0;padding-top:0}
-.tl textarea{min-height:44px;height:44px;resize:none;overflow:hidden;line-height:1.4;padding:10px 12px;display:block}
+.tl textarea{min-height:46px;height:46px;resize:none;overflow:hidden;line-height:1.4;padding:10px 12px;display:block}
 .ppl .p{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .ppl .a,.ppl .b{display:grid;gap:8px;align-items:end}
-.ppl .a{grid-template-columns:1fr 112px 40px}
+.ppl .a{grid-template-columns:1fr 124px 28px;column-gap:6px}
+.ppl .xb{width:28px}
 .ppl .b{grid-template-columns:9fr 11fr}
 .ppl input{padding-left:10px;padding-right:10px}
+@media(max-width:374px){.ppl .a{grid-template-columns:1fr 116px 28px}.ppl .b{grid-template-columns:1fr}}
+@media(max-width:340px){.ppl .a{grid-template-columns:1fr 28px}.ppl .l-r{grid-column:1/-1}}
 .ppl label{font-size:12px}
 .more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .more button{padding:8px 14px;min-height:40px;font-size:15px}
@@ -144,12 +152,12 @@ textarea{min-height:110px;line-height:1.5}
 .kit .i span{padding:8px 0;overflow-wrap:anywhere}
 .kit .i.ok span{color:var(--mute);text-decoration:line-through}
 .kit .add{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
-@media(min-width:760px){
+@media(min-width:900px){
   .cs .card{padding:20px}
   .day{grid-template-columns:2fr 1fr 1fr 1.3fr}.day .w{grid-column:auto}
   .light{grid-template-columns:repeat(6,1fr)}.light b{font-size:18px}
   .tl .r{grid-template-columns:120px 1fr 32px}
-  .ppl .p{grid-template-columns:1fr 1.3fr 1fr 130px 40px;align-items:end}.ppl .a,.ppl .b{display:contents}.ppl .l-r{order:1}.ppl .l-n{order:2}.ppl .l-p{order:3}.ppl .l-c{order:4}.ppl .xb{order:5}
+  .ppl .p{grid-template-columns:1fr 1.3fr 1fr 130px 40px;align-items:end}.ppl .a,.ppl .b{display:contents}.ppl .l-r{order:1}.ppl .l-n{order:2}.ppl .l-p{order:3}.ppl .l-c{order:4}.ppl .xb{order:5;width:40px}
   .more .note{flex:none;margin-right:4px}
   .kit{grid-template-columns:repeat(3,1fr);gap:24px}
 }
@@ -161,8 +169,8 @@ textarea{min-height:110px;line-height:1.5}
       <div class="cs-h"><span class="k">1</span><h3>The day</h3><small id="dayD"></small></div>
       <div class="day">
         <label class="w">Location<input id="loc" placeholder="Beit Prod HQ, Al Quoz 1"></label>
-        <label>Crew call<input id="call" type="time" value="07:00"></label>
-        <label>Wrap<input id="wrapT" type="time" value="13:00"></label>
+        <label>Crew call<div class="tf"><input id="call" type="time" value="07:00"></div></label>
+        <label>Wrap<div class="tf"><input id="wrapT" type="time" value="13:00"></div></label>
         <label class="w">Light for<select id="city"></select></label>
       </div>
       <div class="light" id="light"></div>
@@ -176,7 +184,7 @@ textarea{min-height:110px;line-height:1.5}
     <div class="card">
       <div class="cs-h"><span class="k">3</span><h3>Crew and talent</h3><small id="crewN"></small></div>
       <div class="ppl" id="crew"></div>
-      <div class="more no-print"><span class="note">Add</span><button data-c="">A person</button><button data-c="Assistant">Assistant</button><button data-c="Stylist">Stylist</button><button data-c="Hair and make-up">Hair and make-up</button><button data-c="Model">Model</button><button data-c="Producer">Producer</button></div>
+      <div class="more no-print"><span class="note">Add</span><button data-c="">A person</button><button data-c="Assistant">Assistant</button><button data-c="Stylist">Stylist</button><button data-c="Hair">Hair</button><button data-c="Make-up">Make-up</button><button data-c="Model">Model</button><button data-c="Producer">Producer</button></div>
     </div>
     <div class="card">
       <div class="cs-h"><span class="k">4</span><h3>Props, wardrobe and kit</h3><small id="kitN"></small></div>
@@ -202,6 +210,7 @@ textarea{min-height:110px;line-height:1.5}
   footer{display:none}
   .board{grid-template-columns:repeat(4,1fr)}
   .cs .card{border:0;padding:0;background:none}
+  .tf{border:0;padding:0;background:none;height:auto}
 }
 </style>
 <footer class="wrap no-print">Briefs and images are saved in this browser only. Use Save PDF to send it to your crew. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
@@ -276,14 +285,14 @@ function light(){const c=CITIES[B.city]||CITIES[0];const [y,m,dd]=(B.date||today
  $('#map').innerHTML=`Light times are local to ${c[0]}. `+(B.loc?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(B.loc)}">Open the location in maps</a> · `:'')+`<a href="../heliotrope/">Plan the angles in Heliotrope</a>`}
 
 // schedule, crew and kit
-const grow=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'};
+const grow=el=>{el.style.height='auto';el.style.height=Math.max(46,el.scrollHeight+2)+'px'};
 const sortS=()=>B.sched.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
 const KG=[['props','Props','Add a prop'],['wardrobe','Wardrobe','Add a wardrobe piece'],['kit','Kit','Add kit']];
 function lists(){
-$('#sched').innerHTML=B.sched.map((s,i)=>`<div class="r" data-l="sched" data-i="${i}"><input type="time" data-k="t" value="${esc(s.t)}" aria-label="Time"><textarea rows="1" data-k="w" placeholder="What happens" aria-label="Activity">${esc(s.w)}</textarea><button class="xb no-print" data-rm aria-label="Remove from schedule">✕</button></div>`).join('')||'<p class="note" style="margin:0">Nothing scheduled yet.</p>';
+$('#sched').innerHTML=B.sched.map((s,i)=>`<div class="r" data-l="sched" data-i="${i}"><div class="tf"><input type="time" data-k="t" value="${esc(s.t)}" aria-label="Time"></div><textarea rows="1" data-k="w" placeholder="What happens" aria-label="Activity">${esc(s.w)}</textarea><button class="xb no-print" data-rm aria-label="Remove from schedule">✕</button></div>`).join('')||'<p class="note" style="margin:0">Nothing scheduled yet.</p>';
 $('#sched').querySelectorAll('textarea').forEach(grow);
 $('#schedN').textContent=B.call&&B.wrapT?`${B.call} to ${B.wrapT}`:'';
-$('#crew').innerHTML=B.crew.map((s,i)=>`<div class="p" data-l="crew" data-i="${i}"><div class="a"><label class="l-r">Role<input data-k="r" value="${esc(s.r)}" placeholder="Role"></label><label class="l-c">Call<input type="time" data-k="c" value="${esc(s.c||B.call||'')}"></label><button class="xb no-print" data-rm aria-label="Remove person">✕</button></div><div class="b"><label class="l-n">Name<input data-k="n" value="${esc(s.n)}" placeholder="Name" autocomplete="off"></label><label class="l-p">Phone<input data-k="p" value="${esc(s.p)}" placeholder="Phone" inputmode="tel" autocomplete="off"></label></div></div>`).join('')||'<p class="note" style="margin:0">No one added yet.</p>';
+$('#crew').innerHTML=B.crew.map((s,i)=>`<div class="p" data-l="crew" data-i="${i}"><div class="a"><label class="l-r">Role<input data-k="r" value="${esc(s.r)}" placeholder="Role"></label><label class="l-c">Call<div class="tf"><input type="time" data-k="c" value="${esc(s.c||B.call||'')}"></div></label><button class="xb no-print" data-rm aria-label="Remove person">✕</button></div><div class="b"><label class="l-n">Name<input data-k="n" value="${esc(s.n)}" placeholder="Name" autocomplete="off"></label><label class="l-p">Phone<input data-k="p" value="${esc(s.p)}" placeholder="Phone" inputmode="tel" autocomplete="off"></label></div></div>`).join('')||'<p class="note" style="margin:0">No one added yet.</p>';
 $('#crewN').textContent=B.crew.length?(B.crew.length===1?'1 person':B.crew.length+' people'):'';
 $('#kit').innerHTML=KG.map(([g,name,ph])=>`<div data-g="${g}"><h4>${name}</h4>${B.kitL.map((x,i)=>x.g===g?`<div class="i${x.ok?' ok':''}" data-i="${i}"><input type="checkbox"${x.ok?' checked':''} aria-label="Packed: ${esc(x.t)}"><span>${esc(x.t)}</span><button class="xb no-print" data-rm aria-label="Remove ${esc(x.t)}">✕</button></div>`:'').join('')}<div class="add no-print"><input placeholder="${ph}" aria-label="${ph}" enterkeyhint="done"><button data-add>Add</button></div></div>`).join('');
 const pk=B.kitL.filter(x=>x.ok).length;$('#kitN').textContent=B.kitL.length?`${pk} of ${B.kitL.length} packed`:''}
@@ -354,6 +363,7 @@ $('#pdf').addEventListener('click',e=>makePdf(e.currentTarget));$('#pdf2').addEv
 $('#print').addEventListener('click',()=>{document.title=(B.title||'Shoot brief')+' · Beit Prod';window.print()});
 $('#copy').addEventListener('click',()=>{const L=[`${B.title||'Shoot brief'}${B.client?' — '+B.client:''}`,`${longDate()}${B.format?' · '+B.format:''}`,'',B.concept,'','SHOTS',...B.shots.map((s,i)=>`${i+1}. ${s.d} (${s.f}${s.l?', '+s.l:''})${s.n?' — '+s.n:''}`),'','CALL SHEET',`Location: ${B.loc}`,`Call ${B.call} · Wrap ${B.wrapT}`,...B.sched.map(s=>`${s.t}  ${s.w}`),'','CREW',...B.crew.map(c=>`${c.r}: ${c.n} ${c.p}${c.c||B.call?' · call '+(c.c||B.call):''}`),...KG.flatMap(([g,name])=>{const it=B.kitL.filter(x=>x.g===g);return it.length?['',name.toUpperCase(),...it.map(x=>'- '+x.t)]:[]}),'',`Palette: ${B.pal.join(', ')}`];navigator.clipboard.writeText(L.join('\n')).then(()=>{$('#saved').textContent='Copied'},()=>{$('#saved').textContent='Copy blocked by the browser'})});
 
+document.addEventListener('click',e=>{const i=e.target.closest('.tf')?.querySelector('input');if(i&&i.showPicker){try{i.showPicker()}catch(_){}}});
 function render(){fields();pal();shots();lists();light();board();picker()}
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
