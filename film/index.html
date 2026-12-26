@@ -43,6 +43,7 @@ label>input,label>select{margin-top:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+@media(max-width:520px){.row:has(#rStock){grid-template-columns:1fr}.row:has(#lStock)>label:nth-child(-n+2){grid-column:1/-1}}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>

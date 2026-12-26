@@ -32,15 +32,15 @@
 .hero h1 span{color:var(--sun)}
 .pri{color:#090909}
 .bar{position:sticky;top:0;z-index:5;}
-@media(max-width:700px){.bar{position:static}}
 .bar{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
 .bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bar select{max-width:260px}
+@media(max-width:700px){.bar{position:static}.bar .wrap{display:grid;grid-template-columns:1fr 1fr}.bar select{grid-column:1/-1;max-width:none}.bar #print{display:none}.bar #saved{grid-column:1/-1}.bar #saved:empty{display:none}}
 .sec{padding:24px 0;border-bottom:1px solid var(--line)}
 .sec h2{display:flex;align-items:baseline;gap:10px}
 .sec h2 small{font-family:Area,system-ui,sans-serif;font-size:14px;color:var(--mute);font-weight:400}
 textarea{min-height:110px;line-height:1.5}
-.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 </style>
 </head>
 <body>
@@ -98,7 +98,7 @@ textarea{min-height:110px;line-height:1.5}
 .shots .ok{width:44px;text-align:center}
 .shots .ok input{width:22px;height:22px;min-height:0;accent-color:var(--green);margin-top:9px}
 .shots .x button{min-height:40px;padding:6px 10px}
-@media(max-width:640px){.shots thead{display:none}.shots tbody{display:block}.shots tr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.shots td{border:0;padding:0;display:block}.shots td.n{width:28px;padding-top:0}.shots td.d{flex:1 1 calc(100% - 40px)}.shots td.fr{flex:1 1 55%}.shots td.ln{flex:1 1 35%}.shots td.nt{flex:1 1 100%}.shots td.ok{width:auto}.shots td.ok input{margin:0 6px}.shots td.x{margin-left:auto}}
+@media(max-width:640px){.shots thead{display:none}.shots tbody{display:block}.shots tr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.shots td{border:0;padding:0;display:block}.shots td.n{width:28px;padding-top:0}.shots td.n{order:1}.shots td.d{order:2;flex:1 1 calc(100% - 90px)}.shots td.ok{order:3;width:40px;text-align:center}.shots td.ok input{margin:0}.shots td.fr{order:4;flex:1 1 55%}.shots td.ln{order:5;flex:1 1 35%}.shots td.nt{order:6;flex:1 1 calc(100% - 50px)}.shots td.x{order:7;width:40px}}
 </style>
 <section class="sec">
   <h2>Shot list <small id="prog"></small></h2>
@@ -108,35 +108,81 @@ textarea{min-height:110px;line-height:1.5}
 </section>
 
 <style>
-.light{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
-.light div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.light small{display:block;color:var(--mute);font-size:13px}
-.light b{font-family:"Clash Display",system-ui,sans-serif;font-size:22px;font-weight:600}
-.list{display:grid;gap:6px;margin-top:10px}
-.list .r{display:flex;flex-wrap:wrap;gap:6px}
-.list .r input{flex:1 1 140px}
-.list .r input[type=time]{flex:0 0 140px}
-.list .r button{flex:none;width:44px}
-.list button{min-height:44px;padding:6px}
+.cs{display:grid;gap:12px}
+.cs .card{padding:16px}
+.cs-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.cs-h .k{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:19px;color:var(--sun)}
+.cs-h h3{flex:1}
+.cs-h small{font-size:13px;color:var(--mute);text-align:right}
+.day{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.day .w{grid-column:1/-1}
+.cs #map{margin:10px 0 0}
+.light{display:grid;grid-template-columns:repeat(3,1fr);column-gap:10px;margin-top:12px;border-top:1px solid var(--line)}
+.light div{padding:9px 0;border-bottom:1px solid var(--line)}
+.light small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.light b{font-family:"Clash Display",system-ui,sans-serif;font-size:15px;font-weight:600;white-space:nowrap}
+.xb{width:40px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;border-radius:12px}
+.cs input:not([type=checkbox]),.cs select{height:46px}
+.tl input[type=time],.ppl input[type=time]{padding-left:10px;padding-right:6px}
+.tl input[type=time]::-webkit-calendar-picker-indicator,.ppl input[type=time]::-webkit-calendar-picker-indicator{display:none}
+.tl .xb{width:32px}
+.tl .r{display:grid;grid-template-columns:104px 1fr 32px;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.tl .r:first-child,.ppl .p:first-child{border-top:0;padding-top:0}
+.tl textarea{min-height:44px;height:44px;resize:none;overflow:hidden;line-height:1.4;padding:10px 12px;display:block}
+.ppl .p{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.ppl .a,.ppl .b{display:grid;gap:8px;align-items:end}
+.ppl .a{grid-template-columns:1fr 112px 40px}
+.ppl .b{grid-template-columns:9fr 11fr}
+.ppl input{padding-left:10px;padding-right:10px}
+.ppl label{font-size:12px}
+.more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.more button{padding:8px 14px;min-height:40px;font-size:15px}
+.more .note{flex:0 0 100%}
+.kit{display:grid;gap:18px}
+.kit h4{font:400 13px Area,system-ui,sans-serif;color:var(--mute);margin:0 0 6px}
+.kit .i{display:grid;grid-template-columns:24px 1fr 40px;gap:10px;align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.kit .i span{padding:8px 0;overflow-wrap:anywhere}
+.kit .i.ok span{color:var(--mute);text-decoration:line-through}
+.kit .add{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+@media(min-width:760px){
+  .cs .card{padding:20px}
+  .day{grid-template-columns:2fr 1fr 1fr 1.3fr}.day .w{grid-column:auto}
+  .light{grid-template-columns:repeat(6,1fr)}.light b{font-size:18px}
+  .tl .r{grid-template-columns:120px 1fr 32px}
+  .ppl .p{grid-template-columns:1fr 1.3fr 1fr 130px 40px;align-items:end}.ppl .a,.ppl .b{display:contents}.ppl .l-r{order:1}.ppl .l-n{order:2}.ppl .l-p{order:3}.ppl .l-c{order:4}.ppl .xb{order:5}
+  .more .note{flex:none;margin-right:4px}
+  .kit{grid-template-columns:repeat(3,1fr);gap:24px}
+}
 </style>
-<section class="sec">
+<section class="sec" id="callsheet">
   <h2>Call sheet</h2>
-  <div class="f2">
-    <label>Location<input id="loc" placeholder="Beit Prod HQ, Al Quoz 1"></label>
-    <label>Area for the light<select id="city"></select></label>
-    <label>Crew call<input id="call" type="time" value="07:00"></label>
-    <label>Wrap<input id="wrapT" type="time" value="13:00"></label>
+  <div class="cs">
+    <div class="card">
+      <div class="cs-h"><span class="k">1</span><h3>The day</h3><small id="dayD"></small></div>
+      <div class="day">
+        <label class="w">Location<input id="loc" placeholder="Beit Prod HQ, Al Quoz 1"></label>
+        <label>Crew call<input id="call" type="time" value="07:00"></label>
+        <label>Wrap<input id="wrapT" type="time" value="13:00"></label>
+        <label class="w">Light for<select id="city"></select></label>
+      </div>
+      <div class="light" id="light"></div>
+      <p class="note" id="map"></p>
+    </div>
+    <div class="card">
+      <div class="cs-h"><span class="k">2</span><h3>Schedule</h3><small id="schedN"></small></div>
+      <div class="tl" id="sched"></div>
+      <div class="more no-print"><span class="note">Add</span><button data-s="">A time</button><button data-s="Hair and make-up">Hair and make-up</button><button data-s="Lunch">Lunch</button><button data-s="Golden hour">Golden hour</button><button data-s="Wrap">Wrap</button></div>
+    </div>
+    <div class="card">
+      <div class="cs-h"><span class="k">3</span><h3>Crew and talent</h3><small id="crewN"></small></div>
+      <div class="ppl" id="crew"></div>
+      <div class="more no-print"><span class="note">Add</span><button data-c="">A person</button><button data-c="Assistant">Assistant</button><button data-c="Stylist">Stylist</button><button data-c="Hair and make-up">Hair and make-up</button><button data-c="Model">Model</button><button data-c="Producer">Producer</button></div>
+    </div>
+    <div class="card">
+      <div class="cs-h"><span class="k">4</span><h3>Props, wardrobe and kit</h3><small id="kitN"></small></div>
+      <div class="kit" id="kit"></div>
+    </div>
   </div>
-  <p class="note" id="map"></p>
-  <div class="light" id="light"></div>
-  <h3 style="margin-top:20px">Schedule</h3>
-  <div class="list" id="sched"></div>
-  <button id="addS" class="no-print" style="margin-top:8px">Add to schedule</button>
-  <h3 style="margin-top:20px">Crew and talent</h3>
-  <div class="list" id="crew"></div>
-  <button id="addC" class="no-print" style="margin-top:8px">Add person</button>
-  <h3 style="margin-top:20px">Props, wardrobe and kit</h3>
-  <label><textarea id="kit" placeholder="One per line: reflector, 2× C-stands, steamer, linen backdrop…"></textarea></label>
 </section>
 <section class="sec no-print" style="text-align:center">
   <button id="pdf2" class="pri" style="min-width:220px">Save brief as PDF</button>
@@ -155,6 +201,7 @@ textarea{min-height:110px;line-height:1.5}
   .shots .n{color:#82002f}
   footer{display:none}
   .board{grid-template-columns:repeat(4,1fr)}
+  .cs .card{border:0;padding:0;background:none}
 }
 </style>
 <footer class="wrap no-print">Briefs and images are saved in this browser only. Use Save PDF to send it to your crew. Part of the <a href="../">Beit Prod Guide</a> by <a href="https://beitprod.com">Beit Prod</a>.</footer>
@@ -165,9 +212,11 @@ const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const blank=()=>({id:uid(),title:'',client:'',date:today(),format:'',concept:'',pal:['#82002f','#ede7d8','#e59122'],imgs:[],shots:[],loc:'',city:0,call:'07:00',wrapT:'13:00',sched:[{t:'07:00',w:'Crew call, set up'},{t:'08:00',w:'First shot'}],crew:[{n:'',r:'Photographer',p:''}],kit:''});
+const blank=()=>({id:uid(),title:'',client:'',date:today(),format:'',concept:'',pal:['#82002f','#ede7d8','#e59122'],imgs:[],shots:[],loc:'',city:0,call:'07:00',wrapT:'13:00',sched:[{t:'07:00',w:'Crew call, set up'},{t:'08:00',w:'First shot'}],crew:[{n:'',r:'Photographer',p:'',c:''}],kit:'',kitL:[]});
+const norm=b=>{if(!Array.isArray(b.kitL))b.kitL=String(b.kit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({g:'kit',t,ok:false}));b.kit='';b.sched=b.sched||[];b.crew=b.crew||[];return b};
 let all=[];try{all=JSON.parse(localStorage.getItem('bp-briefs')||'[]')}catch(_){}
 if(!all.length)all=[blank()];
+all.forEach(norm);
 let B=all[0];
 let t=null;
 function save(){clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem('bp-briefs',JSON.stringify(all));$('#saved').textContent='Saved'}catch(_){$('#saved').textContent='Could not save on this device'}setTimeout(()=>$('#saved').textContent='',1500);picker()},300)}
@@ -201,7 +250,7 @@ portrait:[['Establishing, subject in space','Wide','35mm'],['Half-length, window
 interior:[['Room from the doorway','Wide','24mm'],['Opposite corner','Wide','24mm'],['Vignette, styled surface','Medium','50mm'],['Hero object','Medium','80mm'],['Textures and finishes','Detail','Macro'],['Light falling across the room','Wide','35mm']],
 campaign:[['Key visual, landscape','Wide','50mm'],['Key visual, portrait crop for social','Medium','80mm'],['Product with talent','Medium','80mm'],['Product hero','Medium','100mm'],['Details and textures','Detail','Macro'],['Story frames for reels','Medium','35mm'],['Behind the scenes','Wide','35mm']]};
 function shots(){const done=B.shots.filter(s=>s.ok).length;$('#prog').textContent=B.shots.length?`${done} of ${B.shots.length} done`:'';
-$('#shots').innerHTML=B.shots.map((s,i)=>`<tr data-i="${i}"><td class="n">${i+1}</td><td class="d"><input data-k="d" value="${esc(s.d)}" placeholder="Describe the shot" aria-label="Shot ${i+1}"></td><td class="fr"><select data-k="f" aria-label="Framing">${FR.map(f=>`<option${f===s.f?' selected':''}>${f}</option>`).join('')}</select></td><td class="ln"><input data-k="l" value="${esc(s.l)}" placeholder="Lens" aria-label="Lens"></td><td class="nt"><input data-k="n" value="${esc(s.n)}" placeholder="Light, props, styling" aria-label="Notes"></td><td class="ok"><input type="checkbox" data-k="ok"${s.ok?' checked':''} aria-label="Done"></td><td class="x"><button data-rm="${i}" aria-label="Remove shot ${i+1}">Remove</button></td></tr>`).join('')}
+$('#shots').innerHTML=B.shots.map((s,i)=>`<tr data-i="${i}"><td class="n">${i+1}</td><td class="d"><input data-k="d" value="${esc(s.d)}" placeholder="Describe the shot" aria-label="Shot ${i+1}"></td><td class="fr"><select data-k="f" aria-label="Framing">${FR.map(f=>`<option${f===s.f?' selected':''}>${f}</option>`).join('')}</select></td><td class="ln"><input data-k="l" value="${esc(s.l)}" placeholder="Lens" aria-label="Lens"></td><td class="nt"><input data-k="n" value="${esc(s.n)}" placeholder="Light, props, styling" aria-label="Notes"></td><td class="ok"><input type="checkbox" data-k="ok"${s.ok?' checked':''} aria-label="Done"></td><td class="x"><button class="xb" data-rm="${i}" aria-label="Remove shot ${i+1}">✕</button></td></tr>`).join('')}
 $('#shots').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;const s=B.shots[+tr.dataset.i],k=e.target.dataset.k;s[k]=k==='ok'?e.target.checked:e.target.value;save();if(k==='ok')shots()});
 $('#shots').addEventListener('change',e=>{const tr=e.target.closest('tr');if(tr&&e.target.dataset.k==='f'){B.shots[+tr.dataset.i].f=e.target.value;save()}});
 $('#shots').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){B.shots.splice(+b.dataset.rm,1);save();shots()}});
@@ -209,28 +258,49 @@ $('#addShot').addEventListener('click',()=>{B.shots.push({d:'',f:'Medium',l:'',n
 document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;for(const [d,f,l] of T[b.dataset.t])B.shots.push({d,f,l,n:'',ok:false});save();shots()});
 
 // light
-const CITIES=[['Dubai',25.137,55.226],['Abu Dhabi',24.454,54.377],['Limassol',34.679,33.041],['Athens',37.984,23.728],['Milan',45.464,9.19],['Paris',48.857,2.352],['London',51.507,-0.128],['New York',40.713,-74.006],['Los Angeles',34.052,-118.244],['Tokyo',35.676,139.65]];
+let gold=null;
+const longDate=()=>{const [y,m,d]=(B.date||today()).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const CITIES=[['Dubai',25.137,55.226,'Asia/Dubai'],['Abu Dhabi',24.454,54.377,'Asia/Dubai'],['Limassol',34.679,33.041,'Asia/Nicosia'],['Athens',37.984,23.728,'Europe/Athens'],['Milan',45.464,9.19,'Europe/Rome'],['Paris',48.857,2.352,'Europe/Paris'],['London',51.507,-0.128,'Europe/London'],['New York',40.713,-74.006,'America/New_York'],['Los Angeles',34.052,-118.244,'America/Los_Angeles'],['Tokyo',35.676,139.65,'Asia/Tokyo']];
+const tzOff=(tz,ms)=>{try{const d=new Date(ms);return(Date.parse(d.toLocaleString('en-US',{timeZone:tz}))-Date.parse(d.toLocaleString('en-US',{timeZone:'UTC'})))/6e4}catch(_){return -new Date(ms).getTimezoneOffset()}};
+const inTz=(v,tz)=>{try{return new Date(v).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz})}catch(_){return new Date(v).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}};
 $('#city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
 const rad=Math.PI/180;
 function alt(ms,lat,lon){const d=ms/864e5-0.5+2440588-2451545,M=rad*(357.5291+0.98560028*d),C=rad*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M)),L=M+C+rad*102.9372+Math.PI,e=rad*23.4397,dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.sin(L)*Math.cos(e),Math.cos(L)),H=rad*(280.16+360.9856235*d)-rad*-lon-ra,p=rad*lat;return Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(H))/rad}
-function light(){const c=CITIES[B.city]||CITIES[0];const [y,m,dd]=(B.date||today()).split('-').map(Number);const start=new Date(y,m-1,dd).getTime();const S=[];for(let i=0;i<=1440;i+=2)S.push([start+i*6e4,alt(start+i*6e4,c[1],c[2])]);
+function light(){const c=CITIES[B.city]||CITIES[0];const [y,m,dd]=(B.date||today()).split('-').map(Number);const noon=Date.UTC(y,m-1,dd,12),start=Date.UTC(y,m-1,dd)-tzOff(c[3],noon)*6e4;const S=[];for(let i=0;i<=1440;i+=2)S.push([start+i*6e4,alt(start+i*6e4,c[1],c[2])]);
  const cr=(h,up)=>{let o=null;for(let k=1;k<S.length;k++){const a=S[k-1][1]-h,b=S[k][1]-h;if(up?(a<0&&b>=0):(a>=0&&b<0)){const v=S[k-1][0]+(S[k][0]-S[k-1][0])*a/(a-b);if(up)return v;o=v}}return o};
- const f=v=>v?new Date(v).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'—';
- const L=[['Blue hour',f(cr(-6,true))+'–'+f(cr(-4,true))],['Sunrise',f(cr(-0.833,true))],['Golden hour ends',f(cr(6,true))],['Golden hour',f(cr(6,false))+'–'+f(cr(-4,false))],['Sunset',f(cr(-0.833,false))],['Blue hour ends',f(cr(-6,false))]];
+ const f=v=>v?inTz(v,c[3]):'—';
+ gold=cr(6,false);gold=gold?inTz(gold,c[3]):'';
+ const L=[['Blue hour',f(cr(-6,true))+'–'+f(cr(-4,true))],['Sunrise',f(cr(-0.833,true))],['Golden until',f(cr(6,true))],['Golden hour',f(cr(6,false))+'–'+f(cr(-4,false))],['Sunset',f(cr(-0.833,false))],['Blue until',f(cr(-6,false))]];
  $('#light').innerHTML=L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
- $('#map').innerHTML=(B.loc?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(B.loc)}">Open ${esc(B.loc)} in maps</a> · `:'')+`Light for ${c[0]}, shown in this phone's time zone. <a href="../heliotrope/">Plan the angles in Heliotrope</a>`}
+ $('#dayD').textContent=longDate();
+ $('#map').innerHTML=`Light times are local to ${c[0]}. `+(B.loc?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(B.loc)}">Open the location in maps</a> · `:'')+`<a href="../heliotrope/">Plan the angles in Heliotrope</a>`}
 
-// schedule & crew
-function lists(){$('#sched').innerHTML=B.sched.map((s,i)=>`<div class="r s" data-l="sched" data-i="${i}"><input type="time" data-k="t" value="${esc(s.t)}" aria-label="Time"><input data-k="w" value="${esc(s.w)}" placeholder="What happens" aria-label="Activity"><button class="no-print" data-rm aria-label="Remove">✕</button></div>`).join('');
-$('#crew').innerHTML=B.crew.map((s,i)=>`<div class="r" data-l="crew" data-i="${i}"><input data-k="r" value="${esc(s.r)}" placeholder="Role" aria-label="Role"><input data-k="n" value="${esc(s.n)}" placeholder="Name" aria-label="Name"><input data-k="p" value="${esc(s.p)}" placeholder="Phone" inputmode="tel" aria-label="Phone"><button class="no-print" data-rm aria-label="Remove">✕</button></div>`).join('')}
-for(const id of['sched','crew']){$('#'+id).addEventListener('input',e=>{const r=e.target.closest('.r');B[r.dataset.l][+r.dataset.i][e.target.dataset.k]=e.target.value;save()});$('#'+id).addEventListener('click',e=>{if(!e.target.closest('[data-rm]'))return;const r=e.target.closest('.r');B[r.dataset.l].splice(+r.dataset.i,1);save();lists()})}
-$('#addS').addEventListener('click',()=>{B.sched.push({t:'',w:''});save();lists()});
-$('#addC').addEventListener('click',()=>{B.crew.push({r:'',n:'',p:''});save();lists()});
+// schedule, crew and kit
+const grow=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'};
+const sortS=()=>B.sched.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+const KG=[['props','Props','Add a prop'],['wardrobe','Wardrobe','Add a wardrobe piece'],['kit','Kit','Add kit']];
+function lists(){
+$('#sched').innerHTML=B.sched.map((s,i)=>`<div class="r" data-l="sched" data-i="${i}"><input type="time" data-k="t" value="${esc(s.t)}" aria-label="Time"><textarea rows="1" data-k="w" placeholder="What happens" aria-label="Activity">${esc(s.w)}</textarea><button class="xb no-print" data-rm aria-label="Remove from schedule">✕</button></div>`).join('')||'<p class="note" style="margin:0">Nothing scheduled yet.</p>';
+$('#sched').querySelectorAll('textarea').forEach(grow);
+$('#schedN').textContent=B.call&&B.wrapT?`${B.call} to ${B.wrapT}`:'';
+$('#crew').innerHTML=B.crew.map((s,i)=>`<div class="p" data-l="crew" data-i="${i}"><div class="a"><label class="l-r">Role<input data-k="r" value="${esc(s.r)}" placeholder="Role"></label><label class="l-c">Call<input type="time" data-k="c" value="${esc(s.c||B.call||'')}"></label><button class="xb no-print" data-rm aria-label="Remove person">✕</button></div><div class="b"><label class="l-n">Name<input data-k="n" value="${esc(s.n)}" placeholder="Name" autocomplete="off"></label><label class="l-p">Phone<input data-k="p" value="${esc(s.p)}" placeholder="Phone" inputmode="tel" autocomplete="off"></label></div></div>`).join('')||'<p class="note" style="margin:0">No one added yet.</p>';
+$('#crewN').textContent=B.crew.length?(B.crew.length===1?'1 person':B.crew.length+' people'):'';
+$('#kit').innerHTML=KG.map(([g,name,ph])=>`<div data-g="${g}"><h4>${name}</h4>${B.kitL.map((x,i)=>x.g===g?`<div class="i${x.ok?' ok':''}" data-i="${i}"><input type="checkbox"${x.ok?' checked':''} aria-label="Packed: ${esc(x.t)}"><span>${esc(x.t)}</span><button class="xb no-print" data-rm aria-label="Remove ${esc(x.t)}">✕</button></div>`:'').join('')}<div class="add no-print"><input placeholder="${ph}" aria-label="${ph}" enterkeyhint="done"><button data-add>Add</button></div></div>`).join('');
+const pk=B.kitL.filter(x=>x.ok).length;$('#kitN').textContent=B.kitL.length?`${pk} of ${B.kitL.length} packed`:''}
+for(const id of['sched','crew']){$('#'+id).addEventListener('input',e=>{const r=e.target.closest('[data-l]');if(!r)return;B[r.dataset.l][+r.dataset.i][e.target.dataset.k]=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target);save()});$('#'+id).addEventListener('click',e=>{if(!e.target.closest('[data-rm]'))return;const r=e.target.closest('[data-l]');B[r.dataset.l].splice(+r.dataset.i,1);save();lists()})}
+$('#sched').addEventListener('focusout',e=>{if(e.target.type!=='time')return;const was=B.sched.map(x=>x.t).join();sortS();if(B.sched.map(x=>x.t).join()!==was)lists()});
+$('#sched').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'){e.preventDefault();e.target.blur()}});
+document.querySelector('[data-s]').parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const w=b.dataset.s;const t=w==='Wrap'?B.wrapT:w==='Golden hour'?gold:w==='Lunch'?'12:30':w==='Hair and make-up'?B.call:'';const row={t:t||'',w};B.sched.push(row);sortS();save();lists();if(!w){const i=B.sched.indexOf(row);$('#sched').querySelectorAll('.r')[i]?.querySelector('input')?.focus()}});
+document.querySelector('[data-c]').parentNode.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;B.crew.push({r:b.dataset.c,n:'',p:'',c:''});save();lists();const rows=$('#crew').querySelectorAll('.p');rows[rows.length-1]?.querySelector(b.dataset.c?'[data-k=n]':'[data-k=r]')?.focus()});
+function addKit(box){const inp=box.querySelector('.add input'),t=inp.value.trim();if(!t)return;const g=box.dataset.g;B.kitL.push({g,t,ok:false});save();lists();$(`#kit [data-g=${g}] .add input`).focus()}
+$('#kit').addEventListener('click',e=>{const box=e.target.closest('[data-g]');if(!box)return;if(e.target.closest('[data-add]'))return addKit(box);const it=e.target.closest('.i');if(it&&e.target.closest('[data-rm]')){B.kitL.splice(+it.dataset.i,1);save();lists()}});
+$('#kit').addEventListener('change',e=>{const it=e.target.closest('.i');if(it&&e.target.type==='checkbox'){B.kitL[+it.dataset.i].ok=e.target.checked;save();lists()}});
+$('#kit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.add')){e.preventDefault();addKit(e.target.closest('[data-g]'))}});
 
 // fields
-const F=['title','client','date','format','concept','loc','call','wrapT','kit'];
+const F=['title','client','date','format','concept','loc','call','wrapT'];
 function fields(){for(const k of F)$('#'+k).value=B[k]??'';$('#city').value=B.city||0}
-for(const k of F)$('#'+k).addEventListener('input',e=>{B[k]=e.target.value;save();if(k==='date'||k==='loc')light()});
+for(const k of F)$('#'+k).addEventListener('input',e=>{B[k]=e.target.value;save();if(k==='date'||k==='loc')light();if(k==='call'||k==='wrapT')lists()});
 $('#city').addEventListener('change',e=>{B.city=+e.target.value;save();light()});
 
 function picker(){$('#pick').innerHTML=all.map(b=>`<option value="${b.id}"${b.id===B.id?' selected':''}>${esc(b.title||'Untitled brief')}${b.date?' · '+esc(b.date):''}</option>`).join('')}
@@ -240,16 +310,26 @@ let armed=false;$('#del').addEventListener('click',()=>{if(!armed){armed=true;$(
 
 // ---- PDF
 const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-function sheetHTML(imgs,lightRows){const c='#090909',cr='#ede7d8',bu='#82002f',or='#e59122';
+function sheetHTML(imgs,lightRows){const c='#090909',cr='#ede7d8',bu='#8F002E',or='#e59122',ln='rgba(9,9,9,.18)';
 const H=(t)=>`<div style="font:600 22px 'Clash Display',sans-serif;margin:26px 0 10px;color:${bu}">${t}</div>`;
 const pal=B.pal.map(x=>`<div style="flex:1;height:70px;background:${x};border:1px solid rgba(9,9,9,.18);border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:10px;color:${ink(x)}">${x.toUpperCase()}</div>`).join('');
 const im=imgs.map(u=>`<div style="aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#d9d2c2"><img src="${u}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
 const shotsT=B.shots.length?`<table style="width:100%;border-collapse:collapse;font-size:12px">${B.shots.map((x,i)=>`<tr style="border-top:1px solid rgba(9,9,9,.18)"><td style="padding:7px 6px;width:26px;font:600 15px 'Clash Display',sans-serif;color:${or}">${i+1}</td><td style="padding:7px 6px">${esc(x.d)}</td><td style="padding:7px 6px;width:80px">${esc(x.f)}</td><td style="padding:7px 6px;width:60px">${esc(x.l)}</td><td style="padding:7px 6px;width:160px;color:rgba(9,9,9,.65)">${esc(x.n)}</td><td style="padding:7px 6px;width:20px">${x.ok?'✓':''}</td></tr>`).join('')}</table>`:'<div style="color:rgba(9,9,9,.6)">No shots yet.</div>';
 const two=(a,b)=>`<div style="display:flex;gap:6px;font-size:12px;padding:5px 0;border-top:1px solid rgba(9,9,9,.18)"><b style="width:110px;font-weight:600">${a}</b><span>${b}</span></div>`;
-const c1=`<div style="background:${bu};color:${cr};padding:30px 40px 26px"><div style="font-size:12px;letter-spacing:.06em;opacity:.85">SHOOT BRIEF · BEIT PROD GUIDE</div><div style="font:600 40px/1.05 'Clash Display',sans-serif;margin-top:8px">${esc(B.title||'Shoot brief')}</div><div style="font-size:14px;margin-top:8px">${[B.client,B.date,B.format].filter(Boolean).map(esc).join(' · ')}</div></div>`;
+const c1=`<div style="background:${bu};color:${cr};padding:30px 40px 26px"><div style="font-size:12px;letter-spacing:.06em;opacity:.85">SHOOT BRIEF · BEIT PROD GUIDE</div><div style="font:600 40px/1.05 'Clash Display',sans-serif;margin-top:8px">${esc(B.title||'Shoot brief')}</div><div style="font-size:14px;margin-top:8px">${[B.client,B.date?longDate():"",B.format].filter(Boolean).map(esc).join(' · ')}</div></div>`;
 const p1=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif">${c1}<div style="padding:0 40px 30px">${B.concept?H('Concept')+`<div style="font-size:14px;white-space:pre-wrap">${esc(B.concept)}</div>`:''}${imgs.length?H('Moodboard')+`<div style="display:grid;grid-template-columns:repeat(${imgs.length>4?3:Math.max(2,imgs.length)},1fr);gap:8px">${im}</div>`:''}${B.pal.length?H('Palette')+`<div style="display:flex;gap:8px">${pal}</div>`:''}</div></div>`;
-const p2=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif;padding:20px 40px 30px;box-sizing:border-box">${H('Shot list')}${shotsT}${H('Call sheet')}${two('Location',esc(B.loc||'—'))}${two('Crew call',esc(B.call||'—'))}${two('Wrap',esc(B.wrapT||'—'))}<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${lightRows.map(([k,v])=>`<div style="background:${bu};color:${cr};border-radius:8px;padding:8px 10px"><div style="font-size:10px;opacity:.8">${k}</div><div style="font:600 16px 'Clash Display',sans-serif">${v}</div></div>`).join('')}</div>${B.sched.some(x=>x.t||x.w)?H('Schedule')+B.sched.filter(x=>x.t||x.w).map(x=>two(esc(x.t),esc(x.w))).join(''):''}${B.crew.some(x=>x.n||x.r)?H('Crew and talent')+B.crew.filter(x=>x.n||x.r).map(x=>two(esc(x.r),esc(x.n)+(x.p?' · '+esc(x.p):''))).join(''):''}${B.kit?H('Props, wardrobe and kit')+`<div style="white-space:pre-wrap;font-size:12px">${esc(B.kit)}</div>`:''}<div style="margin-top:30px;font-size:10px;color:rgba(9,9,9,.55)">Made with the Beit Prod Guide · beitprod.com</div></div>`;
-return p1+p2}
+const cell=(k,v,w)=>`<div style="flex:${w||1};padding:9px 12px 10px;border-left:1px solid ${ln}"><div style="font-size:10px;letter-spacing:.04em;color:rgba(9,9,9,.6)">${k}</div><div style="font:600 16px/1.25 'Clash Display',sans-serif;margin-top:2px">${v}</div></div>`;
+const day=`<div style="display:flex;border:1px solid ${ln};border-left:0;border-radius:0">${cell('DATE',esc(longDate()),1.5)}${cell('CREW CALL',esc(B.call||'—'))}${cell('WRAP',esc(B.wrapT||'—'))}</div><div style="display:flex;border:1px solid ${ln};border-left:0;border-top:0">${cell('LOCATION',esc(B.loc||'—'))}</div>`;
+const lightT=`<div style="display:flex;margin-top:12px;border-top:1px solid ${ln};border-bottom:1px solid ${ln}">${lightRows.map(([k,v],i)=>`<div style="flex:1;padding:7px 0 8px ${i?10:0}px"><div style="font-size:10px;color:rgba(9,9,9,.6)">${k}</div><div style="font:600 13px 'Clash Display',sans-serif;color:${bu}">${v}</div></div>`).join('')}</div>`;
+const sc=B.sched.filter(x=>x.t||x.w);
+const schedT=sc.length?H('Schedule')+sc.map(x=>`<div style="display:flex;gap:14px;padding:6px 0;border-top:1px solid ${ln};font-size:12px"><b style="width:52px;font:600 13px 'Clash Display',sans-serif;color:${bu}">${esc(x.t||'')}</b><span style="flex:1">${esc(x.w)}</span></div>`).join(''):'';
+const pe=B.crew.filter(x=>x.n||x.r);const th=(t,w)=>`<td style="padding:0 8px 5px 0;font-size:10px;letter-spacing:.04em;color:rgba(9,9,9,.6)${w?';width:'+w+'px':''}">${t}</td>`;
+const crewT=pe.length?H('Crew and talent')+`<table style="width:100%;border-collapse:collapse;font-size:12px"><tr>${th('ROLE',170)}${th('NAME')}${th('PHONE',170)}${th('CALL',60)}</tr>${pe.map(x=>`<tr style="border-top:1px solid ${ln}"><td style="padding:6px 8px 6px 0;font-weight:600">${esc(x.r)}</td><td style="padding:6px 8px 6px 0">${esc(x.n)}</td><td style="padding:6px 8px 6px 0">${esc(x.p)}</td><td style="padding:6px 0;font:600 13px 'Clash Display',sans-serif;color:${bu}">${esc(x.c||B.call||'')}</td></tr>`).join('')}</table>`:'';
+const kg=KG.map(([g,name])=>[name,B.kitL.filter(x=>x.g===g)]).filter(x=>x[1].length);
+const kitT=kg.length?H('Props, wardrobe and kit')+`<div style="display:flex;gap:24px;align-items:flex-start">${kg.map(([name,it])=>`<div style="flex:1"><div style="font-size:10px;letter-spacing:.04em;color:rgba(9,9,9,.6);padding-bottom:5px">${name.toUpperCase()}</div>${it.map(x=>`<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid ${ln};font-size:12px"><span style="flex:none;width:10px;height:10px;margin-top:3px;border:1px solid ${c};background:${x.ok?c:'transparent'}"></span><span>${esc(x.t)}</span></div>`).join('')}</div>`).join('')}</div>`:'';
+const p2=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif;padding:20px 40px 30px;box-sizing:border-box">${H('Shot list')}${shotsT}</div>`;
+const p3=`<div class="pg" style="width:794px;min-height:1123px;background:${cr};color:${c};font:13px/1.5 Area,sans-serif;padding:20px 40px 30px;box-sizing:border-box">${H('Call sheet')}${day}${lightT}${schedT}${crewT}${kitT}<div style="margin-top:30px;font-size:10px;color:rgba(9,9,9,.55)">Made with the Beit Prod Guide · beitprod.com</div></div>`;
+return p1+(B.shots.length?p2:'')+p3}
 let busy=false;
 async function makePdf(btn){if(busy)return;busy=true;const old=btn.textContent;btn.textContent='Making PDF…';
 try{await loadJs('../assets/lib/html2canvas.min.js');await loadJs('../assets/lib/jspdf.umd.min.js');
@@ -272,7 +352,7 @@ busy=false}
 $('#pdf').addEventListener('click',e=>makePdf(e.currentTarget));$('#pdf2').addEventListener('click',e=>makePdf(e.currentTarget));
 
 $('#print').addEventListener('click',()=>{document.title=(B.title||'Shoot brief')+' · Beit Prod';window.print()});
-$('#copy').addEventListener('click',()=>{const L=[`${B.title||'Shoot brief'}${B.client?' — '+B.client:''}`,`${B.date}${B.format?' · '+B.format:''}`,'',B.concept,'','SHOTS',...B.shots.map((s,i)=>`${i+1}. ${s.d} (${s.f}${s.l?', '+s.l:''})${s.n?' — '+s.n:''}`),'','CALL SHEET',`Location: ${B.loc}`,`Call ${B.call} · Wrap ${B.wrapT}`,...B.sched.map(s=>`${s.t}  ${s.w}`),'','CREW',...B.crew.map(c=>`${c.r}: ${c.n} ${c.p}`),'','KIT',B.kit,'',`Palette: ${B.pal.join(', ')}`];navigator.clipboard.writeText(L.join('\n')).then(()=>{$('#saved').textContent='Copied'},()=>{$('#saved').textContent='Copy blocked by the browser'})});
+$('#copy').addEventListener('click',()=>{const L=[`${B.title||'Shoot brief'}${B.client?' — '+B.client:''}`,`${longDate()}${B.format?' · '+B.format:''}`,'',B.concept,'','SHOTS',...B.shots.map((s,i)=>`${i+1}. ${s.d} (${s.f}${s.l?', '+s.l:''})${s.n?' — '+s.n:''}`),'','CALL SHEET',`Location: ${B.loc}`,`Call ${B.call} · Wrap ${B.wrapT}`,...B.sched.map(s=>`${s.t}  ${s.w}`),'','CREW',...B.crew.map(c=>`${c.r}: ${c.n} ${c.p}${c.c||B.call?' · call '+(c.c||B.call):''}`),...KG.flatMap(([g,name])=>{const it=B.kitL.filter(x=>x.g===g);return it.length?['',name.toUpperCase(),...it.map(x=>'- '+x.t)]:[]}),'',`Palette: ${B.pal.join(', ')}`];navigator.clipboard.writeText(L.join('\n')).then(()=>{$('#saved').textContent='Copied'},()=>{$('#saved').textContent='Copy blocked by the browser'})});
 
 function render(){fields();pal();shots();lists();light();board();picker()}
 render();
