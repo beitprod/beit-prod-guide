@@ -32,57 +32,99 @@
 <header class="hero"><div class="wrap">
   <a class="back" href="../">Beit Prod Guide</a>
   <h1>Colour Rooms</h1>
-  <p>How to colour a room like a collector. Pick a classic combination, see it on the walls, the sofa and the lamp, then learn what to hunt for to bring it home.</p>
+  <p>Colour a room like a collector. Pick a combination, watch the room change, then learn what to hunt for to bring it home.</p>
 </div></header>
 
 <style>
-.stage{padding:0 0 26px}
+.stage{padding:0 0 26px;background:#ede7d8;color:#090909}
+.stage .mute,.stage .note{color:rgba(9,9,9,.65)}
+.stage .note a{color:#8F002E}
+.st{display:flex;align-items:baseline;gap:10px}
+.st b{font-family:"Clash Display",system-ui,sans-serif;font-weight:600;font-size:22px;line-height:1.05;color:#e59122}
+.st h3{font-size:22px;color:#8F002E}
+.st+.mute{margin:4px 0 0}
+.pick{padding:18px 16px 14px}
+.quick{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:12px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick .pal{flex:0 0 88px;scroll-snap-align:start;background:transparent;border:2px solid transparent;border-radius:14px;padding:3px}
+.quick .pal .sw{height:54px;border-radius:9px;overflow:hidden}
+.quick .pal span{padding:4px 2px 1px;font-size:12px;color:rgba(9,9,9,.65)}
+.quick .pal[aria-current=true]{border-color:#090909}
+.quick .pal[aria-current=true] span{color:#090909;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stage .tools button,.stage .tools a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;background:transparent;color:#090909;border:1.5px solid #090909;text-decoration:none;font-size:16px}
+.stage .tools .pri{background:#e59122;border-color:#e59122;font-weight:600}
+.stage .tools #rand{background:#8F002E;color:#ede7d8;border-color:#8F002E}
+.stage .tools button[aria-pressed=true]{background:#090909;color:#ede7d8}
+.view{display:contents}
 .frame{background:linear-gradient(var(--w) 71.66%,var(--f) 71.66%);transition:background .5s}
 #scene{width:100%;max-width:1000px;display:block;margin:0 auto;aspect-ratio:4/3}
-@media(max-width:700px){.stage .wrap{padding:0}}
-.blocks{display:flex;min-height:170px;border-radius:22px;overflow:hidden;margin-top:14px}
-.blocks div{flex:var(--p) 1 0;min-width:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:14px}
-.blocks b{font-family:"Clash Display",system-ui,sans-serif;font-size:32px;font-weight:600;line-height:1}
+.sum{padding:14px 16px 0}
+.sum #pid{margin:0}
+.sum #pname{margin:4px 0 0;color:#8F002E}
+.blocks{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;margin-top:12px}
+.blocks div{display:flex;align-items:center;gap:14px;padding:8px 14px;min-height:50px}
+.blocks b{font-family:"Clash Display",system-ui,sans-serif;font-size:22px;font-weight:600;line-height:1;width:58px;flex:none}
 .blocks p{margin:0}
 .blocks span{display:block;font-size:15px;font-weight:600;line-height:1.2}
 .blocks small{display:block;font-size:12px;opacity:.8;margin-top:2px}
-@media(max-width:700px){.blocks{flex-direction:column;border-radius:0;margin-top:0;min-height:0}.blocks div{flex:none;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:12px 16px;min-height:calc(56px + var(--p) * 1.1px)}.blocks b{width:78px;flex:none}}
-.stage{background:#ede7d8;color:#090909}
-.stage .mute,.stage .note{color:rgba(9,9,9,.65)}
-.stage .note a{color:#8F002E}
-.stage #pname{color:#8F002E}
-.stage .tools button{background:transparent;color:#090909;border:1.5px solid #090909}
-.stage .tools .pri{background:#e59122;color:#090909;border-color:#e59122}
-.stage .tools #rand{background:#8F002E;color:#ede7d8;border-color:#8F002E}
-.stage .tools button[aria-pressed=true]{background:#090909;color:#ede7d8}
-.stage .hunt{background:#417057;color:#ede7d8;border-radius:18px;padding:18px}
-.stage .hunt .note{color:rgba(237,231,216,.85)}
-.stage .hunt .note a{color:#ede7d8;font-weight:600}
-.matcard{border-top:2px solid #090909;margin-top:22px;padding-top:16px}
-.matcard h3{color:#8F002E;font-size:22px}
-.matcard .mute{color:rgba(9,9,9,.65)}
-@media(max-width:700px){.matcard{margin:0 16px;padding-top:14px}}
+.matcard{border-top:2px solid #090909;margin:24px 16px 0;padding-top:16px}
 .mrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid rgba(9,9,9,.12)}
+.mrow:first-child{border-top:0}
+#mats{margin-top:8px}
 .mrow>span{font-weight:600;padding-top:9px;font-size:14px;color:#090909}
 .mrow .chips button{background:transparent;border:1.5px solid rgba(9,9,9,.35);color:#090909;min-height:38px;padding:7px 13px;font-size:14px}
 .mrow .chips button[aria-pressed=true]{background:#8F002E;border-color:#8F002E;color:#ede7d8}
 .mrow:last-child .chips button[aria-pressed=true]{background:#e59122;border-color:#e59122;color:#090909}
 @media(max-width:560px){.mrow{grid-template-columns:minmax(0,1fr);gap:6px}.mrow>span{padding-top:0}}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
-@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr);padding:0 16px}}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.hunt{margin-top:0}
+.hunt{background:#417057;color:#ede7d8;border-radius:18px;padding:18px;margin:24px 16px 0}
+.hunt .st h3{color:#ede7d8}
+.hunt ul{padding-left:18px;margin:8px 0 0}
 .hunt li{margin:6px 0}
+.stage .hunt .note{color:rgba(237,231,216,.85)}
+.stage .hunt .note a{color:#ede7d8;font-weight:600}
+/* phone: the room stays in view while you choose */
+@media(max-width:560px) and (min-height:560px){.frame{position:sticky;top:0;z-index:4;box-shadow:0 1px 0 rgba(9,9,9,.14)}}
+/* laptop: room on the left, the three steps beside it */
+@media(min-width:900px){
+  .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:32px;align-items:start;max-width:1120px;margin:0 auto;padding:26px 16px 34px}
+  .view{display:block;grid-column:1;grid-row:1/span 3;position:sticky;top:16px}
+  .frame{border-radius:22px;overflow:hidden}
+  .sum{padding:14px 0 0}
+  .pick,.matcard,.hunt{grid-column:2;margin-left:0;margin-right:0}
+  .pick{padding:0 0 4px}
+  .quick{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:2px 0 4px}
+  .quick .pal:nth-child(n+11){display:none}
+  .blocks{flex-direction:row;min-height:120px;border-radius:18px}
+  .blocks div{flex:var(--p) 1 0;min-width:104px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:12px}
+  .blocks b{width:auto;font-size:28px}
+}
 </style>
-<section class="stage"><div class="frame"><svg id="scene" viewBox="0 0 800 600" role="img" aria-label="Apartment in the chosen colours"></svg></div><div class="wrap">
-  <div class="blocks" id="blocks"></div>
-  <div class="matcard"><h3>Dress the room</h3><p class="mute" style="margin:4px 0 12px">Materials and objects Beit Prod lives with. Tap to try them in this palette.</p><div id="mats"></div></div>
-  <div class="info">
-    <div><p class="mute" style="margin:0" id="pid"></p><h2 id="pname" style="margin-top:4px">—</h2>
-    <div class="tools"><button id="swap" class="pri">Swap roles</button><button id="rand">Surprise me</button><button id="fav" aria-pressed="false">Save</button></div></div>
-    <div class="hunt"><h3>What to look for</h3><ul id="hunt" style="padding-left:18px;margin:8px 0 0"></ul><p class="note" id="era"></p></div>
+<section class="stage" id="stage">
+  <div class="pick">
+    <div class="st"><b>1</b><h3>Pick your colours</h3></div>
+    <p class="mute">Tap a combination and the room repaints.</p>
+    <div class="quick" id="quick"></div>
+    <div class="tools"><button id="rand">Surprise me</button><a href="#all">All 348 combinations</a></div>
   </div>
-</div></section>
+  <div class="view">
+    <div class="frame"><svg id="scene" viewBox="0 0 800 600" role="img" aria-label="Apartment in the chosen colours"></svg></div>
+    <div class="sum">
+      <p class="mute" id="pid"></p><h2 id="pname">—</h2>
+      <div class="blocks" id="blocks"></div>
+      <div class="tools"><button id="swap" class="pri">Swap the colours</button><button id="fav" aria-pressed="false">Save</button></div>
+    </div>
+  </div>
+  <div class="matcard">
+    <div class="st"><b>2</b><h3>Dress the room</h3></div>
+    <p class="mute">Materials and objects Beit Prod lives with. Tap to try them in this palette.</p>
+    <div id="mats"></div>
+  </div>
+  <div class="hunt">
+    <div class="st"><b>3</b><h3>What to look for</h3></div>
+    <ul id="hunt"></ul><p class="note" id="era"></p>
+  </div>
+</section>
 
 <style>
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -113,7 +155,7 @@
 .pal span{display:block;padding:6px 10px;font-size:13px;color:var(--mute)}
 #more{margin-top:14px}
 </style>
-<section class="band sky"><div class="wrap">
+<section class="band sky" id="all"><div class="wrap">
   <h2>348 combinations</h2>
   <p class="lede">From first light to last: browse Sanzo Wada's classic pairings and tap one to paint the room.</p>
   <div class="filters">
@@ -248,7 +290,9 @@ function matUI(){const L={wall:'Walls',floor:'Floor',sofa:'Sofa',table:'Coffee t
 $('#mats').innerHTML=Object.keys(MAT).map(k=>`<div class="mrow"><span>${L[k]}</span><div class="chips">${MAT[k].map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${M[k]===v}">${t}</button>`).join('')}</div></div>`).join('')+
 `<div class="mrow"><span>Objects</span><div class="chips">${OBJS.map(([v,t])=>`<button data-o="${v}" aria-pressed="${has(v)}">${t}</button>`).join('')}</div></div>`}
 
-function show(){const p=P[cur];$('#pid').textContent=`Combination ${cur} of 348 · ${p.length} colours`;$('#pname').textContent=p.map(c=>c.n).join(', ');scene(p);
+const QUICK=IDS.filter((_,i)=>i%15===7);
+function quick(){const ids=QUICK.includes(cur)?QUICK:[cur,...QUICK];$('#quick').innerHTML=ids.map(id=>`<button class="pal" data-id="${id}" aria-current="${id===cur}" aria-label="Combination ${id}"><div class="sw">${P[id].map(c=>`<i style="background:${c.h}"></i>`).join('')}</div><span>No. ${id}</span></button>`).join('')}
+function show(){const p=P[cur];quick();$('#pid').textContent=`Combination ${cur} of 348 · ${p.length} colours`;$('#pname').textContent=p.map(c=>c.n).join(', ');scene(p);
 $('#fav').setAttribute('aria-pressed',favs.includes(cur));$('#fav').textContent=favs.includes(cur)?'Saved':'Save';history.replaceState(null,'','#'+cur);
 document.querySelectorAll('.pal').forEach(b=>b.setAttribute('aria-current',+b.dataset.id===cur))}
 function list(){const q=$('#q').value.trim().toLowerCase();const fn=MOODS.find(m=>m[0]===mood)[1];
@@ -259,9 +303,10 @@ $('#more').hidden=ids.length<=shown}
 $('#moods').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mood=b.textContent.replace(/ \(\d+\)$/,'');shown=48;list()}});
 $('#q').addEventListener('input',()=>{shown=48;list()});
 $('#more').addEventListener('click',()=>{shown+=48;list()});
-$('#pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b){cur=+b.dataset.id;rot=0;show();$('#scene').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b){cur=+b.dataset.id;rot=0;show();$('#quick').scrollLeft=0;$('#stage').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b){const x=$('#quick').scrollLeft;cur=+b.dataset.id;rot=0;show();$('#quick').scrollLeft=x}});
 $('#swap').addEventListener('click',()=>{rot++;show()});
-$('#rand').addEventListener('click',()=>{cur=IDS[Math.floor(Math.random()*IDS.length)];rot=0;show()});
+$('#rand').addEventListener('click',()=>{cur=IDS[Math.floor(Math.random()*IDS.length)];rot=0;show();$('#quick').scrollLeft=0});
 $('#fav').addEventListener('click',()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];try{localStorage.setItem('bp-colour',JSON.stringify(favs))}catch(_){}show();list()});
 const RULES=[['60 · 30 · 10','Let one colour take most of the room (walls), a second carry the big furniture and floor, and keep the third for small, bright moments.'],['Say it three times','Repeat every colour at least three times around the room, in a cushion, a book spine, a vase, so it feels intended.'],['Mix the finish','The same colour in gloss lacquer, matte plaster and soft velvet reads as depth, not repetition.'],['Light changes everything','Warm bulbs (around 2700K) flatter reds, oranges and wood; check paint samples morning and night before committing.'],['One hero piece','Give the room a single statement: a Space Age lamp, a sculptural chair, an original poster. Build the palette around it.'],['Let objects bring colour','In a rental, keep walls neutral and let rugs, art, glass and lighting carry the combination.']];
 $('#rules').innerHTML=RULES.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
